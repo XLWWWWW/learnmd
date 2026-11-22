@@ -1,0 +1,2036 @@
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: adminer
+      meta.helm.sh/release-namespace: crdb-tenant
+    creationTimestamp: '2023-01-24T12:31:26Z'
+    generation: 1
+    labels:
+      app: adminer
+      app.kubernetes.io/managed-by: Helm
+      chart: adminer-0.2.1
+      heritage: Helm
+      release: adminer
+    name: adminer-ingress
+    namespace: crdb-tenant
+    resourceVersion: '86469227'
+    uid: c3f8e474-fd7e-414d-8fbd-ba095d3db632
+  spec:
+    rules:
+    - host: 1.adm.crdb.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: adminer
+              port:
+                name: http
+          path: /
+          pathType: ImplementationSpecific
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-01-13T07:37:19Z'
+    generation: 1
+    name: configserver-1
+    namespace: deep-vespa-ads-test
+    resourceVersion: '3821459629'
+    uid: bbcff9d3-7e94-4b4a-88cd-e4a933746b13
+  spec:
+    rules:
+    - host: 1.ads-test.cs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-1
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-01-13T07:50:39Z'
+    generation: 1
+    name: configserver-2
+    namespace: deep-vespa-ads-test
+    resourceVersion: '3821571379'
+    uid: a9894ad1-4b6a-4790-badc-e939ba0e61ac
+  spec:
+    rules:
+    - host: 2.ads-test.cs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-2
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-01-13T07:37:19Z'
+    generation: 1
+    name: services-container-1
+    namespace: deep-vespa-ads-test
+    resourceVersion: '3821459630'
+    uid: ec43fe4e-53c1-4701-b976-518c8feba8a1
+  spec:
+    rules:
+    - host: 1.ads-test.c.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-1
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-01-13T07:50:39Z'
+    generation: 1
+    name: services-container-2
+    namespace: deep-vespa-ads-test
+    resourceVersion: '3821571380'
+    uid: 7de7bfc6-5a01-4981-b152-86082de5aa34
+  spec:
+    rules:
+    - host: 2.ads-test.c.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-2
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-01-13T07:37:19Z'
+    generation: 1
+    name: services-qrs-1
+    namespace: deep-vespa-ads-test
+    resourceVersion: '3821459632'
+    uid: 42edbf67-fcf2-4b70-b13e-8021632946e8
+  spec:
+    rules:
+    - host: 1.ads-test.qrs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-1
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-01-13T07:50:39Z'
+    generation: 1
+    name: services-qrs-2
+    namespace: deep-vespa-ads-test
+    resourceVersion: '3821571382'
+    uid: 3331efd8-a078-4267-85f8-7622c4313104
+  spec:
+    rules:
+    - host: 2.ads-test.qrs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-2
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-04-13T03:11:58Z'
+    generation: 1
+    name: configserver-3
+    namespace: deep-vespa-ads
+    resourceVersion: '5056898060'
+    uid: 14fff069-67e3-4526-9acb-b40442b13465
+  spec:
+    rules:
+    - host: 3.ads.cs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-3
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-04-13T03:11:58Z'
+    generation: 1
+    name: services-container-3
+    namespace: deep-vespa-ads
+    resourceVersion: '5056898062'
+    uid: 3f77bc8c-bf86-457d-ad5a-4096878e75ed
+  spec:
+    rules:
+    - host: 3.ads.c.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-3
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-04-13T03:11:58Z'
+    generation: 1
+    name: services-qrs-3
+    namespace: deep-vespa-ads
+    resourceVersion: '5056898074'
+    uid: 4c8b2104-62b1-47f2-b503-0574dba01f17
+  spec:
+    rules:
+    - host: 3.ads.qrs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-3
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-09-08T09:22:29Z'
+    generation: 1
+    name: configserver-2
+    namespace: deep-vespa-drama
+    resourceVersion: '7207376733'
+    uid: 35cd124c-eb9f-48a7-a087-db77baa2022a
+  spec:
+    rules:
+    - host: 2.drama.cs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-2
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-09-08T09:22:29Z'
+    generation: 1
+    name: services-container-2
+    namespace: deep-vespa-drama
+    resourceVersion: '7207376735'
+    uid: 49560d22-8d20-4a79-909c-82de852bf3bd
+  spec:
+    rules:
+    - host: 2.drama.c.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-2
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-09-08T09:22:29Z'
+    generation: 1
+    name: services-qrs-2
+    namespace: deep-vespa-drama
+    resourceVersion: '7207376737'
+    uid: ce71ea3b-2dd8-459f-83c1-0fc4024af32a
+  spec:
+    rules:
+    - host: 2.drama.qrs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-2
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-05-11T07:46:29Z'
+    generation: 1
+    name: configserver-1
+    namespace: deep-vespa-food
+    resourceVersion: '5442133320'
+    uid: b5c3febe-9fbd-41e3-b5b1-5abe930ee379
+  spec:
+    rules:
+    - host: 1.food.cs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-1
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-05-11T07:46:29Z'
+    generation: 1
+    name: services-container-1
+    namespace: deep-vespa-food
+    resourceVersion: '5442133326'
+    uid: 914d2eaa-4c13-4a25-8458-eb6101f85724
+  spec:
+    rules:
+    - host: 1.food.c.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-1
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-05-11T07:46:29Z'
+    generation: 1
+    name: services-qrs-1
+    namespace: deep-vespa-food
+    resourceVersion: '5442133335'
+    uid: a480ad98-df76-45b7-8bac-3323865cff8c
+  spec:
+    rules:
+    - host: 1.food.qrs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-1
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-01-30T02:01:35Z'
+    generation: 1
+    name: configserver-1
+    namespace: deep-vespa-general-test
+    resourceVersion: '4027959892'
+    uid: e001ffa1-fbca-44a6-99e0-92bf2346c07c
+  spec:
+    rules:
+    - host: 1.general-test.cs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-1
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-01-30T02:01:35Z'
+    generation: 1
+    name: services-container-1
+    namespace: deep-vespa-general-test
+    resourceVersion: '4027959898'
+    uid: f8fbda5c-a1ef-4d7e-aea5-13dbee1e399f
+  spec:
+    rules:
+    - host: 1.general-test.c.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-1
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-01-30T02:01:35Z'
+    generation: 1
+    name: services-qrs-1
+    namespace: deep-vespa-general-test
+    resourceVersion: '4027959908'
+    uid: 2a3dacf7-15d9-4833-8cf2-257726c6e8d9
+  spec:
+    rules:
+    - host: 1.general-test.qrs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-1
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-06-25T08:35:17Z'
+    generation: 1
+    name: configserver-2
+    namespace: deep-vespa-i2i
+    resourceVersion: '759682016'
+    uid: 3816c6ed-e937-4b1e-af62-c9bab8b0b0b5
+  spec:
+    rules:
+    - host: 2.i2i.cs.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-2
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-06-25T08:35:17Z'
+    generation: 1
+    name: services-container-2
+    namespace: deep-vespa-i2i
+    resourceVersion: '759682017'
+    uid: 77895ea6-3530-48a6-908e-b600bf03e495
+  spec:
+    rules:
+    - host: 2.i2i.c.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-2
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-06-25T08:35:17Z'
+    generation: 1
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-qrs-2
+    namespace: deep-vespa-i2i
+    resourceVersion: '759682018'
+    uid: 4d3f5b4e-5c2f-42e4-9fe4-452a3f4184ed
+  spec:
+    rules:
+    - host: 2.i2i.qrs.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-2
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-06-04T04:06:00Z'
+    generation: 1
+    name: configserver-1
+    namespace: deep-vespa-kb-memory-test
+    resourceVersion: '5780118193'
+    uid: 36da6e80-a70f-4c12-9657-738baa487bc5
+  spec:
+    rules:
+    - host: 1.kb-memory-test.cs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-1
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-06-04T04:06:00Z'
+    generation: 1
+    name: services-container-1
+    namespace: deep-vespa-kb-memory-test
+    resourceVersion: '5780118198'
+    uid: 61c3f6c6-872a-478f-87ce-fc3f348bbfea
+  spec:
+    rules:
+    - host: 1.kb-memory-test.c.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-1
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-06-04T04:06:00Z'
+    generation: 1
+    name: services-qrs-1
+    namespace: deep-vespa-kb-memory-test
+    resourceVersion: '5780118204'
+    uid: dfe782e4-77ab-4a60-b2f2-5d914ca0b92d
+  spec:
+    rules:
+    - host: 1.kb-memory-test.qrs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-1
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-03-10T09:55:20Z'
+    generation: 1
+    name: services-drs-1
+    namespace: deep-vespa-kbtest
+    resourceVersion: '4611199058'
+    uid: 8cc808b6-e08c-449b-8169-0bea9fdb08af
+  spec:
+    rules:
+    - host: 1.kbtest.drs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-drs-1
+              port:
+                number: 18070
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-07-14T09:18:15Z'
+    generation: 1
+    name: configserver-1
+    namespace: deep-vespa-ls
+    resourceVersion: '6390883061'
+    uid: 61418400-1352-428e-be0c-74391043a6e4
+  spec:
+    rules:
+    - host: 1.ls.cs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-1
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-07-14T09:18:15Z'
+    generation: 1
+    name: services-container-1
+    namespace: deep-vespa-ls
+    resourceVersion: '6390883063'
+    uid: fffe3f3e-dd19-424f-97be-49737af68492
+  spec:
+    rules:
+    - host: 1.ls.c.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-1
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-07-14T09:18:15Z'
+    generation: 1
+    name: services-qrs-1
+    namespace: deep-vespa-ls
+    resourceVersion: '6390883067'
+    uid: 777a49e4-440e-4cd2-89b2-8af77610ec89
+  spec:
+    rules:
+    - host: 1.ls.qrs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-1
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-07-13T02:20:38Z'
+    generation: 1
+    name: configserver-1
+    namespace: deep-vespa-rcmd-batch
+    resourceVersion: '6371139607'
+    uid: 1b2b2aec-fb98-4fda-afcf-7ad6a4404e59
+  spec:
+    rules:
+    - host: 1.rcmd-batch.cs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-1
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-07-13T02:20:38Z'
+    generation: 1
+    name: services-container-1
+    namespace: deep-vespa-rcmd-batch
+    resourceVersion: '6371139608'
+    uid: a1295525-1a21-4343-9af5-2d330e008e48
+  spec:
+    rules:
+    - host: 1.rcmd-batch.c.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-1
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-07-13T02:20:38Z'
+    generation: 1
+    name: services-qrs-1
+    namespace: deep-vespa-rcmd-batch
+    resourceVersion: '6371139611'
+    uid: c89a1643-de7a-44d2-bc44-635f3d4d2919
+  spec:
+    rules:
+    - host: 1.rcmd-batch.qrs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-1
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2025-12-10T04:39:33Z'
+    generation: 1
+    name: configserver-1
+    namespace: deep-vespa-rcmd
+    resourceVersion: '3420129198'
+    uid: 9fbef708-9751-4ce0-95db-5dca003123d9
+  spec:
+    rules:
+    - host: 1.rcmd.cs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-1
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-08-27T03:26:10Z'
+    generation: 1
+    name: configserver-2
+    namespace: deep-vespa-rcmd
+    resourceVersion: '861663754'
+    uid: 0f36f25c-33d1-4a36-9cb1-37ca04cb56b9
+  spec:
+    rules:
+    - host: 2.rcmd.cs.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-2
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2025-08-13T02:53:05Z'
+    generation: 1
+    name: configserver-2-sg10
+    namespace: deep-vespa-rcmd
+    resourceVersion: '2217139244'
+    uid: bfa16e4a-4a13-40ce-9b85-e2770055410e
+  spec:
+    rules:
+    - host: 2.rcmd.cs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-2
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2025-09-22T02:43:18Z'
+    generation: 1
+    name: configserver-4
+    namespace: deep-vespa-rcmd
+    resourceVersion: '2581776945'
+    uid: 08a8aad8-7f13-4896-927b-38fa8c50cbf7
+  spec:
+    rules:
+    - host: 4.rcmd.cs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-4
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2025-12-10T04:39:33Z'
+    generation: 1
+    name: services-container-1
+    namespace: deep-vespa-rcmd
+    resourceVersion: '3420129199'
+    uid: 99578393-4eea-43dd-8033-496de9c2f81c
+  spec:
+    rules:
+    - host: 1.rcmd.c.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-1
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-08-27T03:26:34Z'
+    generation: 1
+    name: services-container-2
+    namespace: deep-vespa-rcmd
+    resourceVersion: '861664220'
+    uid: 28c903e2-41ee-4604-b1f4-8c3b95e65f67
+  spec:
+    rules:
+    - host: 2.rcmd.c.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-2
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2025-09-22T02:43:18Z'
+    generation: 1
+    name: services-container-4
+    namespace: deep-vespa-rcmd
+    resourceVersion: '2581776954'
+    uid: d2e03655-a0d5-4bad-9fc8-b9847aef16db
+  spec:
+    rules:
+    - host: 4.rcmd.c.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-4
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2025-12-10T04:39:33Z'
+    generation: 1
+    name: services-qrs-1
+    namespace: deep-vespa-rcmd
+    resourceVersion: '3420129200'
+    uid: 6acd346c-7939-494b-b31e-0c2cb4fd6dca
+  spec:
+    rules:
+    - host: 1.rcmd.qrs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-1
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-08-27T03:26:53Z'
+    generation: 1
+    name: services-qrs-2
+    namespace: deep-vespa-rcmd
+    resourceVersion: '861664621'
+    uid: ceb7f17f-bfbc-46da-a9d0-247af232f78a
+  spec:
+    rules:
+    - host: 2.rcmd.qrs.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-2
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2025-09-22T02:43:18Z'
+    generation: 1
+    name: services-qrs-4
+    namespace: deep-vespa-rcmd
+    resourceVersion: '2581776959'
+    uid: 4a4142f7-6360-48ae-b6df-e35e5f05a20c
+  spec:
+    rules:
+    - host: 4.rcmd.qrs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-4
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-01-21T08:54:25Z'
+    generation: 1
+    name: configserver-1
+    namespace: deep-vespa-search-test
+    resourceVersion: '3917853583'
+    uid: 37269160-b9e4-405c-9539-182fcce11dff
+  spec:
+    rules:
+    - host: 1.search-test.cs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-1
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-01-21T08:54:25Z'
+    generation: 1
+    name: services-container-1
+    namespace: deep-vespa-search-test
+    resourceVersion: '3917853585'
+    uid: 8e96d17c-2f35-496b-93af-03d723fa8419
+  spec:
+    rules:
+    - host: 1.search-test.c.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-1
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-01-21T08:54:25Z'
+    generation: 1
+    name: services-qrs-1
+    namespace: deep-vespa-search-test
+    resourceVersion: '3917853587'
+    uid: ec54fa2c-ba78-4602-be4b-fde05634aeca
+  spec:
+    rules:
+    - host: 1.search-test.qrs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-1
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2025-12-16T07:57:32Z'
+    generation: 2
+    name: configserver-2
+    namespace: deep-vespa-search-video
+    resourceVersion: '3490940484'
+    uid: ba684279-9c6c-4037-a507-f2e9586c5488
+  spec:
+    rules:
+    - host: 2.search-video.cs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-2
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2025-12-16T07:57:32Z'
+    generation: 2
+    name: services-container-2
+    namespace: deep-vespa-search-video
+    resourceVersion: '3490941375'
+    uid: 2feec079-06eb-409e-9278-b9ecf51fd850
+  spec:
+    rules:
+    - host: 2.search-video.c.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-2
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2025-12-16T07:57:32Z'
+    generation: 2
+    name: services-qrs-2
+    namespace: deep-vespa-search-video
+    resourceVersion: '3490942668'
+    uid: c972ba65-6fbc-4476-bfc2-1f356f82720e
+  spec:
+    rules:
+    - host: 2.search-video.qrs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-2
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2025-03-04T09:49:05Z'
+    generation: 1
+    name: configserver-2
+    namespace: deep-vespa-shop
+    resourceVersion: '1372817073'
+    uid: 11bd7a22-3bf4-4594-b695-3f0d0a8a2e90
+  spec:
+    rules:
+    - host: 2.shop.cs.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-2
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2025-03-04T09:50:35Z'
+    generation: 1
+    name: services-container-2
+    namespace: deep-vespa-shop
+    resourceVersion: '1372821312'
+    uid: 02801218-fcc3-447b-b666-6f2ff5d5096c
+  spec:
+    rules:
+    - host: 2.shop.c.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-2
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2025-03-04T09:51:05Z'
+    generation: 1
+    name: services-qrs-2
+    namespace: deep-vespa-shop
+    resourceVersion: '1372822568'
+    uid: 2976854a-7859-4119-8cde-69eb20066a6f
+  spec:
+    rules:
+    - host: 2.shop.qrs.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-2
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2022-11-28T13:14:24Z'
+    generation: 4
+    name: configserver-1
+    namespace: deep-vespa-test
+    resourceVersion: '3557462463'
+    uid: e231bdcb-af69-469f-ae84-e0a0723c2e03
+  spec:
+    rules:
+    - host: 1.t.cs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-1
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2022-11-28T13:14:56Z'
+    generation: 4
+    name: services-container-1
+    namespace: deep-vespa-test
+    resourceVersion: '3557467165'
+    uid: 867deb06-fb71-461a-82cf-78dfd7ced670
+  spec:
+    rules:
+    - host: 1.t.c.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-1
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-03-10T09:29:53Z'
+    generation: 1
+    name: services-drs-1
+    namespace: deep-vespa-test
+    resourceVersion: '4610969687'
+    uid: a9d5e25e-2ed3-4cb4-b7d0-7cda54c50a3f
+  spec:
+    rules:
+    - host: 1.kb.drs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-drs-1
+              port:
+                number: 18070
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2022-11-28T13:15:47Z'
+    generation: 7
+    name: services-qrs-1
+    namespace: deep-vespa-test
+    resourceVersion: '3557468128'
+    uid: 791e969a-0cfb-4798-ae12-55d90ccc67f9
+  spec:
+    rules:
+    - host: 1.t.qrs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-1
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-05-20T12:29:05Z'
+    generation: 1
+    name: configserver-2
+    namespace: deep-vespa-u2i
+    resourceVersion: '710267168'
+    uid: 76c86804-b838-42d9-81b5-df72341df606
+  spec:
+    rules:
+    - host: 2.u2i.cs.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-2
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-05-20T12:29:05Z'
+    generation: 1
+    name: services-container-2
+    namespace: deep-vespa-u2i
+    resourceVersion: '710267169'
+    uid: 409de01a-6fed-4d31-b3cb-9ef26bc2a7ee
+  spec:
+    rules:
+    - host: 2.u2i.c.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-2
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-05-20T12:29:05Z'
+    generation: 2
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-qrs-2
+    namespace: deep-vespa-u2i
+    resourceVersion: '758448886'
+    uid: 80cb7562-2aac-4ffe-b4de-c896926ee514
+  spec:
+    rules:
+    - host: 2.u2i.qrs.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-2
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-05-11T10:21:42Z'
+    generation: 1
+    name: configserver-1
+    namespace: deep-vespa-validate-test
+    resourceVersion: '5443639635'
+    uid: 27db17ac-d4dc-4355-bb5d-fdeee6ccefe9
+  spec:
+    rules:
+    - host: 1.validate-test.cs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-1
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-05-11T10:21:42Z'
+    generation: 1
+    name: services-container-1
+    namespace: deep-vespa-validate-test
+    resourceVersion: '5443639637'
+    uid: 94f39685-04ce-487c-a5bc-a0e3853554da
+  spec:
+    rules:
+    - host: 1.validate-test.c.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-1
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-05-11T10:21:42Z'
+    generation: 1
+    name: services-qrs-1
+    namespace: deep-vespa-validate-test
+    resourceVersion: '5443639638'
+    uid: 7b4fed41-b686-481e-a5ba-83487e6cfd1e
+  spec:
+    rules:
+    - host: 1.validate-test.qrs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-1
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2025-09-09T03:08:20Z'
+    generation: 2
+    labels:
+      k8slens-edit-resource-version: v1
+    name: configserver-2
+    namespace: deep-vespa-video
+    resourceVersion: '3499474762'
+    uid: 4c000407-7129-482e-8cd1-f45421204513
+  spec:
+    rules:
+    - host: 2.video.cs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-2
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-06-05T10:26:30Z'
+    generation: 1
+    name: configserver-5
+    namespace: deep-vespa-video
+    resourceVersion: '5798611146'
+    uid: ed03e720-a9f1-428e-bcb9-aacb13f71071
+  spec:
+    rules:
+    - host: 5.video.cs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-5
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2025-09-09T03:08:20Z'
+    generation: 3
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-2
+    namespace: deep-vespa-video
+    resourceVersion: '3499764138'
+    uid: ab25edcd-2a77-4292-9544-1fb8d9a39365
+  spec:
+    rules:
+    - host: 2.video.c.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-2
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-06-05T10:26:30Z'
+    generation: 1
+    name: services-container-5
+    namespace: deep-vespa-video
+    resourceVersion: '5798611152'
+    uid: 9da4afc5-b8ba-4122-a0fe-af9c23b36bf1
+  spec:
+    rules:
+    - host: 5.video.c.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-5
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-08-17T08:31:28Z'
+    generation: 1
+    name: services-drs-5
+    namespace: deep-vespa-video
+    resourceVersion: '6928438672'
+    uid: cd35ce3f-13a6-4da3-9b51-0d19e8d62610
+  spec:
+    rules:
+    - host: 5.video.drs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-drs-5
+              port:
+                number: 18070
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2025-09-09T03:08:20Z'
+    generation: 2
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-qrs-2
+    namespace: deep-vespa-video
+    resourceVersion: '3499476632'
+    uid: f2e86206-0e13-471a-81cc-21e9112f6091
+  spec:
+    rules:
+    - host: 2.video.qrs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-2
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    creationTimestamp: '2026-06-05T10:26:30Z'
+    generation: 1
+    name: services-qrs-5
+    namespace: deep-vespa-video
+    resourceVersion: '5798611163'
+    uid: d3670ecd-bef4-40cc-b677-c8cc06c87472
+  spec:
+    rules:
+    - host: 5.video.qrs.sg10.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-5
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-09-26T08:16:37Z'
+    generation: 1
+    name: configserver-2
+    namespace: deep-vespa-x2i
+    resourceVersion: '916846481'
+    uid: 39e2876c-0329-49e3-8240-430430e2def2
+  spec:
+    rules:
+    - host: 2.x2i.cs.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: configserver-2
+              port:
+                number: 19071
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-09-26T08:17:56Z'
+    generation: 1
+    name: services-container-2
+    namespace: deep-vespa-x2i
+    resourceVersion: '916848133'
+    uid: f11130cc-f7e3-47b0-85f4-09963464c6e8
+  spec:
+    rules:
+    - host: 2.x2i.c.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-container-2
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-09-26T08:18:24Z'
+    generation: 1
+    name: services-qrs-2
+    namespace: deep-vespa-x2i
+    resourceVersion: '916848775'
+    uid: 074e749b-47df-4672-b3a5-db7e294bf362
+  spec:
+    rules:
+    - host: 2.x2i.qrs.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: services-qrs-2
+              port:
+                number: 18080
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: longhorn
+      meta.helm.sh/release-namespace: longhorn-system
+      traefik.ingress.kubernetes.io/router.middlewares: longhorn-system-ui-basicauth@kubernetescrd
+    creationTimestamp: '2022-12-29T13:31:59Z'
+    generation: 1
+    labels:
+      app: longhorn-ingress
+      app.kubernetes.io/instance: longhorn
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: longhorn
+      app.kubernetes.io/version: v1.4.2
+      helm.sh/chart: longhorn-1.4.2
+    name: longhorn-ingress
+    namespace: longhorn-system
+    resourceVersion: '265337953'
+    uid: f9e2de90-e36e-4abf-9f43-8b93942f66b5
+  spec:
+    rules:
+    - host: 1.lh.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: longhorn-frontend
+              port:
+                number: 80
+          path: /
+          pathType: ImplementationSpecific
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: minio-operator
+      meta.helm.sh/release-namespace: minio-operator
+    creationTimestamp: '2023-01-06T08:59:11Z'
+    generation: 1
+    labels:
+      app.kubernetes.io/managed-by: Helm
+    name: minio-operator-console
+    namespace: minio-operator
+    resourceVersion: '57652886'
+    uid: 4893082d-71ef-4fad-9905-3d46f8adeaa6
+  spec:
+    rules:
+    - host: 1.mo.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: console
+              port:
+                name: http
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-06T12:45:47Z'
+    generation: 2
+    name: default
+    namespace: minio-tenant
+    resourceVersion: '116765504'
+    uid: 69f69510-a284-4fc7-aa60-1b9c5065993b
+  spec:
+    rules:
+    - host: 1.mi.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: minio
+              port:
+                name: http-minio
+          path: /
+          pathType: Prefix
+    - host: s3.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: minio
+              port:
+                name: http-minio
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-06T12:45:47Z'
+    generation: 3
+    name: default-console
+    namespace: minio-tenant
+    resourceVersion: '64782217'
+    uid: 2302c51d-ca82-49b2-b120-71dfbcde1bae
+  spec:
+    rules:
+    - host: 1.mc.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: default-console
+              port:
+                name: http-console
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: pgadmin4
+      meta.helm.sh/release-namespace: postgresql
+    creationTimestamp: '2023-01-25T13:10:13Z'
+    generation: 1
+    labels:
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: pgadmin4
+      app.kubernetes.io/version: '6.19'
+      helm.sh/chart: pgadmin4-1.14.3
+    name: pgadmin4
+    namespace: postgresql
+    resourceVersion: '88279182'
+    uid: a1c38b90-b77a-4819-86a1-b86fcdaa57ae
+  spec:
+    rules:
+    - host: pga.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: pgadmin4
+              port:
+                number: 80
+          path: /
+          pathType: Prefix
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: reposilite
+      meta.helm.sh/release-namespace: reposilite
+      traefik.ingress.kubernetes.io/router.middlewares: default-redirectscheme@kubernetescrd
+    creationTimestamp: '2023-02-10T11:38:56Z'
+    generation: 1
+    labels:
+      app.kubernetes.io/instance: reposilite
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: reposilite
+      app.kubernetes.io/version: 3.3.0
+      helm.sh/chart: reposilite-1.1.0
+    name: reposilite
+    namespace: reposilite
+    resourceVersion: '110321090'
+    uid: 6663b627-f81c-43f6-af2e-2cb337b3d67b
+  spec:
+    rules:
+    - host: mvn.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: reposilite
+              port:
+                number: 8080
+          path: /
+          pathType: Prefix
+    tls:
+    - secretName: reposilite-tls
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: coder
+      meta.helm.sh/release-namespace: shopee-operating
+      traefik.ingress.kubernetes.io/router.middlewares: default-redirectscheme@kubernetescrd
+    creationTimestamp: '2023-01-30T10:13:54Z'
+    generation: 1
+    labels:
+      app.kubernetes.io/instance: coder
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: coder
+      app.kubernetes.io/part-of: coder
+      app.kubernetes.io/version: 0.15.3
+      helm.sh/chart: coder-0.15.3
+    name: coder
+    namespace: shopee-operating
+    resourceVersion: '94983829'
+    uid: 4a804ab9-c1c5-4f3a-b4b8-dac24795dee7
+  spec:
+    rules:
+    - host: coder.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: coder
+              port:
+                name: http
+          path: /
+          pathType: Prefix
+    - host: '*.coder.dv.shopee.io'
+      http:
+        paths:
+        - backend:
+            service:
+              name: coder
+              port:
+                name: http
+          path: /
+          pathType: Prefix
+    tls:
+    - hosts:
+      - coder.dv.shopee.io
+      secretName: coder-tls
+    - hosts:
+      - '*.coder.dv.shopee.io'
+      secretName: coder-tls
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-09-14T11:57:25Z'
+    generation: 1
+    labels:
+      app.kubernetes.io/instance: proxy
+      app.kubernetes.io/name: proxy
+      app.kubernetes.io/part-of: proxy
+    name: proxy
+    namespace: shopee-operating
+    resourceVersion: '894895171'
+    uid: e227a219-fc35-4fb3-9190-74294af5fd14
+  spec:
+    rules:
+    - host: p.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: proxy
+              port:
+                name: proxy-ws
+          path: /ws
+          pathType: Prefix
+        - backend:
+            service:
+              name: proxy
+              port:
+                name: proxy-ws-1
+          path: /ws1
+          pathType: Prefix
+        - backend:
+            service:
+              name: proxy
+              port:
+                name: proxy-ws-2
+          path: /ws2
+          pathType: Prefix
+        - backend:
+            service:
+              name: proxy
+              port:
+                name: proxy-ws-3
+          path: /ws3
+          pathType: Prefix
+        - backend:
+            service:
+              name: proxy
+              port:
+                name: proxy-ws-4
+          path: /ws4
+          pathType: Prefix
+    tls:
+    - hosts:
+      - p.dv.shopee.io
+      secretName: proxy-tls
+    - hosts:
+      - '*.p.dv.shopee.io'
+      secretName: proxy-tls
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/router.middlewares: default-redirectscheme@kubernetescrd
+    creationTimestamp: '2023-02-07T07:56:45Z'
+    generation: 1
+    name: tooljet
+    namespace: shopee-operating
+    resourceVersion: '105886297'
+    uid: a825cd8b-2385-4557-8c8c-9f9f9ab8a0a9
+  spec:
+    rules:
+    - host: tj.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: tooljet
+              port:
+                number: 80
+          path: /
+          pathType: Prefix
+    tls:
+    - secretName: tooljet-tls
+  status:
+    loadBalancer: {}
+- apiVersion: networking.k8s.io/v1
+  kind: Ingress
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: adminer
+      meta.helm.sh/release-namespace: tidb-tenant
+    creationTimestamp: '2023-01-12T12:37:45Z'
+    generation: 1
+    labels:
+      app: adminer
+      app.kubernetes.io/managed-by: Helm
+      chart: adminer-0.2.1
+      heritage: Helm
+      release: adminer
+    name: adminer-ingress
+    namespace: tidb-tenant
+    resourceVersion: '66265639'
+    uid: edb13786-8720-4bf5-84b7-32de99445157
+  spec:
+    rules:
+    - host: 1.adm.td.dv.shopee.io
+      http:
+        paths:
+        - backend:
+            service:
+              name: adminer
+              port:
+                name: http
+          path: /
+          pathType: ImplementationSpecific
+  status:
+    loadBalancer: {}
+kind: List
+metadata:
+  resourceVersion: ''
+  selfLink: ''

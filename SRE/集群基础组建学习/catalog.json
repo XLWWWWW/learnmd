@@ -1,0 +1,466 @@
+[
+  {
+    "namespace": "anchor",
+    "name": "anchor-minion",
+    "kind": "DaemonSet",
+    "group": "网络",
+    "role": "节点侧网络代理；初始化 CNI 目录，接入 IPAM 配置与容器网络环境。",
+    "configmaps": [
+      "cluster-id",
+      "cni-config",
+      "minion-config"
+    ]
+  },
+  {
+    "namespace": "core-dump-handler",
+    "name": "core-dump-handler",
+    "kind": "DaemonSet",
+    "group": "节点运维",
+    "role": "处理本地崩溃材料；参数声明压缩、inotify 与 S3 输出。",
+    "configmaps": []
+  },
+  {
+    "namespace": "ecp-system",
+    "name": "eks-logcleaner",
+    "kind": "DaemonSet",
+    "group": "节点运维",
+    "role": "平台日志清理配套；已确认挂载与入口程序，清理策略未确认。",
+    "configmaps": []
+  },
+  {
+    "namespace": "ecp-system",
+    "name": "shopee-containerd-proxy",
+    "kind": "DaemonSet",
+    "group": "平台管控",
+    "role": "面向平台的运行时代理；挂载 containerd socket 与日志，API 范围待确认。",
+    "configmaps": []
+  },
+  {
+    "namespace": "kube-galio-ecp-system",
+    "name": "controlplane-readiness-check",
+    "kind": "DaemonSet",
+    "group": "节点运维",
+    "role": "探测本机 API Server、Controller Manager 与 Scheduler 的健康接口。",
+    "configmaps": []
+  },
+  {
+    "namespace": "kube-galio-ecp-system",
+    "name": "kube-galio-readiness-probe",
+    "kind": "DaemonSet",
+    "group": "节点运维",
+    "role": "new-node 标签节点的接入检查模板；当前没有目标节点。",
+    "configmaps": []
+  },
+  {
+    "namespace": "kube-system",
+    "name": "kube-proxy",
+    "kind": "DaemonSet",
+    "group": "网络",
+    "role": "观察服务 / 后端并维护节点 Service 转发规则；本次配置声明 IPVS / sh。",
+    "configmaps": [
+      "kube-proxy"
+    ]
+  },
+  {
+    "namespace": "kube-system",
+    "name": "node-local-dns",
+    "kind": "DaemonSet",
+    "group": "网络",
+    "role": "每节点 DNS 缓存；集群域按当前 Corefile 转发至 192.168.0.11。",
+    "configmaps": [
+      "kube-dns",
+      "node-local-dns"
+    ]
+  },
+  {
+    "namespace": "kube-system",
+    "name": "node-problem-detector",
+    "kind": "DaemonSet",
+    "group": "节点运维",
+    "role": "匹配内核 / 运行时日志与定期检查，把问题上报为事件、条件和指标。",
+    "configmaps": [
+      "node-problem-detector-config"
+    ]
+  },
+  {
+    "namespace": "kube-system",
+    "name": "ntpd",
+    "kind": "DaemonSet",
+    "group": "节点运维",
+    "role": "指定 Vespa 节点的时间同步容器，配置 ntp.shopee.io。",
+    "configmaps": [
+      "ntp-config"
+    ]
+  },
+  {
+    "namespace": "kube-system",
+    "name": "pam-reporter",
+    "kind": "DaemonSet",
+    "group": "平台管控",
+    "role": "master 节点 PAM 上报配套；具体字段与接收链路待确认。",
+    "configmaps": []
+  },
+  {
+    "namespace": "lens-metrics",
+    "name": "node-exporter",
+    "kind": "DaemonSet",
+    "group": "可观测",
+    "role": "宿主机 OS 资源指标。",
+    "configmaps": []
+  },
+  {
+    "namespace": "log-filebeat",
+    "name": "deep-vespa-filebeat-querysample",
+    "kind": "DaemonSet",
+    "group": "日志",
+    "role": "读取 Vespa query_sample.log 并发送 Kafka，持久化采集位点。",
+    "configmaps": [
+      "filebeat-config-querysample"
+    ]
+  },
+  {
+    "namespace": "longhorn-system",
+    "name": "engine-image-ei-b28559b4",
+    "kind": "DaemonSet",
+    "group": "存储",
+    "role": "向宿主机安装引擎二进制；存在该 Pod 不代表节点正在承载某个业务卷。",
+    "configmaps": []
+  },
+  {
+    "namespace": "longhorn-system",
+    "name": "engine-image-ei-f9e7c473",
+    "kind": "DaemonSet",
+    "group": "存储",
+    "role": "向宿主机安装引擎二进制；存在该 Pod 不代表节点正在承载某个业务卷。",
+    "configmaps": []
+  },
+  {
+    "namespace": "longhorn-system",
+    "name": "longhorn-csi-plugin",
+    "kind": "DaemonSet",
+    "group": "存储",
+    "role": "节点侧 CSI 驱动、kubelet 注册和卷挂载接口；当前 desired=0。",
+    "configmaps": []
+  },
+  {
+    "namespace": "longhorn-system",
+    "name": "longhorn-manager",
+    "kind": "DaemonSet",
+    "group": "存储",
+    "role": "Longhorn 管理控制器与 API；调谐卷、节点、引擎和副本。",
+    "configmaps": []
+  },
+  {
+    "namespace": "monitoring",
+    "name": "shopee-cadvisor",
+    "kind": "DaemonSet",
+    "group": "可观测",
+    "role": "容器 / cgroup 资源指标，Shopee 定制版本。",
+    "configmaps": []
+  },
+  {
+    "namespace": "spire",
+    "name": "spire-cls-94kdwxfj-agent",
+    "kind": "DaemonSet",
+    "group": "身份",
+    "role": "节点 / 工作负载证明与身份 API；向接入的进程提供 SPIFFE 身份材料。",
+    "configmaps": [
+      "spire-bundle",
+      "spire-cls-94kdwxfj-agent"
+    ]
+  },
+  {
+    "namespace": "traefik-labs",
+    "name": "traefik",
+    "kind": "DaemonSet",
+    "group": "入口",
+    "role": "运行 HTTP/TCP/UDP 路由的数据面；消费 Ingress 与 Traefik CRD。",
+    "configmaps": []
+  },
+  {
+    "namespace": "anchor",
+    "name": "anchor-ipam-shim",
+    "kind": "Deployment",
+    "group": "网络",
+    "role": "IPAM 接口适配服务；复用 minion-config 与 cluster-id，公开 8080 服务端口。",
+    "configmaps": [
+      "cluster-id",
+      "minion-config"
+    ]
+  },
+  {
+    "namespace": "anchor",
+    "name": "anchor-operator",
+    "kind": "Deployment",
+    "group": "网络",
+    "role": "全局 Anchor 管理控制器；配置含分阶段升级与告警输出，具体私有流程未完全确认。",
+    "configmaps": [
+      "operator-configmap"
+    ]
+  },
+  {
+    "namespace": "cert-manager",
+    "name": "acmedns",
+    "kind": "Deployment",
+    "group": "证书",
+    "role": "DNS-01 记录更新 API 与 DNS 服务，配置使用 PostgreSQL 后端。",
+    "configmaps": [
+      "acmedns"
+    ]
+  },
+  {
+    "namespace": "cert-manager",
+    "name": "acmedns-coredns",
+    "kind": "Deployment",
+    "group": "证书",
+    "role": "证书域的 DNS 模板、委派记录与转发；不同于集群服务发现 DNS。",
+    "configmaps": [
+      "acmedns-coredns"
+    ]
+  },
+  {
+    "namespace": "cert-manager",
+    "name": "cert-manager",
+    "kind": "Deployment",
+    "group": "证书",
+    "role": "证书申请、续期与 ACME 工作流控制器。",
+    "configmaps": []
+  },
+  {
+    "namespace": "cert-manager",
+    "name": "cert-manager-cainjector",
+    "kind": "Deployment",
+    "group": "证书",
+    "role": "向相应 API 对象注入 CA 信任材料。",
+    "configmaps": []
+  },
+  {
+    "namespace": "cert-manager",
+    "name": "cert-manager-webhook",
+    "kind": "Deployment",
+    "group": "证书",
+    "role": "证书相关资源的准入校验与处理服务。",
+    "configmaps": []
+  },
+  {
+    "namespace": "ecp-system",
+    "name": "viewer-aggregator-controller-manager",
+    "kind": "Deployment",
+    "group": "平台管控",
+    "role": "Viewer 聚合控制器；RBAC 绑定不可读取，具体规则待确认。",
+    "configmaps": []
+  },
+  {
+    "namespace": "gateway-system",
+    "name": "gateway-api-admission-server",
+    "kind": "Deployment",
+    "group": "入口",
+    "role": "校验 Gateway API 对象；本身不转发业务请求。",
+    "configmaps": []
+  },
+  {
+    "namespace": "kube-galio-ecp-system",
+    "name": "kube-galio-node-readiness-checking-pod",
+    "kind": "Deployment",
+    "group": "节点运维",
+    "role": "Galio 节点检查配套的样本工作负载；完整调用方式未确认。",
+    "configmaps": []
+  },
+  {
+    "namespace": "kube-system",
+    "name": "coredns",
+    "kind": "Deployment",
+    "group": "网络",
+    "role": "集群 DNS 服务发现与上游转发；由 kube-dns Service 选择。",
+    "configmaps": [
+      "coredns"
+    ]
+  },
+  {
+    "namespace": "kube-system",
+    "name": "kinitiras-webhook",
+    "kind": "Deployment",
+    "group": "平台管控",
+    "role": "平台对象准入、变换与校验服务；具体策略不能仅由名称推定。",
+    "configmaps": []
+  },
+  {
+    "namespace": "kube-system",
+    "name": "kube-defender",
+    "kind": "Deployment",
+    "group": "平台管控",
+    "role": "平台防护 / 管控服务；实际私有策略待确认。",
+    "configmaps": []
+  },
+  {
+    "namespace": "kube-system",
+    "name": "migrator",
+    "kind": "Deployment",
+    "group": "平台管控",
+    "role": "API 对象存储版本迁移配套；与业务数据卷迁移不同。",
+    "configmaps": []
+  },
+  {
+    "namespace": "kube-system",
+    "name": "snapshot-controller",
+    "kind": "Deployment",
+    "group": "存储",
+    "role": "集群通用 VolumeSnapshot 控制器，协同 CSI 快照侧组件。",
+    "configmaps": []
+  },
+  {
+    "namespace": "lens-metrics",
+    "name": "kube-state-metrics",
+    "kind": "Deployment",
+    "group": "可观测",
+    "role": "将 Kubernetes 对象状态导出为指标，不直接测量 CPU / 内存消耗。",
+    "configmaps": []
+  },
+  {
+    "namespace": "local-path-storage",
+    "name": "local-path-provisioner",
+    "kind": "Deployment",
+    "group": "存储",
+    "role": "自动管理本地目录型 PV；不提供跨节点复制。",
+    "configmaps": [
+      "local-path-config"
+    ]
+  },
+  {
+    "namespace": "longhorn-system",
+    "name": "csi-attacher",
+    "kind": "Deployment",
+    "group": "存储",
+    "role": "将 Kubernetes 卷附加 / 分离控制请求连接到 CSI 驱动。",
+    "configmaps": []
+  },
+  {
+    "namespace": "longhorn-system",
+    "name": "csi-provisioner",
+    "kind": "Deployment",
+    "group": "存储",
+    "role": "根据 PVC / StorageClass 调用 CSI 创建与删除卷接口。",
+    "configmaps": []
+  },
+  {
+    "namespace": "longhorn-system",
+    "name": "csi-resizer",
+    "kind": "Deployment",
+    "group": "存储",
+    "role": "将卷扩容请求连接到 CSI 驱动。",
+    "configmaps": []
+  },
+  {
+    "namespace": "longhorn-system",
+    "name": "csi-snapshotter",
+    "kind": "Deployment",
+    "group": "存储",
+    "role": "CSI 快照侧控制器，衔接快照对象与驱动快照接口。",
+    "configmaps": []
+  },
+  {
+    "namespace": "longhorn-system",
+    "name": "longhorn-admission-webhook",
+    "kind": "Deployment",
+    "group": "存储",
+    "role": "Longhorn CR 的准入变换 / 校验。",
+    "configmaps": []
+  },
+  {
+    "namespace": "longhorn-system",
+    "name": "longhorn-conversion-webhook",
+    "kind": "Deployment",
+    "group": "存储",
+    "role": "Longhorn CR 的 API 版本表示转换。",
+    "configmaps": []
+  },
+  {
+    "namespace": "longhorn-system",
+    "name": "longhorn-driver-deployer",
+    "kind": "Deployment",
+    "group": "存储",
+    "role": "管理 Longhorn CSI 驱动组件的部署。",
+    "configmaps": []
+  },
+  {
+    "namespace": "longhorn-system",
+    "name": "longhorn-recovery-backend",
+    "kind": "Deployment",
+    "group": "存储",
+    "role": "Longhorn 恢复协调配套；上游常用于共享卷恢复，私有版本内部实现未核验。",
+    "configmaps": []
+  },
+  {
+    "namespace": "longhorn-system",
+    "name": "longhorn-ui",
+    "kind": "Deployment",
+    "group": "存储",
+    "role": "Longhorn 管理界面；不是数据 I/O 路径。",
+    "configmaps": []
+  },
+  {
+    "namespace": "minio-operator",
+    "name": "console",
+    "kind": "Deployment",
+    "group": "应用配套",
+    "role": "MinIO Operator 管理控制台；本次 Ready 0/1，租户对象存储需另外看租户状态。",
+    "configmaps": []
+  },
+  {
+    "namespace": "minio-operator",
+    "name": "minio-operator",
+    "kind": "Deployment",
+    "group": "应用配套",
+    "role": "观察 MinIO Tenant CR 并管理对象存储工作负载；不属于 Kubernetes 核心存储接口本身。",
+    "configmaps": []
+  },
+  {
+    "namespace": "lens-metrics",
+    "name": "prometheus",
+    "kind": "StatefulSet",
+    "group": "可观测",
+    "role": "指标采集、时间序列存储与规则执行；本次 Pending，不能视为可用监控闭环。",
+    "configmaps": [
+      "prometheus-config",
+      "prometheus-rules"
+    ]
+  },
+  {
+    "namespace": "monitoring",
+    "name": "kube-state-metrics",
+    "kind": "StatefulSet",
+    "group": "可观测",
+    "role": "将 Kubernetes 对象状态导出为指标，不直接测量 CPU / 内存消耗。",
+    "configmaps": []
+  },
+  {
+    "namespace": "super-compute-system",
+    "name": "eks-sli-slo-metrics-exporter",
+    "kind": "StatefulSet",
+    "group": "可观测",
+    "role": "按 ETL 配置收集 / 输出 SLI/SLO 指标，配置包含监控 API 与 Kafka。",
+    "configmaps": [
+      "eks-sli-slo-metrics-exporter-config"
+    ]
+  },
+  {
+    "namespace": "super-compute-system",
+    "name": "insight-meta-exporter",
+    "kind": "StatefulSet",
+    "group": "可观测",
+    "role": "Kubernetes 元数据输出配套；配置包含 k8s 与 Kafka。",
+    "configmaps": [
+      "insight-meta-exporter-config"
+    ]
+  },
+  {
+    "namespace": "super-compute-system",
+    "name": "insight-store-metrics-exporter",
+    "kind": "StatefulSet",
+    "group": "可观测",
+    "role": "监控平台指标处理与输出配套；部分配置依赖 SPIRE socket。",
+    "configmaps": [
+      "metrics-exporter-config"
+    ]
+  }
+]

@@ -1,0 +1,804 @@
+apiVersion: v1
+items:
+- apiVersion: admissionregistration.k8s.io/v1
+  kind: MutatingWebhookConfiguration
+  metadata:
+    annotations:
+      cert-manager.io/inject-ca-from-secret: cert-manager/cert-manager-webhook-ca
+      meta.helm.sh/release-name: cert-manager
+      meta.helm.sh/release-namespace: cert-manager
+    creationTimestamp: '2023-01-21T11:24:53Z'
+    generation: 7
+    labels:
+      app: webhook
+      app.kubernetes.io/component: webhook
+      app.kubernetes.io/instance: cert-manager
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: webhook
+      app.kubernetes.io/version: v1.10.2
+      helm.sh/chart: cert-manager-v1.10.2
+    name: cert-manager-webhook
+    resourceVersion: '5592112821'
+    uid: 5519ff38-7152-4e67-adba-ee194ba933c4
+  webhooks:
+  - admissionReviewVersions:
+    - v1
+    clientConfig:
+      caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJ3akNDQVVpZ0F3SUJBZ0lSQUlBSVZENDFIK0M3TDAyaHpYdFlUTTh3Q2dZSUtvWkl6ajBFQXdNd0lqRWcKTUI0R0ExVUVBeE1YWTJWeWRDMXRZVzVoWjJWeUxYZGxZbWh2YjJzdFkyRXdIaGNOTWpZd05USXlNRE15TlRBNApXaGNOTWpjd05USXlNRE15TlRBNFdqQWlNU0F3SGdZRFZRUURFeGRqWlhKMExXMWhibUZuWlhJdGQyVmlhRzl2CmF5MWpZVEIyTUJBR0J5cUdTTTQ5QWdFR0JTdUJCQUFpQTJJQUJPMmdsQ29SMWpoNUhKRDBjSlAyTFE4UUdlVVQKcnpOS1NWTTdxc3VobHdzdlR4Q3JURXo4RmRBOG0wbUw4SWR4bFpJUmhvbk5kZmZ3c3AvR2ZvSVlRc3prMXNUQgpISWJJamlyejdCWWZMZHBUQy9QQkpiWFd0QzUzWXBXUXdIRWR2Nk5DTUVBd0RnWURWUjBQQVFIL0JBUURBZ0trCk1BOEdBMVVkRXdFQi93UUZNQU1CQWY4d0hRWURWUjBPQkJZRUZHMldVdjhNWFY4YkZRcm5DdzJEYVB1bURDM0MKTUFvR0NDcUdTTTQ5QkFNREEyZ0FNR1VDTUY4WEV1UWdHY0ZTeFYxTExLZ1BtZDhhTVJqRXIyeGlCK2FIdEV2dAorSk1nQTF4R0E2b1VKUEZudnF3VkRSdG4yUUl4QVA1eW5RaCs1SHo4Qmw0VHBaSVJTNVFERFBNTTA4TVBxMUhwCjRvc2lKZWxVdFJzRjBJUHR2WThCNjVHSDdQb05EUT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+      service:
+        name: cert-manager-webhook
+        namespace: cert-manager
+        path: /mutate
+        port: 443
+    failurePolicy: Fail
+    matchPolicy: Equivalent
+    name: webhook.cert-manager.io
+    namespaceSelector: {}
+    objectSelector: {}
+    reinvocationPolicy: Never
+    rules:
+    - apiGroups:
+      - cert-manager.io
+      - acme.cert-manager.io
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - '*/*'
+      scope: '*'
+    sideEffects: None
+    timeoutSeconds: 10
+- apiVersion: admissionregistration.k8s.io/v1
+  kind: MutatingWebhookConfiguration
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-17T12:18:23Z'
+    generation: 2
+    name: cockroach-operator-mutating-webhook-configuration
+    resourceVersion: '73994778'
+    uid: 2d049411-4ddb-466f-a327-7a6b853a725d
+  webhooks:
+  - admissionReviewVersions:
+    - v1
+    clientConfig:
+      caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUZIRENDQXdTZ0F3SUJBZ0lCQVRBTkJna3Foa2lHOXcwQkFRc0ZBREFnTVI0d0hBWURWUVFLRXhWRGIyTnIKY205aFkyZ2dSRUlnVDNCbGNtRjBiM0l3SGhjTk1qTXdNVEUzTVRJeE9ETTFXaGNOTXpNd01URTBNVEl4T0RNMQpXakFnTVI0d0hBWURWUVFLRXhWRGIyTnJjbTloWTJnZ1JFSWdUM0JsY21GMGIzSXdnZ0lpTUEwR0NTcUdTSWIzCkRRRUJBUVVBQTRJQ0R3QXdnZ0lLQW9JQ0FRQ3RRQ1h4Znk3cFZuaysrS3I3Z1dXdE9sT0VvWU14SWQ0RFB0R2oKaHpuOUl2OXlEdUwyTW9EWkQxTlpaendvWit4N09pNzVSS2lhNUkvVGowTERhR2ExWEVKTlJubzlCci9VQjBSawpBQ2p4YkhqNkxnVTh5bHlxS0tEamVINGozdHgxbzVZOGZyL2tPVWRGdW5RWGlad3JjLzJra2YwSkN4dkxDRlhMCmpKdXRybFlpZjNGajdVbDAwdXgrYWZGS2pwVDV2YkdyUkNPM1dsbkdXL2N4ZHc0Nk9IOWdFUVJKSTcyamNyYzkKbXBISGRtTkRwYTI5MkxoWWdsa0RFcGNCalNaL1NXZ1o0SHJNeW9KWkNTVEVrU21yRGJXSFhtRjJjcXFnV2puMwpnekZwVkRld29sdE14N1lYeHQ2NXNKSnk0aVZla0xPdm9HTisyVDltQkhwUUZlTFFockdTcEpRRW56cHErRkR0Ci9paWthTHZ0NkRrczE2NW5YalM1bVRndnBpaHUwTFZteWtPNDJ0ZVhZeFppK28rRDZ6WGJIdFU0cnJiOERab20KcTlhbjJTekR1SXQ5VGFoS0x0TEZ1Z3VvZ0hBWlM1NTZSaWFoMHU0bzUxK09aTElIaVhYZ05DNEFTUDdNeGd1aQpwZVgvN0xGQWJQL1Z5V3ZGQ1U5bysxUEd2cW4yTWp3UFJjWVRCQ21ieUF3T2hoczRuT3JTQjdBN0E3akRnYUhCCitLcHNHZUpQNnJadHI1RnpvUjlQbHpaRUhDOHJvV2k1dzlQTkgrT2EvT21GZlo0anFWWFZhcW1tREg4QmRzUUUKUTNqbHYzcnNUT3NLR0t1dDlJcFJ1ZVMwa3Z0MGpZY0krT3dCMWtzelJGdm92TGR3Z1J6cFlBdzR5QjRNalRoeApSTGJxbFFJREFRQUJvMkV3WHpBT0JnTlZIUThCQWY4RUJBTUNBb1F3SFFZRFZSMGxCQll3RkFZSUt3WUJCUVVICkF3SUdDQ3NHQVFVRkJ3TUJNQThHQTFVZEV3RUIvd1FGTUFNQkFmOHdIUVlEVlIwT0JCWUVGQVM3YTZFYWJ1MDUKMGM1TElNcEdJUE9KZUVSZE1BMEdDU3FHU0liM0RRRUJDd1VBQTRJQ0FRQUtkNFJRQWZZMjVSWTRaQ0hHcHpCLwpIVDNPRXM4ZlBrYnExQ1U3VUs3cnZJbHZKSUYvQk1SbU9LSklkaWRmZFd2MG5ob3hNYVYzM3RpNVRjTmsvc1FhClFSSzFmdERORmllUk9EWkJsVWE4YjQ5TmxGbHdNR2xVN1B6QnJkM0xmWmgvR3RJTWIwZVRqUjN4YlFzSWdrcWkKRElTZmY3UndBRXFqZDZpMHowZnRSYUlSbjFEVm8rRkQzVWRFb2VhcjZaZkVTQUJHc1VYcUYyQXlVbkpvWVNGeQpMaHFRL0ZGbFUvbEQ5Vm83YUFtQlYyLzJyZ1ZPa1FZQ2VjRlRYbWoyUkUrS0NDWXpsbnJkUVd3M0V1MlB3YU1qCkRobE5QWThtMzZ3ajBCOGNrMkEzdnlXUXRZQks1OHh3RnlNR0lwSytjR2VBYnM0RFV5Mng4K2dpS1lrdUJyeXUKaEVBQTFuR3FHWXRISkpKdGNweGl4MG9CWktBZllKZTV3czhzYThaa0hneU1qemZQdDFxbXQwb0xDaDU5d1pBbQo5TWFnMVNTM3JYWkJOVEU1S3dOOHZHcWtKRWd5K3hDNEtKQ1k2cDM0bFNGUGdyQktZUlZDVDF2Q0FPMTZtMXFUCkRHVTVHWGlpOFdJR3g0elZZZlpoWW1aODNSSDFoTHk1K2VZdzBZYXhDSUl5NUZSSktJa2EzU0ltMkdqV00rUkUKRGlodkZXamNsK0NrU1Y5RVhKZ2VvdnR6K1k4bStoZmNFZ0cwZVVRcldGSm8xcnVYdU9zdDVxTjRzelMrd2plagpnSmVpUHhjK3Q0ZkViME5IYzI3YmM3V3M1M3RRa0xDZW1mc3FXMndpcWMwczFRNWV6NFp2N05UL1FOSGhIV1pRCmY4N1FZZ2k2TGE1QVBBbTRyTmtSNEE9PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+      service:
+        name: cockroach-operator-webhook-service
+        namespace: cockroach-operator-system
+        path: /mutate-crdb-cockroachlabs-com-v1alpha1-crdbcluster
+        port: 443
+    failurePolicy: Fail
+    matchPolicy: Equivalent
+    name: mcrdbcluster.kb.io
+    namespaceSelector: {}
+    objectSelector: {}
+    reinvocationPolicy: Never
+    rules:
+    - apiGroups:
+      - crdb.cockroachlabs.com
+      apiVersions:
+      - v1alpha1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - crdbclusters
+      scope: '*'
+    sideEffects: None
+    timeoutSeconds: 10
+- apiVersion: admissionregistration.k8s.io/v1
+  kind: MutatingWebhookConfiguration
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: '3'
+    creationTimestamp: '2023-06-28T10:53:26Z'
+    generation: 6
+    labels:
+      app.kubernetes.io/instance: kinitiras-webhook-cls-94kdwxfj
+    name: kinitiras-webhook
+    resourceVersion: '5662212512'
+    uid: e045cc18-7262-42f2-b114-33e4fe4ab895
+  webhooks:
+  - admissionReviewVersions:
+    - v1
+    - v1beta1
+    clientConfig:
+      caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUN2RENDQWFRQ0NRQzQwWURqNUxSUndEQU5CZ2txaGtpRzl3MEJBUXNGQURBZk1SMHdHd1lEVlFRRERCUnIKYVc1cGRHbHlZWE10ZDJWaWFHOXZhMTlqWVRBZ0Z3MHlOVEE0TVRreE1qUTFNelphR0E4eU1qazVNRFl3TkRFeQpORFV6Tmxvd0h6RWRNQnNHQTFVRUF3d1VhMmx1YVhScGNtRnpMWGRsWW1odmIydGZZMkV3Z2dFaU1BMEdDU3FHClNJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUJBUUN5VjFHVVBSTkFwb0lhVGFRTW5Nc2dBQkUzaFpiVjJnRFoKd2gyVkNWSk1CNHV4L3RuNmpVVWFmakhZM3ByQlZwUW1EQVVxdnFsV3dLQjRBRjQrazhFUXR2cHJkbUpsYXVVVwp1cnM5SHJKZTBmM0FrUlNXYVV4UDV1eStMSEM5K1ZXS2pHSGF0b200RUJka0pHYUs4aUhkZDVWN2xMcmU3OEtiCmhPY2l3TjRqV1JLTUpvMmVsZjZuamNwRFB5emRaOC8wOTZZcHRMT0RtcHVSM3d3ajRDTnp3Z0hGUWo2MEZGa08KYUtMOW9sdGhvcHg1c0tyS2I1UkNsZ0ZDa3pvaXJEUGxwWERmeDcxeGVvMGdkbi9kbmozU2p3bExjeWFkRE93MQpKVjdhLzdtK1pzbjZ1bGNyeW56bXBOUlhkd09uUjN4U25SdTV4b1pRWU5HZEtNTDR1dVJQQWdNQkFBRXdEUVlKCktvWklodmNOQVFFTEJRQURnZ0VCQUJSNHo2TU9vTTJXOGgvKzUwdGp3UnJ2cEQ2RUlwWGpnaytJZXVnNkNEUEYKZHp5QzRtSnF3RU9tQ1VNc0lsMHdWNlRUYW1QL3BPS2tLdVpkankvNUlUSko2Z1pPaWZBclRKbG52b1ZKdGszawpGQ0UrVGdpVVhiTktBWDljTk1ZYVYyRHNZQ0lPTlhjeVY0S1E4UWV2cldicVNwUk1iWHRZTW43ajUxSFVzUUJvCmNGSzNPWktjb3BpYXNleFlxaUlpeFA4TjlYYzlUNnJLNHEwNUl5TDVhemtQVmFpQlZSbzdIbStRVVUzOUpPQ00KOHhyVEhVb0g1OS9UVldzdGlGYWpOZUxlK1ZYWjFXU3U5b09yWlAyZGpkbHl5cWxWQkFjQzN4Y3lDczdCSnFNMgpQdjRBVFM1aDZMT2dqSTJpcURzcVlRQncyZ1FkT0dPZXU1dEtjTWlVWi9jPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+      service:
+        name: kinitiras-webhook
+        namespace: kube-system
+        path: /mutate
+        port: 17443
+    failurePolicy: Fail
+    matchPolicy: Equivalent
+    name: all.webhook.kinitiras.io
+    namespaceSelector: {}
+    objectSelector:
+      matchExpressions:
+      - key: app.kubernetes.io/name
+        operator: NotIn
+        values:
+        - kinitiras-webhook
+      - key: webhook
+        operator: NotIn
+        values:
+        - ignore
+    reinvocationPolicy: Never
+    rules:
+    - apiGroups:
+      - '*'
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      resources:
+      - pods
+      scope: '*'
+    sideEffects: None
+    timeoutSeconds: 30
+  - admissionReviewVersions:
+    - v1
+    - v1beta1
+    clientConfig:
+      caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUN2RENDQWFRQ0NRQzQwWURqNUxSUndEQU5CZ2txaGtpRzl3MEJBUXNGQURBZk1SMHdHd1lEVlFRRERCUnIKYVc1cGRHbHlZWE10ZDJWaWFHOXZhMTlqWVRBZ0Z3MHlOVEE0TVRreE1qUTFNelphR0E4eU1qazVNRFl3TkRFeQpORFV6Tmxvd0h6RWRNQnNHQTFVRUF3d1VhMmx1YVhScGNtRnpMWGRsWW1odmIydGZZMkV3Z2dFaU1BMEdDU3FHClNJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUJBUUN5VjFHVVBSTkFwb0lhVGFRTW5Nc2dBQkUzaFpiVjJnRFoKd2gyVkNWSk1CNHV4L3RuNmpVVWFmakhZM3ByQlZwUW1EQVVxdnFsV3dLQjRBRjQrazhFUXR2cHJkbUpsYXVVVwp1cnM5SHJKZTBmM0FrUlNXYVV4UDV1eStMSEM5K1ZXS2pHSGF0b200RUJka0pHYUs4aUhkZDVWN2xMcmU3OEtiCmhPY2l3TjRqV1JLTUpvMmVsZjZuamNwRFB5emRaOC8wOTZZcHRMT0RtcHVSM3d3ajRDTnp3Z0hGUWo2MEZGa08KYUtMOW9sdGhvcHg1c0tyS2I1UkNsZ0ZDa3pvaXJEUGxwWERmeDcxeGVvMGdkbi9kbmozU2p3bExjeWFkRE93MQpKVjdhLzdtK1pzbjZ1bGNyeW56bXBOUlhkd09uUjN4U25SdTV4b1pRWU5HZEtNTDR1dVJQQWdNQkFBRXdEUVlKCktvWklodmNOQVFFTEJRQURnZ0VCQUJSNHo2TU9vTTJXOGgvKzUwdGp3UnJ2cEQ2RUlwWGpnaytJZXVnNkNEUEYKZHp5QzRtSnF3RU9tQ1VNc0lsMHdWNlRUYW1QL3BPS2tLdVpkankvNUlUSko2Z1pPaWZBclRKbG52b1ZKdGszawpGQ0UrVGdpVVhiTktBWDljTk1ZYVYyRHNZQ0lPTlhjeVY0S1E4UWV2cldicVNwUk1iWHRZTW43ajUxSFVzUUJvCmNGSzNPWktjb3BpYXNleFlxaUlpeFA4TjlYYzlUNnJLNHEwNUl5TDVhemtQVmFpQlZSbzdIbStRVVUzOUpPQ00KOHhyVEhVb0g1OS9UVldzdGlGYWpOZUxlK1ZYWjFXU3U5b09yWlAyZGpkbHl5cWxWQkFjQzN4Y3lDczdCSnFNMgpQdjRBVFM1aDZMT2dqSTJpcURzcVlRQncyZ1FkT0dPZXU1dEtjTWlVWi9jPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+      service:
+        name: kinitiras-webhook
+        namespace: kube-system
+        path: /mutate
+        port: 17443
+    failurePolicy: Fail
+    matchPolicy: Equivalent
+    name: policy.webhook.kinitiras.io
+    namespaceSelector: {}
+    objectSelector:
+      matchLabels:
+        kinitiras.kcloudlabs.io/webhook: enabled
+    reinvocationPolicy: Never
+    rules:
+    - apiGroups:
+      - policy.kcloudlabs.io
+      apiVersions:
+      - v1
+      - v1alpha1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - overridepolicies
+      - clusteroverridepolicies
+      - clustervalidatepolicies
+      scope: '*'
+    sideEffects: None
+    timeoutSeconds: 30
+- apiVersion: admissionregistration.k8s.io/v1
+  kind: MutatingWebhookConfiguration
+  metadata:
+    annotations:
+      objectset.rio.cattle.io/applied: H4sIAAAAAAAA/8yWQVPbPBCG/8o3exaJHedLiWd6KCF0mlIGEswBJoe1vLFFZMkjyUmZTP57RyZhSoHSU8zN1qudffaVtd4NlOQwQ4cQbwCV0g6d0Mr6V53eE3eWXMcI3eHonKSO0F2RQQzA3tT1WpE5yldLiKG7Ctl/34XKPs+IG3LvhiksCWKQWuWFNupoTWmh9fKI4z+F2gr5s3j7YB2VsGXADTW1XYuSrMOygljVUjKQmJL8a8UF2gJiGOAxLhZhFA2DEIdhOjyOBgEd9waDXvSpH0QB9f7vD/oDn+2tOsraodPGb9ktWYjvNoBZKawVWk1pJWh9Q8Y+nsMdrEKYM+BSkHIjrRYi96wcT2qVSZ/kfBa481k4mibZ5FqcnE5vJsksuZ1cBWfJtNECN1qGk1kyWdPy4vTqJnm4Dc6iWTI5uQ3kCBhYMivhndu8IH8i29cAj9W9ZTWDCl3xePbdXUi3KVto5VVtHMTDfj/abhksUMja0KWWgj9ADGcoJDAo0fHiaXH8E7mDJ1N3Hnb2mTtCAwNTS9p5WYmvRtdV497vm+bMa8+9Tclhzyu6IrP/+O9gNB1/uR4Dg+Ty1D/MGRiyuja8SQIp8qXPMGdgua481sXelAy27HAUQuWixJw+CMs3z/IDFeZkPghSY49vcnupXSqls9YZVlrWZesUpHKhWqcwxGtjhMrvdXoglteNOOQ1/pNAm6pA1VJyW6Ch8qA94/V+ftBr8cIFhZUttGv/PlRScGzLhbryE0LaDDdtMTSTzDu/eL8sMhovFn5m9KJWBNv59lcAAAD//9SyUFtVCwAA
+      objectset.rio.cattle.io/id: ''
+      objectset.rio.cattle.io/owner-gvk: /v1, Kind=Secret
+      objectset.rio.cattle.io/owner-name: longhorn-webhook-ca
+      objectset.rio.cattle.io/owner-namespace: longhorn-system
+    creationTimestamp: '2022-12-29T13:32:05Z'
+    generation: 3
+    labels:
+      objectset.rio.cattle.io/hash: 6a8aff133901a91b98360e82662374030e254646
+    name: longhorn-webhook-mutator
+    resourceVersion: '265339540'
+    uid: ed1fb34e-3410-4d19-a602-ba5c3b23ce9a
+  webhooks:
+  - admissionReviewVersions:
+    - v1
+    clientConfig:
+      caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJwekNDQVUyZ0F3SUJBZ0lCQURBS0JnZ3Foa2pPUFFRREFqQTdNUnd3R2dZRFZRUUtFeE5rZVc1aGJXbGoKYkdsemRHVnVaWEl0YjNKbk1Sc3dHUVlEVlFRREV4SmtlVzVoYldsamJHbHpkR1Z1WlhJdFkyRXdIaGNOTWpJeApNakk1TURnek9ETTVXaGNOTXpJeE1qSTJNRGd6T0RNNVdqQTdNUnd3R2dZRFZRUUtFeE5rZVc1aGJXbGpiR2x6CmRHVnVaWEl0YjNKbk1Sc3dHUVlEVlFRREV4SmtlVzVoYldsamJHbHpkR1Z1WlhJdFkyRXdXVEFUQmdjcWhrak8KUFFJQkJnZ3Foa2pPUFFNQkJ3TkNBQVNQOUxFN3NXQ0lxb0c5dlp3cWQwUlFHc2h5L3pWVUo2MnArdmFrU2l0NwpoWnVrYmdZV0dTOXZoTVBLNlIwd3RZYnFybXNrYVMzN0VNTm45YUJyNXhDOW8wSXdRREFPQmdOVkhROEJBZjhFCkJBTUNBcVF3RHdZRFZSMFRBUUgvQkFVd0F3RUIvekFkQmdOVkhRNEVGZ1FValptV2VRSkUvNTVQUWh5NU9RdUwKbGlWRXJOa3dDZ1lJS29aSXpqMEVBd0lEU0FBd1JRSWhBSUhFT3hYK0lRL3Q2SzRDQmFIWHlydkF0aTd1c2diVwptVVlXeEEwQTI3YTJBaUIwcEtCNGdEdXhwdVduejMzbTdkTVlVTDNxai9Fd2VKL01DTDlXUlV5aEh3PT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
+      service:
+        name: longhorn-admission-webhook
+        namespace: longhorn-system
+        path: /v1/webhook/mutation
+        port: 9443
+    failurePolicy: Fail
+    matchPolicy: Exact
+    name: mutator.longhorn.io
+    namespaceSelector: {}
+    objectSelector: {}
+    reinvocationPolicy: Never
+    rules:
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - backups
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - backingimages
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - backingImageManagers
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - backingimagedatasources
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - nodes
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - volumes
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - engines
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - recurringjobs
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      resources:
+      - engineimages
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      resources:
+      - orphans
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      resources:
+      - sharemanagers
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      resources:
+      - backupvolumes
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      resources:
+      - snapshots
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - replicas
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      resources:
+      - supportbundles
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      resources:
+      - systembackups
+      scope: Namespaced
+    sideEffects: None
+    timeoutSeconds: 10
+- apiVersion: admissionregistration.k8s.io/v1
+  kind: ValidatingWebhookConfiguration
+  metadata:
+    annotations:
+      cert-manager.io/inject-ca-from-secret: cert-manager/cert-manager-webhook-ca
+      meta.helm.sh/release-name: cert-manager
+      meta.helm.sh/release-namespace: cert-manager
+    creationTimestamp: '2023-01-21T11:24:53Z'
+    generation: 7
+    labels:
+      app: webhook
+      app.kubernetes.io/component: webhook
+      app.kubernetes.io/instance: cert-manager
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: webhook
+      app.kubernetes.io/version: v1.10.2
+      helm.sh/chart: cert-manager-v1.10.2
+    name: cert-manager-webhook
+    resourceVersion: '5592112822'
+    uid: 73d3df6c-6d68-4c18-9edd-55d7e45c0a85
+  webhooks:
+  - admissionReviewVersions:
+    - v1
+    clientConfig:
+      caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJ3akNDQVVpZ0F3SUJBZ0lSQUlBSVZENDFIK0M3TDAyaHpYdFlUTTh3Q2dZSUtvWkl6ajBFQXdNd0lqRWcKTUI0R0ExVUVBeE1YWTJWeWRDMXRZVzVoWjJWeUxYZGxZbWh2YjJzdFkyRXdIaGNOTWpZd05USXlNRE15TlRBNApXaGNOTWpjd05USXlNRE15TlRBNFdqQWlNU0F3SGdZRFZRUURFeGRqWlhKMExXMWhibUZuWlhJdGQyVmlhRzl2CmF5MWpZVEIyTUJBR0J5cUdTTTQ5QWdFR0JTdUJCQUFpQTJJQUJPMmdsQ29SMWpoNUhKRDBjSlAyTFE4UUdlVVQKcnpOS1NWTTdxc3VobHdzdlR4Q3JURXo4RmRBOG0wbUw4SWR4bFpJUmhvbk5kZmZ3c3AvR2ZvSVlRc3prMXNUQgpISWJJamlyejdCWWZMZHBUQy9QQkpiWFd0QzUzWXBXUXdIRWR2Nk5DTUVBd0RnWURWUjBQQVFIL0JBUURBZ0trCk1BOEdBMVVkRXdFQi93UUZNQU1CQWY4d0hRWURWUjBPQkJZRUZHMldVdjhNWFY4YkZRcm5DdzJEYVB1bURDM0MKTUFvR0NDcUdTTTQ5QkFNREEyZ0FNR1VDTUY4WEV1UWdHY0ZTeFYxTExLZ1BtZDhhTVJqRXIyeGlCK2FIdEV2dAorSk1nQTF4R0E2b1VKUEZudnF3VkRSdG4yUUl4QVA1eW5RaCs1SHo4Qmw0VHBaSVJTNVFERFBNTTA4TVBxMUhwCjRvc2lKZWxVdFJzRjBJUHR2WThCNjVHSDdQb05EUT09Ci0tLS0tRU5EIENFUlRJRklDQVRFLS0tLS0K
+      service:
+        name: cert-manager-webhook
+        namespace: cert-manager
+        path: /validate
+        port: 443
+    failurePolicy: Fail
+    matchPolicy: Equivalent
+    name: webhook.cert-manager.io
+    namespaceSelector:
+      matchExpressions:
+      - key: cert-manager.io/disable-validation
+        operator: NotIn
+        values:
+        - 'true'
+      - key: name
+        operator: NotIn
+        values:
+        - cert-manager
+    objectSelector: {}
+    rules:
+    - apiGroups:
+      - cert-manager.io
+      - acme.cert-manager.io
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - '*/*'
+      scope: '*'
+    sideEffects: None
+    timeoutSeconds: 10
+- apiVersion: admissionregistration.k8s.io/v1
+  kind: ValidatingWebhookConfiguration
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-17T12:18:23Z'
+    generation: 2
+    name: cockroach-operator-validating-webhook-configuration
+    resourceVersion: '73994779'
+    uid: a788c3dd-0487-478d-b5a8-13b9b2828010
+  webhooks:
+  - admissionReviewVersions:
+    - v1
+    clientConfig:
+      caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUZIRENDQXdTZ0F3SUJBZ0lCQVRBTkJna3Foa2lHOXcwQkFRc0ZBREFnTVI0d0hBWURWUVFLRXhWRGIyTnIKY205aFkyZ2dSRUlnVDNCbGNtRjBiM0l3SGhjTk1qTXdNVEUzTVRJeE9ETTFXaGNOTXpNd01URTBNVEl4T0RNMQpXakFnTVI0d0hBWURWUVFLRXhWRGIyTnJjbTloWTJnZ1JFSWdUM0JsY21GMGIzSXdnZ0lpTUEwR0NTcUdTSWIzCkRRRUJBUVVBQTRJQ0R3QXdnZ0lLQW9JQ0FRQ3RRQ1h4Znk3cFZuaysrS3I3Z1dXdE9sT0VvWU14SWQ0RFB0R2oKaHpuOUl2OXlEdUwyTW9EWkQxTlpaendvWit4N09pNzVSS2lhNUkvVGowTERhR2ExWEVKTlJubzlCci9VQjBSawpBQ2p4YkhqNkxnVTh5bHlxS0tEamVINGozdHgxbzVZOGZyL2tPVWRGdW5RWGlad3JjLzJra2YwSkN4dkxDRlhMCmpKdXRybFlpZjNGajdVbDAwdXgrYWZGS2pwVDV2YkdyUkNPM1dsbkdXL2N4ZHc0Nk9IOWdFUVJKSTcyamNyYzkKbXBISGRtTkRwYTI5MkxoWWdsa0RFcGNCalNaL1NXZ1o0SHJNeW9KWkNTVEVrU21yRGJXSFhtRjJjcXFnV2puMwpnekZwVkRld29sdE14N1lYeHQ2NXNKSnk0aVZla0xPdm9HTisyVDltQkhwUUZlTFFockdTcEpRRW56cHErRkR0Ci9paWthTHZ0NkRrczE2NW5YalM1bVRndnBpaHUwTFZteWtPNDJ0ZVhZeFppK28rRDZ6WGJIdFU0cnJiOERab20KcTlhbjJTekR1SXQ5VGFoS0x0TEZ1Z3VvZ0hBWlM1NTZSaWFoMHU0bzUxK09aTElIaVhYZ05DNEFTUDdNeGd1aQpwZVgvN0xGQWJQL1Z5V3ZGQ1U5bysxUEd2cW4yTWp3UFJjWVRCQ21ieUF3T2hoczRuT3JTQjdBN0E3akRnYUhCCitLcHNHZUpQNnJadHI1RnpvUjlQbHpaRUhDOHJvV2k1dzlQTkgrT2EvT21GZlo0anFWWFZhcW1tREg4QmRzUUUKUTNqbHYzcnNUT3NLR0t1dDlJcFJ1ZVMwa3Z0MGpZY0krT3dCMWtzelJGdm92TGR3Z1J6cFlBdzR5QjRNalRoeApSTGJxbFFJREFRQUJvMkV3WHpBT0JnTlZIUThCQWY4RUJBTUNBb1F3SFFZRFZSMGxCQll3RkFZSUt3WUJCUVVICkF3SUdDQ3NHQVFVRkJ3TUJNQThHQTFVZEV3RUIvd1FGTUFNQkFmOHdIUVlEVlIwT0JCWUVGQVM3YTZFYWJ1MDUKMGM1TElNcEdJUE9KZUVSZE1BMEdDU3FHU0liM0RRRUJDd1VBQTRJQ0FRQUtkNFJRQWZZMjVSWTRaQ0hHcHpCLwpIVDNPRXM4ZlBrYnExQ1U3VUs3cnZJbHZKSUYvQk1SbU9LSklkaWRmZFd2MG5ob3hNYVYzM3RpNVRjTmsvc1FhClFSSzFmdERORmllUk9EWkJsVWE4YjQ5TmxGbHdNR2xVN1B6QnJkM0xmWmgvR3RJTWIwZVRqUjN4YlFzSWdrcWkKRElTZmY3UndBRXFqZDZpMHowZnRSYUlSbjFEVm8rRkQzVWRFb2VhcjZaZkVTQUJHc1VYcUYyQXlVbkpvWVNGeQpMaHFRL0ZGbFUvbEQ5Vm83YUFtQlYyLzJyZ1ZPa1FZQ2VjRlRYbWoyUkUrS0NDWXpsbnJkUVd3M0V1MlB3YU1qCkRobE5QWThtMzZ3ajBCOGNrMkEzdnlXUXRZQks1OHh3RnlNR0lwSytjR2VBYnM0RFV5Mng4K2dpS1lrdUJyeXUKaEVBQTFuR3FHWXRISkpKdGNweGl4MG9CWktBZllKZTV3czhzYThaa0hneU1qemZQdDFxbXQwb0xDaDU5d1pBbQo5TWFnMVNTM3JYWkJOVEU1S3dOOHZHcWtKRWd5K3hDNEtKQ1k2cDM0bFNGUGdyQktZUlZDVDF2Q0FPMTZtMXFUCkRHVTVHWGlpOFdJR3g0elZZZlpoWW1aODNSSDFoTHk1K2VZdzBZYXhDSUl5NUZSSktJa2EzU0ltMkdqV00rUkUKRGlodkZXamNsK0NrU1Y5RVhKZ2VvdnR6K1k4bStoZmNFZ0cwZVVRcldGSm8xcnVYdU9zdDVxTjRzelMrd2plagpnSmVpUHhjK3Q0ZkViME5IYzI3YmM3V3M1M3RRa0xDZW1mc3FXMndpcWMwczFRNWV6NFp2N05UL1FOSGhIV1pRCmY4N1FZZ2k2TGE1QVBBbTRyTmtSNEE9PQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+      service:
+        name: cockroach-operator-webhook-service
+        namespace: cockroach-operator-system
+        path: /validate-crdb-cockroachlabs-com-v1alpha1-crdbcluster
+        port: 443
+    failurePolicy: Fail
+    matchPolicy: Equivalent
+    name: vcrdbcluster.kb.io
+    namespaceSelector: {}
+    objectSelector: {}
+    rules:
+    - apiGroups:
+      - crdb.cockroachlabs.com
+      apiVersions:
+      - v1alpha1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - crdbclusters
+      scope: '*'
+    sideEffects: None
+    timeoutSeconds: 10
+- apiVersion: admissionregistration.k8s.io/v1
+  kind: ValidatingWebhookConfiguration
+  metadata:
+    annotations: {}
+    creationTimestamp: '2022-10-19T07:35:48Z'
+    generation: 2
+    name: gateway-api-admission
+    resourceVersion: '3970056'
+    uid: f7d89beb-9de4-4a86-9c21-0c125ad2b62f
+  webhooks:
+  - admissionReviewVersions:
+    - v1
+    clientConfig:
+      caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJkVENDQVJ5Z0F3SUJBZ0lSQUwzK1VkNUJKdy96azFnazdHS0IvRVV3Q2dZSUtvWkl6ajBFQXdJd0R6RU4KTUFzR0ExVUVDaE1FYm1sc01UQWdGdzB5TWpFd01Ua3dOek13TlROYUdBOHlNVEl5TURreU5UQTNNekExTTFvdwpEekVOTUFzR0ExVUVDaE1FYm1sc01UQlpNQk1HQnlxR1NNNDlBZ0VHQ0NxR1NNNDlBd0VIQTBJQUJEUWtZR09GCkJoV2UxVEFRdzNhR21kQVJHOW5vTWs2SkhNbkVJUlIvT2dIYVdGMUd4UVlZOTRQWnpPWndFQkN2dG43N2ltbm0KdjlRSVRiRVJXRHJJWjlHalZ6QlZNQTRHQTFVZER3RUIvd1FFQXdJQ0JEQVRCZ05WSFNVRUREQUtCZ2dyQmdFRgpCUWNEQVRBUEJnTlZIUk1CQWY4RUJUQURBUUgvTUIwR0ExVWREZ1FXQkJUMG9KTWlCL0FUNXVCbUhuNlEzN2NCCk5qVTdYREFLQmdncWhrak9QUVFEQWdOSEFEQkVBaUFqUlY0WUc3cEdqMFNLa0ZJSTJPTXZiZ0NlN2VXV0hxNkIKdk4xcmlPcHJIZ0lnSExsRDlBMmJDejB0TTlORm54NVFXTGhSK2NyekNqR1crYlphTk5obDRwcz0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
+      service:
+        name: gateway-api-admission-server
+        namespace: gateway-system
+        path: /validate
+        port: 443
+    failurePolicy: Fail
+    matchPolicy: Equivalent
+    name: validate.gateway.networking.k8s.io
+    namespaceSelector: {}
+    objectSelector: {}
+    rules:
+    - apiGroups:
+      - gateway.networking.k8s.io
+      apiVersions:
+      - v1alpha2
+      - v1beta1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - gateways
+      - gatewayclasses
+      - httproutes
+      scope: '*'
+    sideEffects: None
+    timeoutSeconds: 10
+- apiVersion: admissionregistration.k8s.io/v1
+  kind: ValidatingWebhookConfiguration
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: '3'
+    creationTimestamp: '2023-06-28T10:53:26Z'
+    generation: 12
+    labels:
+      app.kubernetes.io/instance: kinitiras-webhook-cls-94kdwxfj
+    name: kinitiras-webhook
+    resourceVersion: '5662212513'
+    uid: e151bb4e-306f-4f43-86e1-dda44d676f24
+  webhooks:
+  - admissionReviewVersions:
+    - v1
+    - v1beta1
+    clientConfig:
+      caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUN2RENDQWFRQ0NRQzQwWURqNUxSUndEQU5CZ2txaGtpRzl3MEJBUXNGQURBZk1SMHdHd1lEVlFRRERCUnIKYVc1cGRHbHlZWE10ZDJWaWFHOXZhMTlqWVRBZ0Z3MHlOVEE0TVRreE1qUTFNelphR0E4eU1qazVNRFl3TkRFeQpORFV6Tmxvd0h6RWRNQnNHQTFVRUF3d1VhMmx1YVhScGNtRnpMWGRsWW1odmIydGZZMkV3Z2dFaU1BMEdDU3FHClNJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUJBUUN5VjFHVVBSTkFwb0lhVGFRTW5Nc2dBQkUzaFpiVjJnRFoKd2gyVkNWSk1CNHV4L3RuNmpVVWFmakhZM3ByQlZwUW1EQVVxdnFsV3dLQjRBRjQrazhFUXR2cHJkbUpsYXVVVwp1cnM5SHJKZTBmM0FrUlNXYVV4UDV1eStMSEM5K1ZXS2pHSGF0b200RUJka0pHYUs4aUhkZDVWN2xMcmU3OEtiCmhPY2l3TjRqV1JLTUpvMmVsZjZuamNwRFB5emRaOC8wOTZZcHRMT0RtcHVSM3d3ajRDTnp3Z0hGUWo2MEZGa08KYUtMOW9sdGhvcHg1c0tyS2I1UkNsZ0ZDa3pvaXJEUGxwWERmeDcxeGVvMGdkbi9kbmozU2p3bExjeWFkRE93MQpKVjdhLzdtK1pzbjZ1bGNyeW56bXBOUlhkd09uUjN4U25SdTV4b1pRWU5HZEtNTDR1dVJQQWdNQkFBRXdEUVlKCktvWklodmNOQVFFTEJRQURnZ0VCQUJSNHo2TU9vTTJXOGgvKzUwdGp3UnJ2cEQ2RUlwWGpnaytJZXVnNkNEUEYKZHp5QzRtSnF3RU9tQ1VNc0lsMHdWNlRUYW1QL3BPS2tLdVpkankvNUlUSko2Z1pPaWZBclRKbG52b1ZKdGszawpGQ0UrVGdpVVhiTktBWDljTk1ZYVYyRHNZQ0lPTlhjeVY0S1E4UWV2cldicVNwUk1iWHRZTW43ajUxSFVzUUJvCmNGSzNPWktjb3BpYXNleFlxaUlpeFA4TjlYYzlUNnJLNHEwNUl5TDVhemtQVmFpQlZSbzdIbStRVVUzOUpPQ00KOHhyVEhVb0g1OS9UVldzdGlGYWpOZUxlK1ZYWjFXU3U5b09yWlAyZGpkbHl5cWxWQkFjQzN4Y3lDczdCSnFNMgpQdjRBVFM1aDZMT2dqSTJpcURzcVlRQncyZ1FkT0dPZXU1dEtjTWlVWi9jPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+      service:
+        name: kinitiras-webhook
+        namespace: kube-system
+        path: /validate
+        port: 17443
+    failurePolicy: Fail
+    matchPolicy: Equivalent
+    name: webhook.kinitiras.io
+    namespaceSelector: {}
+    objectSelector:
+      matchLabels:
+        kinitiras.kcloudlabs.io/webhook: enabled
+    rules:
+    - apiGroups:
+      - '*'
+      apiVersions:
+      - '*'
+      operations:
+      - CREATE
+      - UPDATE
+      - DELETE
+      resources:
+      - '*'
+      scope: '*'
+    sideEffects: None
+    timeoutSeconds: 30
+  - admissionReviewVersions:
+    - v1
+    - v1beta1
+    clientConfig:
+      caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUN2RENDQWFRQ0NRQzQwWURqNUxSUndEQU5CZ2txaGtpRzl3MEJBUXNGQURBZk1SMHdHd1lEVlFRRERCUnIKYVc1cGRHbHlZWE10ZDJWaWFHOXZhMTlqWVRBZ0Z3MHlOVEE0TVRreE1qUTFNelphR0E4eU1qazVNRFl3TkRFeQpORFV6Tmxvd0h6RWRNQnNHQTFVRUF3d1VhMmx1YVhScGNtRnpMWGRsWW1odmIydGZZMkV3Z2dFaU1BMEdDU3FHClNJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUJBUUN5VjFHVVBSTkFwb0lhVGFRTW5Nc2dBQkUzaFpiVjJnRFoKd2gyVkNWSk1CNHV4L3RuNmpVVWFmakhZM3ByQlZwUW1EQVVxdnFsV3dLQjRBRjQrazhFUXR2cHJkbUpsYXVVVwp1cnM5SHJKZTBmM0FrUlNXYVV4UDV1eStMSEM5K1ZXS2pHSGF0b200RUJka0pHYUs4aUhkZDVWN2xMcmU3OEtiCmhPY2l3TjRqV1JLTUpvMmVsZjZuamNwRFB5emRaOC8wOTZZcHRMT0RtcHVSM3d3ajRDTnp3Z0hGUWo2MEZGa08KYUtMOW9sdGhvcHg1c0tyS2I1UkNsZ0ZDa3pvaXJEUGxwWERmeDcxeGVvMGdkbi9kbmozU2p3bExjeWFkRE93MQpKVjdhLzdtK1pzbjZ1bGNyeW56bXBOUlhkd09uUjN4U25SdTV4b1pRWU5HZEtNTDR1dVJQQWdNQkFBRXdEUVlKCktvWklodmNOQVFFTEJRQURnZ0VCQUJSNHo2TU9vTTJXOGgvKzUwdGp3UnJ2cEQ2RUlwWGpnaytJZXVnNkNEUEYKZHp5QzRtSnF3RU9tQ1VNc0lsMHdWNlRUYW1QL3BPS2tLdVpkankvNUlUSko2Z1pPaWZBclRKbG52b1ZKdGszawpGQ0UrVGdpVVhiTktBWDljTk1ZYVYyRHNZQ0lPTlhjeVY0S1E4UWV2cldicVNwUk1iWHRZTW43ajUxSFVzUUJvCmNGSzNPWktjb3BpYXNleFlxaUlpeFA4TjlYYzlUNnJLNHEwNUl5TDVhemtQVmFpQlZSbzdIbStRVVUzOUpPQ00KOHhyVEhVb0g1OS9UVldzdGlGYWpOZUxlK1ZYWjFXU3U5b09yWlAyZGpkbHl5cWxWQkFjQzN4Y3lDczdCSnFNMgpQdjRBVFM1aDZMT2dqSTJpcURzcVlRQncyZ1FkT0dPZXU1dEtjTWlVWi9jPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+      service:
+        name: kinitiras-webhook
+        namespace: kube-system
+        path: /validate
+        port: 17443
+    failurePolicy: Fail
+    matchPolicy: Equivalent
+    name: protection.webhook.kinitiras.io
+    namespaceSelector: {}
+    objectSelector: {}
+    rules:
+    - apiGroups:
+      - '*'
+      apiVersions:
+      - v1
+      - v1alpha1
+      operations:
+      - DELETE
+      resources:
+      - nodes
+      - namespaces
+      scope: '*'
+    sideEffects: None
+    timeoutSeconds: 30
+  - admissionReviewVersions:
+    - v1
+    - v1beta1
+    clientConfig:
+      caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUN2RENDQWFRQ0NRQzQwWURqNUxSUndEQU5CZ2txaGtpRzl3MEJBUXNGQURBZk1SMHdHd1lEVlFRRERCUnIKYVc1cGRHbHlZWE10ZDJWaWFHOXZhMTlqWVRBZ0Z3MHlOVEE0TVRreE1qUTFNelphR0E4eU1qazVNRFl3TkRFeQpORFV6Tmxvd0h6RWRNQnNHQTFVRUF3d1VhMmx1YVhScGNtRnpMWGRsWW1odmIydGZZMkV3Z2dFaU1BMEdDU3FHClNJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUJBUUN5VjFHVVBSTkFwb0lhVGFRTW5Nc2dBQkUzaFpiVjJnRFoKd2gyVkNWSk1CNHV4L3RuNmpVVWFmakhZM3ByQlZwUW1EQVVxdnFsV3dLQjRBRjQrazhFUXR2cHJkbUpsYXVVVwp1cnM5SHJKZTBmM0FrUlNXYVV4UDV1eStMSEM5K1ZXS2pHSGF0b200RUJka0pHYUs4aUhkZDVWN2xMcmU3OEtiCmhPY2l3TjRqV1JLTUpvMmVsZjZuamNwRFB5emRaOC8wOTZZcHRMT0RtcHVSM3d3ajRDTnp3Z0hGUWo2MEZGa08KYUtMOW9sdGhvcHg1c0tyS2I1UkNsZ0ZDa3pvaXJEUGxwWERmeDcxeGVvMGdkbi9kbmozU2p3bExjeWFkRE93MQpKVjdhLzdtK1pzbjZ1bGNyeW56bXBOUlhkd09uUjN4U25SdTV4b1pRWU5HZEtNTDR1dVJQQWdNQkFBRXdEUVlKCktvWklodmNOQVFFTEJRQURnZ0VCQUJSNHo2TU9vTTJXOGgvKzUwdGp3UnJ2cEQ2RUlwWGpnaytJZXVnNkNEUEYKZHp5QzRtSnF3RU9tQ1VNc0lsMHdWNlRUYW1QL3BPS2tLdVpkankvNUlUSko2Z1pPaWZBclRKbG52b1ZKdGszawpGQ0UrVGdpVVhiTktBWDljTk1ZYVYyRHNZQ0lPTlhjeVY0S1E4UWV2cldicVNwUk1iWHRZTW43ajUxSFVzUUJvCmNGSzNPWktjb3BpYXNleFlxaUlpeFA4TjlYYzlUNnJLNHEwNUl5TDVhemtQVmFpQlZSbzdIbStRVVUzOUpPQ00KOHhyVEhVb0g1OS9UVldzdGlGYWpOZUxlK1ZYWjFXU3U5b09yWlAyZGpkbHl5cWxWQkFjQzN4Y3lDczdCSnFNMgpQdjRBVFM1aDZMT2dqSTJpcURzcVlRQncyZ1FkT0dPZXU1dEtjTWlVWi9jPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+      service:
+        name: kinitiras-webhook
+        namespace: kube-system
+        path: /validate
+        port: 17443
+    failurePolicy: Fail
+    matchPolicy: Equivalent
+    name: node.create.limitation.webhook.kinitiras.io
+    namespaceSelector: {}
+    objectSelector:
+      matchExpressions:
+      - key: app.kubernetes.io/name
+        operator: NotIn
+        values:
+        - kinitiras-webhook
+      - key: webhook
+        operator: NotIn
+        values:
+        - ignore
+    rules:
+    - apiGroups:
+      - '*'
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      resources:
+      - nodes
+      scope: '*'
+    sideEffects: None
+    timeoutSeconds: 30
+  - admissionReviewVersions:
+    - v1
+    - v1beta1
+    clientConfig:
+      caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUN2RENDQWFRQ0NRQzQwWURqNUxSUndEQU5CZ2txaGtpRzl3MEJBUXNGQURBZk1SMHdHd1lEVlFRRERCUnIKYVc1cGRHbHlZWE10ZDJWaWFHOXZhMTlqWVRBZ0Z3MHlOVEE0TVRreE1qUTFNelphR0E4eU1qazVNRFl3TkRFeQpORFV6Tmxvd0h6RWRNQnNHQTFVRUF3d1VhMmx1YVhScGNtRnpMWGRsWW1odmIydGZZMkV3Z2dFaU1BMEdDU3FHClNJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUJBUUN5VjFHVVBSTkFwb0lhVGFRTW5Nc2dBQkUzaFpiVjJnRFoKd2gyVkNWSk1CNHV4L3RuNmpVVWFmakhZM3ByQlZwUW1EQVVxdnFsV3dLQjRBRjQrazhFUXR2cHJkbUpsYXVVVwp1cnM5SHJKZTBmM0FrUlNXYVV4UDV1eStMSEM5K1ZXS2pHSGF0b200RUJka0pHYUs4aUhkZDVWN2xMcmU3OEtiCmhPY2l3TjRqV1JLTUpvMmVsZjZuamNwRFB5emRaOC8wOTZZcHRMT0RtcHVSM3d3ajRDTnp3Z0hGUWo2MEZGa08KYUtMOW9sdGhvcHg1c0tyS2I1UkNsZ0ZDa3pvaXJEUGxwWERmeDcxeGVvMGdkbi9kbmozU2p3bExjeWFkRE93MQpKVjdhLzdtK1pzbjZ1bGNyeW56bXBOUlhkd09uUjN4U25SdTV4b1pRWU5HZEtNTDR1dVJQQWdNQkFBRXdEUVlKCktvWklodmNOQVFFTEJRQURnZ0VCQUJSNHo2TU9vTTJXOGgvKzUwdGp3UnJ2cEQ2RUlwWGpnaytJZXVnNkNEUEYKZHp5QzRtSnF3RU9tQ1VNc0lsMHdWNlRUYW1QL3BPS2tLdVpkankvNUlUSko2Z1pPaWZBclRKbG52b1ZKdGszawpGQ0UrVGdpVVhiTktBWDljTk1ZYVYyRHNZQ0lPTlhjeVY0S1E4UWV2cldicVNwUk1iWHRZTW43ajUxSFVzUUJvCmNGSzNPWktjb3BpYXNleFlxaUlpeFA4TjlYYzlUNnJLNHEwNUl5TDVhemtQVmFpQlZSbzdIbStRVVUzOUpPQ00KOHhyVEhVb0g1OS9UVldzdGlGYWpOZUxlK1ZYWjFXU3U5b09yWlAyZGpkbHl5cWxWQkFjQzN4Y3lDczdCSnFNMgpQdjRBVFM1aDZMT2dqSTJpcURzcVlRQncyZ1FkT0dPZXU1dEtjTWlVWi9jPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+      service:
+        name: kinitiras-webhook
+        namespace: kube-system
+        path: /validate
+        port: 17443
+    failurePolicy: Fail
+    matchPolicy: Equivalent
+    name: podexec.limitation.webhook.kinitiras.io
+    namespaceSelector: {}
+    objectSelector: {}
+    rules:
+    - apiGroups:
+      - '*'
+      apiVersions:
+      - v1
+      operations:
+      - CONNECT
+      resources:
+      - pods/exec
+      scope: '*'
+    sideEffects: None
+    timeoutSeconds: 30
+  - admissionReviewVersions:
+    - v1
+    - v1beta1
+    clientConfig:
+      caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUN2RENDQWFRQ0NRQzQwWURqNUxSUndEQU5CZ2txaGtpRzl3MEJBUXNGQURBZk1SMHdHd1lEVlFRRERCUnIKYVc1cGRHbHlZWE10ZDJWaWFHOXZhMTlqWVRBZ0Z3MHlOVEE0TVRreE1qUTFNelphR0E4eU1qazVNRFl3TkRFeQpORFV6Tmxvd0h6RWRNQnNHQTFVRUF3d1VhMmx1YVhScGNtRnpMWGRsWW1odmIydGZZMkV3Z2dFaU1BMEdDU3FHClNJYjNEUUVCQVFVQUE0SUJEd0F3Z2dFS0FvSUJBUUN5VjFHVVBSTkFwb0lhVGFRTW5Nc2dBQkUzaFpiVjJnRFoKd2gyVkNWSk1CNHV4L3RuNmpVVWFmakhZM3ByQlZwUW1EQVVxdnFsV3dLQjRBRjQrazhFUXR2cHJkbUpsYXVVVwp1cnM5SHJKZTBmM0FrUlNXYVV4UDV1eStMSEM5K1ZXS2pHSGF0b200RUJka0pHYUs4aUhkZDVWN2xMcmU3OEtiCmhPY2l3TjRqV1JLTUpvMmVsZjZuamNwRFB5emRaOC8wOTZZcHRMT0RtcHVSM3d3ajRDTnp3Z0hGUWo2MEZGa08KYUtMOW9sdGhvcHg1c0tyS2I1UkNsZ0ZDa3pvaXJEUGxwWERmeDcxeGVvMGdkbi9kbmozU2p3bExjeWFkRE93MQpKVjdhLzdtK1pzbjZ1bGNyeW56bXBOUlhkd09uUjN4U25SdTV4b1pRWU5HZEtNTDR1dVJQQWdNQkFBRXdEUVlKCktvWklodmNOQVFFTEJRQURnZ0VCQUJSNHo2TU9vTTJXOGgvKzUwdGp3UnJ2cEQ2RUlwWGpnaytJZXVnNkNEUEYKZHp5QzRtSnF3RU9tQ1VNc0lsMHdWNlRUYW1QL3BPS2tLdVpkankvNUlUSko2Z1pPaWZBclRKbG52b1ZKdGszawpGQ0UrVGdpVVhiTktBWDljTk1ZYVYyRHNZQ0lPTlhjeVY0S1E4UWV2cldicVNwUk1iWHRZTW43ajUxSFVzUUJvCmNGSzNPWktjb3BpYXNleFlxaUlpeFA4TjlYYzlUNnJLNHEwNUl5TDVhemtQVmFpQlZSbzdIbStRVVUzOUpPQ00KOHhyVEhVb0g1OS9UVldzdGlGYWpOZUxlK1ZYWjFXU3U5b09yWlAyZGpkbHl5cWxWQkFjQzN4Y3lDczdCSnFNMgpQdjRBVFM1aDZMT2dqSTJpcURzcVlRQncyZ1FkT0dPZXU1dEtjTWlVWi9jPQotLS0tLUVORCBDRVJUSUZJQ0FURS0tLS0tCg==
+      service:
+        name: kinitiras-webhook
+        namespace: kube-system
+        path: /validate
+        port: 17443
+    failurePolicy: Fail
+    matchPolicy: Equivalent
+    name: pod.create-update.limitation.webhook.kinitiras.io
+    namespaceSelector: {}
+    objectSelector:
+      matchExpressions:
+      - key: app.kubernetes.io/name
+        operator: NotIn
+        values:
+        - kinitiras-webhook
+      - key: webhook
+        operator: NotIn
+        values:
+        - ignore
+    rules:
+    - apiGroups:
+      - '*'
+      apiVersions:
+      - v1
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - pods
+      scope: '*'
+    sideEffects: None
+    timeoutSeconds: 30
+- apiVersion: admissionregistration.k8s.io/v1
+  kind: ValidatingWebhookConfiguration
+  metadata:
+    annotations:
+      objectset.rio.cattle.io/applied: H4sIAAAAAAAA/8SVQW/aThDFv8pfc3bAxvxpsNRDA6QSjaIE4hwS5TBeD/aG9Y61uzaNEN+9WgKoUUrbQxWOntnZ93tv7fUaKnKYo0NI1oBas0MnWVv/yNkzCWfJdYzkjkDnFHUkd2UOCUBwtM8rTeasaJeQQLeNgv++SZ1/npMw5P44prEiSECxLko2+mxFWcm8PBP4V6O2RvFm3r5YRxVsAhCGtt7uZEXWYVVDohulAlCYkfqt4xJtCQkM8BwXiyiOh2GEwygbnseDkM57g0Ev/tQP45B6//cH/YFXO+ajRSVzdGz8ol3RQvK4Bswraa1kPaNW0uqejH09iUdoI3gKQChJ2o1YL2ThaQVeNDpXXuZqHrqreTSapfn0Tl6MZ/fTdJ4+TG/Dy3S27YVutIym83S6ouX1+PY+fXkIL+N5Or14CNUIArBkWumzW79jP5DtXcCrv2NhB1CjK19Pv7sb6e6Na99m4yAZ9vvxZhPAAqVqDN2wkuIFErhEqSCACp0oD8XJdxQODrkeYuzsxTuSIQDTKNrFWcuvhpt6G+DPi54C33sbb0YOe77DNZn9F/AI6c34y93E1w1ZbozY7g2ac7K+agXXnuZ6H0YOm+DfSI9mEy8dHGOw5JzUxakxDInGGKmLZ84+jGU8uZr8giVDsZS6kBUWJz+ellVTnZyCTV2iPjWF1Vjbkt0HcbyTb2p/32Tbu/JUDNuL0b+gfvsTIhiyjs3xGHxZ5jRZLPyP0DdZE2yeNj8CAAD//8bF5XAqCAAA
+      objectset.rio.cattle.io/id: ''
+      objectset.rio.cattle.io/owner-gvk: /v1, Kind=Secret
+      objectset.rio.cattle.io/owner-name: longhorn-webhook-ca
+      objectset.rio.cattle.io/owner-namespace: longhorn-system
+    creationTimestamp: '2022-12-29T13:32:05Z'
+    generation: 2
+    labels:
+      objectset.rio.cattle.io/hash: 6a8aff133901a91b98360e82662374030e254646
+    name: longhorn-webhook-validator
+    resourceVersion: '59129326'
+    uid: d80a0d02-4c07-4ea1-9625-3d6b05f0e9df
+  webhooks:
+  - admissionReviewVersions:
+    - v1
+    clientConfig:
+      caBundle: LS0tLS1CRUdJTiBDRVJUSUZJQ0FURS0tLS0tCk1JSUJwekNDQVUyZ0F3SUJBZ0lCQURBS0JnZ3Foa2pPUFFRREFqQTdNUnd3R2dZRFZRUUtFeE5rZVc1aGJXbGoKYkdsemRHVnVaWEl0YjNKbk1Sc3dHUVlEVlFRREV4SmtlVzVoYldsamJHbHpkR1Z1WlhJdFkyRXdIaGNOTWpJeApNakk1TURnek9ETTVXaGNOTXpJeE1qSTJNRGd6T0RNNVdqQTdNUnd3R2dZRFZRUUtFeE5rZVc1aGJXbGpiR2x6CmRHVnVaWEl0YjNKbk1Sc3dHUVlEVlFRREV4SmtlVzVoYldsamJHbHpkR1Z1WlhJdFkyRXdXVEFUQmdjcWhrak8KUFFJQkJnZ3Foa2pPUFFNQkJ3TkNBQVNQOUxFN3NXQ0lxb0c5dlp3cWQwUlFHc2h5L3pWVUo2MnArdmFrU2l0NwpoWnVrYmdZV0dTOXZoTVBLNlIwd3RZYnFybXNrYVMzN0VNTm45YUJyNXhDOW8wSXdRREFPQmdOVkhROEJBZjhFCkJBTUNBcVF3RHdZRFZSMFRBUUgvQkFVd0F3RUIvekFkQmdOVkhRNEVGZ1FValptV2VRSkUvNTVQUWh5NU9RdUwKbGlWRXJOa3dDZ1lJS29aSXpqMEVBd0lEU0FBd1JRSWhBSUhFT3hYK0lRL3Q2SzRDQmFIWHlydkF0aTd1c2diVwptVVlXeEEwQTI3YTJBaUIwcEtCNGdEdXhwdVduejMzbTdkTVlVTDNxai9Fd2VKL01DTDlXUlV5aEh3PT0KLS0tLS1FTkQgQ0VSVElGSUNBVEUtLS0tLQo=
+      service:
+        name: longhorn-admission-webhook
+        namespace: longhorn-system
+        path: /v1/webhook/validaton
+        port: 9443
+    failurePolicy: Fail
+    matchPolicy: Exact
+    name: validator.longhorn.io
+    namespaceSelector: {}
+    objectSelector: {}
+    rules:
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - UPDATE
+      resources:
+      - nodes
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - settings
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - recurringjobs
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      - DELETE
+      resources:
+      - backingimages
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - volumes
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - orphans
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      - UPDATE
+      resources:
+      - snapshots
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      resources:
+      - supportbundles
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      resources:
+      - systembackups
+      scope: Namespaced
+    - apiGroups:
+      - longhorn.io
+      apiVersions:
+      - v1beta2
+      operations:
+      - CREATE
+      resources:
+      - systemrestores
+      scope: Namespaced
+    sideEffects: None
+    timeoutSeconds: 10
+kind: List
+metadata:
+  resourceVersion: ''
+  selfLink: ''

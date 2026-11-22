@@ -1,0 +1,89 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  data:
+    config.cfg: |-
+      [general]
+          listen = "0.0.0.0:5353"
+          protocol = "both4"
+          domain = "auth.dv.shopee.io"
+          nsname = "auth.dv.shopee.io"
+          nsadmin = "hostmaster.dv.shopee.io"
+          records = []
+          debug = false
+      [database]
+          engine = "postgres"
+          connection = "postgres://acmedns:[REDACTED]@postgresql-postgresql-ha-pgpool.postgresql.svc.cluster.local:5432/acmedns?sslmode=disable"
+      [api]
+          ip = "0.0.0.0"
+          disable_registration = true
+          port = "8080"
+          tls = "none"
+          corsorigins = ["*"]
+      [logconfig]
+          loglevel = "info"
+          logtype = "stdout"
+          logformat = "text"
+  kind: ConfigMap
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-21T09:10:50Z'
+    name: acmedns
+    namespace: cert-manager
+    resourceVersion: '88459549'
+    uid: af7b61db-7ab6-46b0-a21f-9733e0cb4de2
+- apiVersion: v1
+  data:
+    Corefile: |-
+      dv.shopee.io:53 {
+          errors
+          health {
+              lameduck 5s
+          }
+          ready
+          prometheus 0.0.0.0:9153
+          template IN NS . {
+              match "^(.+\.)?dv\.shopee\.io\.?$"
+              answer "{{ .Name }} 30 IN NS a2un3e1e.nlb.sgw.shopeemobile.com."
+              fallthrough
+          }
+          template IN SOA . {
+              match "^(.+\.)?dv\.shopee\.io\.?$"
+              answer "{{ .Name }} 30 IN SOA a2un3e1e.nlb.sgw.shopeemobile.com. hostmaster.shopee.io. 1 7200 900 1209600 86400"
+              fallthrough
+          }
+          template IN TXT . {
+              match "^_acme-challenge\.(.+\.)?dv\.shopee\.io\.?$"
+              answer "{{ .Name }} 30 IN CNAME 5b5cad94-a317-4747-bf7f-10ff05c23466.auth.dv.shopee.io."
+              fallthrough
+          }
+          forward . 192.168.170.105 {
+              force_tcp
+          }
+          cache 30
+          loop
+          reload
+          loadbalance
+      }
+  kind: ConfigMap
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: acmedns
+      meta.helm.sh/release-namespace: cert-manager
+    creationTimestamp: '2023-01-22T11:41:06Z'
+    labels:
+      app.kubernetes.io/instance: acmedns
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: coredns
+      helm.sh/chart: coredns-1.19.7
+      k8s-app: coredns
+      kubernetes.io/cluster-service: 'true'
+      kubernetes.io/name: CoreDNS
+    name: acmedns-coredns
+    namespace: cert-manager
+    resourceVersion: '82847676'
+    uid: fb554505-a455-441d-a132-f70edc7e8bb0
+kind: List
+metadata:
+  resourceVersion: ''
+  selfLink: ''

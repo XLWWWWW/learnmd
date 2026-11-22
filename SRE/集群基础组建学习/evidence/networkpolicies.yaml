@@ -1,0 +1,34 @@
+apiVersion: v1
+items:
+- apiVersion: networking.k8s.io/v1
+  kind: NetworkPolicy
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: pgadmin4
+      meta.helm.sh/release-namespace: postgresql
+    creationTimestamp: '2023-01-25T13:10:12Z'
+    generation: 1
+    labels:
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: pgadmin4
+      app.kubernetes.io/version: '6.19'
+      helm.sh/chart: pgadmin4-1.14.3
+    name: pgadmin4
+    namespace: postgresql
+    resourceVersion: '88279132'
+    uid: d3bd70d1-f995-49df-ba5d-2467368029a5
+  spec:
+    ingress:
+    - ports:
+      - port: 80
+        protocol: TCP
+    podSelector:
+      matchLabels:
+        app.kubernetes.io/instance: pgadmin4
+        app.kubernetes.io/name: pgadmin4
+    policyTypes:
+    - Ingress
+kind: List
+metadata:
+  resourceVersion: ''
+  selfLink: ''

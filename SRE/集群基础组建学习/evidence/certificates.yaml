@@ -1,0 +1,346 @@
+apiVersion: v1
+items:
+- apiVersion: cert-manager.io/v1
+  kind: Certificate
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-22T13:28:57Z'
+    generation: 2
+    name: ui-crdb
+    namespace: crdb-tenant
+    resourceVersion: '7356704223'
+    uid: e50db646-d14c-4d1a-b65c-9ecfe5469124
+  spec:
+    dnsNames:
+    - 1.ui.crdb.dv.shopee.io
+    issuerRef:
+      kind: ClusterIssuer
+      name: letsencrypt
+    secretName: ui-crdb-tls
+  status:
+    conditions:
+    - lastTransitionTime: '2025-10-22T01:54:49Z'
+      message: Certificate expired on Thu, 09 Oct 2025 21:06:41 UTC
+      observedGeneration: 2
+      reason: Expired
+      status: 'False'
+      type: Ready
+    - lastTransitionTime: '2026-09-23T17:50:08Z'
+      message: Renewing certificate as renewal was scheduled at 2025-09-09 21:06:41 +0000 UTC
+      observedGeneration: 2
+      reason: Renewing
+      status: 'True'
+      type: Issuing
+    failedIssuanceAttempts: 17
+    lastFailureTime: '2026-09-22T09:50:08Z'
+    nextPrivateKeySecretName: ui-crdb-v5zlf
+    notAfter: '2025-10-09T21:06:41Z'
+    notBefore: '2025-07-11T21:06:42Z'
+    renewalTime: '2025-09-09T21:06:41Z'
+    revision: 17
+- apiVersion: cert-manager.io/v1
+  kind: Certificate
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-02-10T10:42:27Z'
+    generation: 1
+    name: reposilite
+    namespace: reposilite
+    resourceVersion: '7356704219'
+    uid: 5745a11b-ed9f-4feb-b51f-5a6d0a4beece
+  spec:
+    dnsNames:
+    - mvn.dv.shopee.io
+    issuerRef:
+      kind: ClusterIssuer
+      name: letsencrypt
+    secretName: reposilite-tls
+  status:
+    conditions:
+    - lastTransitionTime: '2025-10-31T13:43:51Z'
+      message: Certificate expired on Sun, 26 Oct 2025 19:12:56 UTC
+      observedGeneration: 1
+      reason: Expired
+      status: 'False'
+      type: Ready
+    - lastTransitionTime: '2026-09-23T17:50:08Z'
+      message: Renewing certificate as renewal was scheduled at 2025-09-26 19:12:56 +0000 UTC
+      observedGeneration: 1
+      reason: Renewing
+      status: 'True'
+      type: Issuing
+    failedIssuanceAttempts: 18
+    lastFailureTime: '2026-09-22T09:50:08Z'
+    nextPrivateKeySecretName: reposilite-fdsq6
+    notAfter: '2025-10-26T19:12:56Z'
+    notBefore: '2025-07-28T19:12:57Z'
+    renewalTime: '2025-09-26T19:12:56Z'
+    revision: 16
+- apiVersion: cert-manager.io/v1
+  kind: Certificate
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-30T10:11:29Z'
+    generation: 1
+    name: coder
+    namespace: shopee-operating
+    resourceVersion: '7356704084'
+    uid: 4def7cec-b39a-45c3-ad9e-aa815e079579
+  spec:
+    dnsNames:
+    - coder.dv.shopee.io
+    - '*.coder.dv.shopee.io'
+    issuerRef:
+      kind: ClusterIssuer
+      name: letsencrypt
+    secretName: coder-tls
+  status:
+    conditions:
+    - lastTransitionTime: '2025-10-22T01:54:58Z'
+      message: Certificate expired on Wed, 15 Oct 2025 20:04:23 UTC
+      observedGeneration: 1
+      reason: Expired
+      status: 'False'
+      type: Ready
+    - lastTransitionTime: '2026-09-23T17:50:07Z'
+      message: Renewing certificate as renewal was scheduled at 2025-09-15 20:04:23 +0000 UTC
+      observedGeneration: 1
+      reason: Renewing
+      status: 'True'
+      type: Issuing
+    failedIssuanceAttempts: 16
+    lastFailureTime: '2026-09-22T09:50:07Z'
+    nextPrivateKeySecretName: coder-z77mn
+    notAfter: '2025-10-15T20:04:23Z'
+    notBefore: '2025-07-17T20:04:24Z'
+    renewalTime: '2025-09-15T20:04:23Z'
+    revision: 16
+- apiVersion: cert-manager.io/v1
+  kind: Certificate
+  metadata:
+    annotations:
+      cert-manager.io/force-renewal: 'true'
+      cert-manager.io/renew-attempt: '1761099475'
+    creationTimestamp: '2024-01-30T12:00:00Z'
+    generation: 1
+    name: mattermost
+    namespace: shopee-operating
+    resourceVersion: '7356704081'
+    uid: 94203346-5ba8-4838-867c-ede2c39fa0ae
+  spec:
+    dnsNames:
+    - mm.dv.shopee.io
+    - '*.mm.dv.shopee.io'
+    issuerRef:
+      kind: ClusterIssuer
+      name: letsencrypt
+    secretName: mattermost-tls
+  status:
+    conditions:
+    - lastTransitionTime: '2025-10-21T08:23:03Z'
+      message: Certificate expired on Tue, 21 Oct 2025 02:38:57 UTC
+      observedGeneration: 1
+      reason: Expired
+      status: 'False'
+      type: Ready
+    - lastTransitionTime: '2026-09-23T17:50:07Z'
+      message: Renewing certificate as renewal was scheduled at 2025-09-21 02:38:57 +0000 UTC
+      observedGeneration: 1
+      reason: Renewing
+      status: 'True'
+      type: Issuing
+    failedIssuanceAttempts: 17
+    lastFailureTime: '2026-09-22T09:50:07Z'
+    nextPrivateKeySecretName: mattermost-7ksxv
+    notAfter: '2025-10-21T02:38:57Z'
+    notBefore: '2025-07-23T02:38:58Z'
+    renewalTime: '2025-09-21T02:38:57Z'
+    revision: 10
+- apiVersion: cert-manager.io/v1
+  kind: Certificate
+  metadata:
+    annotations: {}
+    creationTimestamp: '2025-10-22T02:40:37Z'
+    generation: 1
+    name: n8n
+    namespace: shopee-operating
+    resourceVersion: '7356704086'
+    uid: b0d51414-b54f-4cec-a40b-cbdbe4da97ed
+  spec:
+    dnsNames:
+    - n8n.dv.shopee.io
+    issuerRef:
+      kind: ClusterIssuer
+      name: letsencrypt
+    secretName: n8n-tls
+  status:
+    conditions:
+    - lastTransitionTime: '2026-09-23T17:50:07Z'
+      message: Renewing certificate as renewal was scheduled at 2025-09-11 04:58:11 +0000 UTC
+      observedGeneration: 1
+      reason: Renewing
+      status: 'True'
+      type: Issuing
+    - lastTransitionTime: '2025-10-22T02:40:37Z'
+      message: Certificate expired on Sat, 11 Oct 2025 04:58:11 UTC
+      observedGeneration: 1
+      reason: Expired
+      status: 'False'
+      type: Ready
+    failedIssuanceAttempts: 13
+    lastFailureTime: '2026-09-22T09:50:07Z'
+    nextPrivateKeySecretName: n8n-pfw6t
+    notAfter: '2025-10-11T04:58:11Z'
+    notBefore: '2025-07-13T04:58:12Z'
+    renewalTime: '2025-09-11T04:58:11Z'
+- apiVersion: cert-manager.io/v1
+  kind: Certificate
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-09-14T11:16:51Z'
+    generation: 1
+    name: proxy
+    namespace: shopee-operating
+    resourceVersion: '7356704218'
+    uid: 355d506e-363b-420c-be16-2a5f7b105606
+  spec:
+    dnsNames:
+    - p.dv.shopee.io
+    - '*.p.dv.shopee.io'
+    issuerRef:
+      kind: ClusterIssuer
+      name: letsencrypt
+    secretName: proxy-tls
+  status:
+    conditions:
+    - lastTransitionTime: '2025-10-22T02:13:47Z'
+      message: Certificate expired on Thu, 09 Oct 2025 05:47:59 UTC
+      observedGeneration: 1
+      reason: Expired
+      status: 'False'
+      type: Ready
+    - lastTransitionTime: '2026-09-23T17:50:08Z'
+      message: Renewing certificate as renewal was scheduled at 2025-09-09 05:47:59 +0000 UTC
+      observedGeneration: 1
+      reason: Renewing
+      status: 'True'
+      type: Issuing
+    failedIssuanceAttempts: 15
+    lastFailureTime: '2026-09-22T09:50:08Z'
+    nextPrivateKeySecretName: proxy-6sd24
+    notAfter: '2025-10-09T05:47:59Z'
+    notBefore: '2025-07-11T05:48:00Z'
+    renewalTime: '2025-09-09T05:47:59Z'
+    revision: 6
+- apiVersion: cert-manager.io/v1
+  kind: Certificate
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-02-07T07:47:16Z'
+    generation: 1
+    name: tooljet
+    namespace: shopee-operating
+    resourceVersion: '7356704220'
+    uid: 1157a074-c54f-43d5-b3bb-6f7bce86f46f
+  spec:
+    dnsNames:
+    - tj.dv.shopee.io
+    issuerRef:
+      kind: ClusterIssuer
+      name: letsencrypt
+    secretName: tooljet-tls
+  status:
+    conditions:
+    - lastTransitionTime: '2025-10-31T13:43:50Z'
+      message: Certificate expired on Thu, 23 Oct 2025 16:15:48 UTC
+      observedGeneration: 1
+      reason: Expired
+      status: 'False'
+      type: Ready
+    - lastTransitionTime: '2026-09-23T17:50:08Z'
+      message: Renewing certificate as renewal was scheduled at 2025-09-23 16:15:48 +0000 UTC
+      observedGeneration: 1
+      reason: Renewing
+      status: 'True'
+      type: Issuing
+    failedIssuanceAttempts: 18
+    lastFailureTime: '2026-09-22T09:50:08Z'
+    nextPrivateKeySecretName: tooljet-jgm5z
+    notAfter: '2025-10-23T16:15:48Z'
+    notBefore: '2025-07-25T16:15:49Z'
+    renewalTime: '2025-09-23T16:15:48Z'
+    revision: 16
+- apiVersion: cert-manager.io/v1
+  kind: ClusterIssuer
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-22T11:30:59Z'
+    generation: 1
+    name: letsencrypt
+    resourceVersion: '82835370'
+    uid: 804f1bad-0b66-4884-ab35-731367b80605
+  spec:
+    acme:
+      email: yixin.hao@shopee.com
+      preferredChain: ''
+      privateKeySecretRef:
+        name: letsencrypt-issuer-account-key
+      server: https://acme-v02.api.letsencrypt.org/directory
+      solvers:
+      - dns01:
+          acmeDNS:
+            accountSecretRef:
+              key: acmedns.json
+              name: acme-dns
+            host: http://acmedns.cert-manager.svc.cluster.local
+          cnameStrategy: Follow
+  status:
+    acme:
+      lastRegisteredEmail: yixin.hao@shopee.com
+      uri: https://acme-v02.api.letsencrypt.org/acme/acct/928333637
+    conditions:
+    - lastTransitionTime: '2023-01-22T11:31:00Z'
+      message: The ACME account was registered with the ACME server
+      observedGeneration: 1
+      reason: ACMEAccountRegistered
+      status: 'True'
+      type: Ready
+- apiVersion: cert-manager.io/v1
+  kind: ClusterIssuer
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-21T12:57:49Z'
+    generation: 4
+    name: letsencrypt-staging
+    resourceVersion: '81289731'
+    uid: b68ac23b-c8f3-4dda-b782-00b36ddfb5af
+  spec:
+    acme:
+      email: yixin.hao@shopee.com
+      preferredChain: ''
+      privateKeySecretRef:
+        name: letsencrypt-staging-issuer-account-key
+      server: https://acme-staging-v02.api.letsencrypt.org/directory
+      solvers:
+      - dns01:
+          acmeDNS:
+            accountSecretRef:
+              key: acmedns.json
+              name: acme-dns
+            host: http://acmedns.cert-manager.svc.cluster.local
+          cnameStrategy: Follow
+  status:
+    acme:
+      lastRegisteredEmail: yixin.hao@shopee.com
+      uri: https://acme-staging-v02.api.letsencrypt.org/acme/acct/84095383
+    conditions:
+    - lastTransitionTime: '2023-01-21T12:57:50Z'
+      message: The ACME account was registered with the ACME server
+      observedGeneration: 4
+      reason: ACMEAccountRegistered
+      status: 'True'
+      type: Ready
+kind: List
+metadata:
+  resourceVersion: ''
+  selfLink: ''

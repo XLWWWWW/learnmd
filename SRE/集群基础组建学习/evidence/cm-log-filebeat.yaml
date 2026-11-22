@@ -1,0 +1,21 @@
+apiVersion: v1
+data:
+  filebeat.yml: "path.data: /opt/filebeat/var/filebeat-querysample\npath.logs: /opt/filebeat/logs/filebeat-querysample\n\
+    \nhttp.enabled: true\nhttp.host: 127.0.0.1\nhttp.port: 5066 \n\nfilebeat.registry:\n  path: ${path.data}/registry\n\
+    \  compact: true\n  compact_interval: 30m           \n  clean_removed: true         \n  clean_inactive: 72h\
+    \  \n  flush: 10s                             \n  \nfilebeat.inputs:\n- type: log\n  paths:\n    - /opt/vespa/logs/deep-vespa-*/vespa/query_sample.log\
+    \          \n\n  # --- 文件发现与生命周期控制 ---\n  scan_frequency: 30s        # 每30秒扫描一次新文件\n  ignore_older: 24h    \
+    \      # 超过24小时未更新的文件不再采集\n  clean_inactive: 72h        # 超过72小时未更新且满足ignore_older，从registry清理\n  clean_removed:\
+    \ true        # 文件被删除则从registry清理\n\n  # --- harvester（文件读取器）生命周期 ---\n  close_inactive: 10m        # 文件10分钟无新日志则关闭句柄\n\
+    \  close_removed: true        # 文件删除时立即关闭\n  close_renamed: true        # 文件重命名时关闭\n  close_eof: false     \
+    \      # 保留开启，适合追加写入的日志\n\noutput.kafka:\n  codec.format:\n    string: '%{[message]}'\n  hosts: [\"kafka.ks_commmonlog_live.ap-sg-1-general-a.live.mq.shopee.io:9092\"\
+    ]\n  username: owner-fbaaca\n  password: [REDACTED]\n  sasl.mechanism: SCRAM-SHA-512\n  topic: 'vespa_query_sample-global-live'\n\
+    \  partition.hash:\n    hash: [\"agent.name\"]\n    reachable_only: true\n  required_acks: 1\n  compression:\
+    \ none"
+kind: ConfigMap
+metadata:
+  creationTimestamp: '2025-10-30T10:06:23Z'
+  name: filebeat-config-querysample
+  namespace: log-filebeat
+  resourceVersion: '2983915307'
+  uid: 27dcd23a-c040-4929-b6e1-79b7df0ff251

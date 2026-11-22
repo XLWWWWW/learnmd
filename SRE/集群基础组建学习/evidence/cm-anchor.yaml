@@ -1,0 +1,71 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  data:
+    value: cls-94kdwxfj[142D89A6]
+  immutable: true
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: '2022-10-12T08:15:51Z'
+    name: cluster-id
+    namespace: anchor
+    resourceVersion: '211'
+    uid: 550000c8-6fba-4b7d-a293-d9a3ef5002a3
+- apiVersion: v1
+  data:
+    cni.conf: |
+      sysctl-tuning:
+        net.ipv4.tcp_retries2: 7
+        net.core.somaxconn: 65535
+        net.ipv4.tcp_max_syn_backlog: 65535
+        net.ipv4.tcp_tw_reuse: 1
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: '2022-10-12T08:15:51Z'
+    name: cni-config
+    namespace: anchor
+    resourceVersion: '236'
+    uid: 53bc1bf0-1b24-4875-a828-695e7bb3c0ae
+- apiVersion: v1
+  data:
+    anchor.conf: |
+      ipam:
+          default-mode: remote
+          remote:
+              server: ap-sg-1-general-c.anchor.sdn.shopeemobile.com:9628
+              network-id: az-paidads
+      service:
+          cluster-ip-cidr: 192.168.0.0/16
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: '2022-10-12T08:15:51Z'
+    name: minion-config
+    namespace: anchor
+    resourceVersion: '237'
+    uid: 10a7a3c7-7e1b-4638-83b0-0196a46e7ce2
+- apiVersion: v1
+  data:
+    anchor-operator.conf: "seatalk-host: \n  - [REDACTED_WEBHOOK_URL]\nseatalk-host-info:\n  - [REDACTED_WEBHOOK_URL]\n\
+      warning-rate: 0.002\nkafkaUrl:\n  - di-kafka-at01-bg1-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093\n\
+      \  - di-kafka-at01-bg1-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093\n  - di-kafka-at01-bg1-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093\n\
+      userName: regsto_anchor\npassword: [REDACTED]\nkafkaTopic: regsto_minion_alert_kafka_manager\n"
+    upgrade-strategy.conf: |
+      stages:
+        - target-percent: 10
+          delay-seconds: 600
+        - target-percent: 50
+          delay-seconds: 240
+        - target-percent: 100
+          delay-seconds: 120
+      max-unavailable-percent: 2
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: '2022-10-12T08:15:51Z'
+    name: operator-configmap
+    namespace: anchor
+    resourceVersion: '5882901780'
+    uid: 00508ff1-8bf0-45a7-890a-23ecb240b69d
+kind: List
+metadata:
+  resourceVersion: ''
+  selfLink: ''

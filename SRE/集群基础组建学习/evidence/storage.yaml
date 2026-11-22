@@ -1,0 +1,78 @@
+apiVersion: v1
+items:
+- apiVersion: storage.k8s.io/v1
+  kind: StorageClass
+  metadata:
+    annotations:
+      kubesphere.io/pvc-count: '952'
+    creationTimestamp: '2022-10-18T13:35:25Z'
+    name: local-path
+    resourceVersion: '2145274902'
+    uid: 895f16dd-a021-4c33-b8ac-d59f212372b0
+  provisioner: rancher.io/local-path
+  reclaimPolicy: Delete
+  volumeBindingMode: WaitForFirstConsumer
+- allowVolumeExpansion: true
+  apiVersion: storage.k8s.io/v1
+  kind: StorageClass
+  metadata:
+    annotations:
+      kubesphere.io/pvc-count: '22'
+      storageclass.kubernetes.io/is-default-class: 'true'
+      storageclass.kubesphere.io/allow-clone: 'true'
+      storageclass.kubesphere.io/allow-snapshot: 'true'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    name: longhorn
+    resourceVersion: '1456461324'
+    uid: 7f8d14ad-1228-4f5e-85ce-2bf93b6d64cc
+  parameters:
+    dataLocality: best-effort
+    fromBackup: ''
+    fsType: ext4
+    numberOfReplicas: '3'
+    staleReplicaTimeout: '30'
+  provisioner: driver.longhorn.io
+  reclaimPolicy: Delete
+  volumeBindingMode: Immediate
+- apiVersion: storage.k8s.io/v1
+  kind: CSIDriver
+  metadata:
+    annotations:
+      helm.sh/hook: pre-install,pre-upgrade
+      helm.sh/hook-delete-policy: before-hook-creation
+      helm.sh/resource-policy: keep
+    creationTimestamp: '2023-01-11T09:40:53Z'
+    name: csi.juicefs.com
+    resourceVersion: '64516864'
+    uid: 41639381-c57b-4633-b1ec-c11468be271a
+  spec:
+    attachRequired: false
+    fsGroupPolicy: ReadWriteOnceWithFSType
+    podInfoOnMount: false
+    requiresRepublish: false
+    storageCapacity: false
+    volumeLifecycleModes:
+    - Persistent
+- apiVersion: storage.k8s.io/v1
+  kind: CSIDriver
+  metadata:
+    annotations:
+      driver.longhorn.io/git-commit: 5457a480bba9487231db8692abc265396ef6036f-dirty
+      driver.longhorn.io/kubernetes-version: v1.22.13-ske.15
+      driver.longhorn.io/version: v1.4.2
+    creationTimestamp: '2026-02-07T17:23:45Z'
+    name: driver.longhorn.io
+    resourceVersion: '4141330334'
+    uid: 7ef785df-e1b6-4238-8966-b8a27c212596
+  spec:
+    attachRequired: true
+    fsGroupPolicy: ReadWriteOnceWithFSType
+    podInfoOnMount: true
+    requiresRepublish: false
+    storageCapacity: false
+    volumeLifecycleModes:
+    - Persistent
+kind: List
+metadata:
+  resourceVersion: ''
+  selfLink: ''

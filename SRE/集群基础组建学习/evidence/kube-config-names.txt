@@ -1,0 +1,8 @@
+coredns
+defender-config
+extension-apiserver-authentication
+kube-proxy
+kube-root-ca.crt
+node-local-dns
+node-problem-detector-config
+ntp-config

@@ -1,0 +1,415 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  data:
+    Corefile: |
+      .:53 {
+          errors
+          health {
+             lameduck 5s
+          }
+          ready
+          kubernetes cluster.local in-addr.arpa ip6.arpa {
+             pods insecure
+             fallthrough in-addr.arpa ip6.arpa
+             ttl 30
+          }
+          prometheus :9153
+          forward . /etc/resolv.conf {
+             max_concurrent 1000
+          }
+          cache 30
+          loop
+          reload
+          loadbalance
+      }
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: '2022-10-12T08:15:51Z'
+    labels:
+      app.kubernetes.io/instance: coredns-cls-94kdwxfj
+    name: coredns
+    namespace: kube-system
+    resourceVersion: '1553076053'
+    uid: b8e0f5a7-202f-4ad0-9639-453b6948ca17
+- apiVersion: v1
+  data:
+    config.conf: "apiVersion: kubeproxy.config.k8s.io/v1alpha1\nbindAddress: 0.0.0.0\nclientConnection:\n  acceptContentTypes:\
+      \ \"\"\n  burst: 10\n  contentType: application/vnd.kubernetes.protobuf\n  kubeconfig: /var/lib/kube-proxy/kubeconfig.conf\n\
+      \  qps: 5\n  clusterCIDR: 172.16.0.0/12 \n  configSyncPeriod: 15m0s\nconntrack:\n  maxPerCore: 32768\n  min:\
+      \ 131072\n  tcpCloseWaitTimeout: 1h0m0s\n  tcpEstablishedTimeout: 24h0m0s\nenableProfiling: false\nhealthzBindAddress:\
+      \ 0.0.0.0:10256\nhostnameOverride: \"\"\niptables:\n  masqueradeAll: false\n  masqueradeBit: 14\n  minSyncPeriod:\
+      \ 0s\n  syncPeriod: 30s\nipvs:\n  excludeCIDRs: null\n  minSyncPeriod: 0s\n  scheduler: sh\n  strictARP: false\n\
+      \  syncPeriod: 30s\nkind: KubeProxyConfiguration\nmetricsBindAddress: 0.0.0.0:10249\nmode: ipvs\nnodePortAddresses:\
+      \ null\noomScoreAdj: -999\nportRange: \"\"\nudpIdleTimeout: 250ms\nwinkernel:\n  enableDSR: false\n  networkName:\
+      \ \"\"\n  sourceVip: \"\""
+    kubeconfig.conf: |-
+      apiVersion: v1
+      kind: Config
+      clusters:
+      - cluster:
+          certificate-authority: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+          server: https://127.0.0.1:16443
+        name: default
+      contexts:
+      - context:
+          cluster: default
+          namespace: default
+          user: default
+        name: default
+      current-context: default
+      users:
+      - name: default
+        user:
+          tokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: '2022-10-12T08:15:51Z'
+    labels:
+      app: kube-proxy
+    name: kube-proxy
+    namespace: kube-system
+    resourceVersion: '3979348444'
+    uid: 392bc830-153b-438c-a12e-60cd47b07efa
+- apiVersion: v1
+  data:
+    Corefile: |
+      cluster.local:53 {
+          errors
+          cache {
+                  success 9984 30
+                  denial 9984 5
+          }
+          reload
+          loop
+          bind 192.168.0.10 __PILLAR__DNS__SERVER__
+          forward . 192.168.0.11 {
+                  force_tcp
+          }
+          prometheus :9253
+          health 192.168.0.10:8080
+          }
+      in-addr.arpa:53 {
+          errors
+          cache 30
+          reload
+          loop
+          bind 192.168.0.10 __PILLAR__DNS__SERVER__
+          forward . 192.168.0.11 {
+                  force_tcp
+          }
+          prometheus :9253
+          }
+      ip6.arpa:53 {
+          errors
+          cache 30
+          reload
+          loop
+          bind 192.168.0.10 __PILLAR__DNS__SERVER__
+          forward . 192.168.0.11 {
+                  force_tcp
+          }
+          prometheus :9253
+          }
+      .:53 {
+          errors
+          cache 30
+          reload
+          loop
+          bind 192.168.0.10 __PILLAR__DNS__SERVER__
+          template IN A . {
+              match "^git\.garena\.com\.?$"
+              answer "{{ .Name }} 30 IN CNAME lqmv9umm.nlb.sgw.shopee.io."
+              fallthrough
+          }
+          forward . __PILLAR__UPSTREAM__SERVERS__
+          prometheus :9253
+          }
+  kind: ConfigMap
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-07T22:30:47Z'
+    labels:
+      addonmanager.kubernetes.io/mode: Reconcile
+    name: node-local-dns
+    namespace: kube-system
+    resourceVersion: '94967248'
+    uid: 370ee94c-2e19-4be5-bc7e-622cec206db3
+- apiVersion: v1
+  data:
+    check-cpu-frq.sh: |
+      #!/bin/bash
+
+      readonly OK=0
+      readonly NONOK=1
+      readonly UNKNOWN=2
+
+      for power_mode in `cat /sys/devices/system/cpu/cpu*/cpufreq/scaling_governor | awk '{print tolower($0)}' | sort | uniq`;
+      do
+          if [[ "$power_mode" != "performance" ]];then
+              exit $NONOK
+          fi
+      done
+      exit $OK
+    check-disk-space.sh: |
+      #!/bin/bash
+
+      readonly OK=0
+      readonly NONOK=1
+      readonly UNKNOWN=2
+
+      run=`df -h|awk '$1=="tmpfs" && $NF=="/host/root/run" {print $(NF-1)}'|tr -cd "[0-9]"`
+      if [[ $run -gt 80 ]];then
+          exit $NONOK
+      fi
+
+      tmp=`df -h|awk '$NF=="/host/root/tmp" {print $(NF-1)}'|tr -cd "[0-9]"`
+      if [[ $tmp -gt 80 ]];then
+          exit $NONOK
+      fi
+
+      data=`df -h|awk '$NF=="/host/root/data" {print $(NF-1)}'|tr -cd "[0-9]"`
+      if [[ $data -gt 80 ]];then
+          exit $NONOK
+      fi
+
+      root=`df -h|awk '$NF=="/" {print $(NF-1)}'|tr -cd "[0-9]"`
+      if [[ $root -gt 80 ]];then
+          exit $NONOK
+      fi
+      exit $OK
+    containerd-monitor.json: |
+      {
+          "plugin": "journald",
+          "pluginConfig": {
+              "source": "containerd"
+          },
+          "logPath": "/var/log/journal",
+          "lookback": "5m",
+          "bufferSize": 10,
+          "source": "containerd-monitor",
+          "conditions": [],
+          "rules": [
+              {
+                  "type": "temporary",
+                  "reason": "IpamAllocationFailed",
+                  "pattern": ".* preprocess failed: failed to call hook \\[ipam-allocate\\]: .*"
+              }
+          ]
+      }
+    custom-plugin-monitor.json: |
+      {
+          "plugin": "custom",
+          "pluginConfig": {
+            "invoke_interval": "60s",
+            "timeout": "35s",
+            "max_output_length": 80,
+            "concurrency": 3,
+            "enable_message_change_based_condition_update": false
+          },
+          "source": "custom-plugin-monitor",
+          "metricsReporting": true,
+          "conditions": [
+            {
+              "type": "DISKSpace",
+              "reason": "DiskSpaceSufficient",
+              "message": "disk space is sufficient"
+            },
+            {
+              "type": "CPUPowerMode",
+              "reason": "CPUIsPerformance",
+              "message": "CPU is at performance mode"
+            }
+          ],
+          "rules": [
+            {
+              "type": "temporary",
+              "reason": "DiskSpaceTight",
+              "path": "./config/check-disk-space.sh",
+              "timeout": "30s"
+            },
+            {
+              "type": "permanent",
+              "condition": "DISKSpace",
+              "reason": "DiskSpaceTight",
+              "path": "./config/check-disk-space.sh",
+              "timeout": "30s"
+            },
+            {
+              "type": "temporary",
+              "reason": "CPUIsPowersave",
+              "path": "./config/check-cpu-frq.sh",
+              "timeout": "30s"
+            },
+            {
+              "type": "permanent",
+              "condition": "CPUPowerMode",
+              "reason": "CPUIsPowersave",
+              "path": "./config/check-cpu-frq.sh",
+              "timeout": "30s"
+            }
+          ]
+        }
+    docker-monitor.json: |
+      {
+          "plugin": "journald",
+          "pluginConfig": {
+              "source": "dockerd"
+          },
+          "logPath": "/var/log/journal",
+          "lookback": "5m",
+          "bufferSize": 10,
+          "source": "docker-monitor",
+          "conditions": [],
+          "rules": [
+              {
+                  "type": "temporary",
+                  "reason": "CorruptDockerImage",
+                  "pattern": "Error trying v2 registry: failed to register layer: rename /var/lib/docker/image/(.+) /var/lib/docker/image/(.+): directory not empty.*"
+              }
+          ]
+      }
+    kernel-monitor.json: |
+      {
+          "plugin": "kmsg",
+          "logPath": "/dev/kmsg",
+          "lookback": "5m",
+          "bufferSize": 10,
+          "source": "kernel-monitor",
+          "conditions": [
+              {
+                  "type": "KernelDeadlock",
+                  "reason": "KernelHasNoDeadlock",
+                  "message": "kernel has no deadlock"
+              },
+              {
+                  "type": "ReadonlyFilesystem",
+                  "reason": "FilesystemIsNotReadOnly",
+                  "message": "Filesystem is not read-only"
+              },
+              {
+                  "type": "HardwareError",
+                  "reason": "HardwareHasNoError",
+                  "message": "Hardware has no error"
+              },
+              {
+                  "type": "NICFailure",
+                  "reason": "NICHasNoFailure",
+                  "message": "NIC has no failure"
+              },
+              {
+                  "type": "MemoryHasError",
+                  "reason": "MemoryHasNoError",
+                  "message": "memory has no error"
+              },
+              {
+                  "type": "HasIOError",
+                  "reason": "HasNoIOError",
+                  "message": "system has io error"
+              }
+          ],
+          "rules": [
+              {
+                  "type": "temporary",
+                  "reason": "OOMKilling",
+                  "pattern": "Kill process \\d+ (.+) score \\d+ or sacrifice child\\nKilled process \\d+ (.+) total-vm:\\d+kB, anon-rss:\\d+kB, file-rss:\\d+kB.*"
+              },
+              {
+                  "type": "temporary",
+                  "reason": "TaskHung",
+                  "pattern": "task \\S+:\\w+ blocked for more than \\w+ seconds\\."
+              },
+              {
+                  "type": "temporary",
+                  "reason": "Ext4Error",
+                  "pattern": "EXT4-fs error .*"
+              },
+              {
+                  "type": "temporary",
+                  "reason": "Ext4Warning",
+                  "pattern": "EXT4-fs warning .*"
+              },
+              {
+                  "type": "temporary",
+                  "reason": "UnregisterNetDevice",
+                  "pattern": "unregister_netdevice: waiting for \\w+ to become free. Usage count = \\d+"
+              },
+              {
+                  "type": "temporary",
+                  "reason": "KernelOops",
+                  "pattern": "BUG: unable to handle kernel NULL pointer dereference at .*"
+              },
+              {
+                  "type": "temporary",
+                  "reason": "KernelOops",
+                  "pattern": "divide error: 0000 \\[#\\d+\\] SMP"
+              },
+              {
+                  "type": "temporary",
+                  "reason": "NICFlapping",
+                  "pattern": ".*(?i)link.*down(?-i).*"
+              },
+              {
+                  "type": "permanent",
+                  "condition": "MemoryHasError",
+                  "reason": "MemoryReadError",
+                  "pattern": "CE memory read error.*"
+              },
+              {
+                  "type": "permanent",
+                  "condition": "NICFailure",
+                  "reason": "NICFlapping",
+                  "pattern": ".*(?i)link.*down(?-i).*"
+              },
+              {
+                  "type": "permanent",
+                  "condition": "HardwareError",
+                  "reason": "HardwareHasError",
+                  "pattern": "Hardware Error.*"
+              },
+              {
+                  "type": "permanent",
+                  "condition": "HasIOError",
+                  "reason": "IOError",
+                  "pattern": "Buffer I/O error .*"
+              },
+              {
+                  "type": "permanent",
+                  "condition": "KernelDeadlock",
+                  "reason": "DockerHung",
+                  "pattern": "task docker:\\w+ blocked for more than \\w+ seconds\\."
+              },
+              {
+                  "type": "permanent",
+                  "condition": "ReadonlyFilesystem",
+                  "reason": "FilesystemIsReadOnly",
+                  "pattern": "Remounting filesystem read-only"
+              }
+          ]
+      }
+  kind: ConfigMap
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-11-21T08:08:58Z'
+    labels:
+      app.kubernetes.io/instance: npd-cls-94kdwxfj
+    name: node-problem-detector-config
+    namespace: kube-system
+    resourceVersion: '478279142'
+    uid: c4d7f65a-0f58-4114-9e47-ad0bcd332fc9
+- apiVersion: v1
+  data:
+    ntp.conf: |
+      server ntp.shopee.io
+  kind: ConfigMap
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-05-15T05:09:04Z'
+    name: ntp-config
+    namespace: kube-system
+    resourceVersion: '703263487'
+    uid: 06a4237b-8a83-4803-95bf-63a86b18eedb
+kind: List
+metadata:
+  resourceVersion: ''
+  selfLink: ''

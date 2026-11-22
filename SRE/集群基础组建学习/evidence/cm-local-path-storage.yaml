@@ -1,0 +1,37 @@
+apiVersion: v1
+data:
+  config.json: |-
+    {
+            "nodePathMap":[
+            {
+                    "node":"DEFAULT_PATH_FOR_NON_LISTED_NODES",
+                    "paths":["/data/local-path-provisioner"]
+            }
+            ]
+    }
+  helperPod.yaml: |-
+    apiVersion: v1
+    kind: Pod
+    metadata:
+      name: helper-pod
+    spec:
+      containers:
+      - name: helper-pod
+        image: harbor.shopeemobile.com/deep-vespa/3rdparty/busybox:1.33.1
+        imagePullPolicy: IfNotPresent
+  setup: |-
+    #!/bin/sh
+    set -eu
+    mkdir -m 0777 -p "$VOL_DIR"
+  teardown: |-
+    #!/bin/sh
+    set -eu
+    rm -rf "$VOL_DIR"
+kind: ConfigMap
+metadata:
+  annotations: {}
+  creationTimestamp: '2022-10-18T13:35:26Z'
+  name: local-path-config
+  namespace: local-path-storage
+  resourceVersion: '3479766074'
+  uid: 94772d20-810f-42ef-af1b-f03c82a12da7

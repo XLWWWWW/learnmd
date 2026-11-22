@@ -1,0 +1,14 @@
+{
+  "component_cards": 53,
+  "configmap_cards": 20,
+  "internal_links_checked": 79,
+  "query_commands_checked": 34,
+  "remote_verbs": [
+    "kubectl get"
+  ],
+  "yaml_parse_check": "passed",
+  "link_and_anchor_check": "passed",
+  "credential_redaction_check": "passed for 9 extracted credential or webhook values",
+  "visual_preview": "not performed: browser policy disallowed file:// navigation",
+  "raw_temporary_captures": "removed after verification"
+}

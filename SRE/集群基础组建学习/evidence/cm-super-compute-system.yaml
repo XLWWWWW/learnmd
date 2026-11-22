@@ -1,0 +1,208 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  data:
+    config.yaml: |
+      version: "v0.0.2"
+      ETLConfigs:
+        - podName: "eks-sli-slo"
+          id: "eks-sli-slo"
+          monitorPlatformConfig:
+            cluster: "cls-94kdwxfj"
+            url: "https://monitoring.infra.sz.shopee.io/nodeapi/v1"
+            clientId: "mP9xNMpP"
+            clientSecret: [REDACTED]
+          exportConfig:
+            datasourceType: "http"
+            httpConfig:
+              promQLs:
+                - targetPromQL: sli:apiserver_up
+                  metricsTarget: "eks_sli_slo"
+                  targetType: "apiserver_up"
+                  step: 30
+                  queryType: "range"
+                - targetPromQL: sli:apiserver_latency_resource
+                  metricsTarget: "eks_sli_slo"
+                  targetType: "apiserver_latency_resource"
+                  step: 30
+                  queryType: "range"
+                - targetPromQL: sli:apiserver_latency_namespace
+                  metricsTarget: "eks_sli_slo"
+                  targetType: "apiserver_latency_namespace"
+                  step: 30
+                  queryType: "range"
+                - targetPromQL: sli:apiserver_latency_cluster
+                  metricsTarget: "eks_sli_slo"
+                  targetType: "apiserver_latency_cluster"
+                  step: 30
+                  queryType: "range"
+                - targetPromQL: sli:scheduler_up
+                  metricsTarget: "eks_sli_slo"
+                  targetType: "scheduler_up"
+                  step: 30
+                  queryType: "range"
+                  LogHttpPullResult: true
+                - targetPromQL: sli:advance_scheduler_up
+                  metricsTarget: "eks_sli_slo"
+                  targetType: "advance_scheduler_up"
+                  step: 30
+                  queryType: "range"
+                  LogHttpPullResult: true
+                - targetPromQL: sli:scheduler_e2e_latency
+                  metricsTarget: "eks_sli_slo"
+                  targetType: "scheduler_e2e_latency"
+                  step: 30
+                  queryType: "range"
+                - targetPromQL: sli:controller_manager_up
+                  metricsTarget: "eks_sli_slo"
+                  targetType: "controller_manager_up"
+                  step: 30
+                  queryType: "range"
+                  LogHttpPullResult: true
+                - targetPromQL: sli:apiserver_success
+                  metricsTarget: "eks_sli_slo"
+                  targetType: "apiserver_success"
+                  step: 30
+                  queryType: "range"
+          publishConfig:
+            dataDestinyType: "kafka"
+            kafkaPublishConfig:
+              userName: "batch_compute"
+              password: [REDACTED]
+              addrs: ["di-kafka-at01-bg1-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093","di-kafka-at01-bg1-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093","di-kafka-at01-bg1-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093"]
+              eksSliSloTopic: "infra.ecp_insight_store_eks_sli_slo_message"
+              tls:
+                enabled: false
+                caFile: ""
+                insecureSkipVerify: false
+          transformConfig:
+            isReclaim: true
+            transformMode: "assemble"
+            monitorType: "SZ"
+            assembleConfigs:
+              - metricsTarget: eks_sli_slo
+                primary_key: [ "mon_cluster"]
+                labels: [ "mon_cluster"]
+                targetTypes: [ "apiserver_up", "apiserver_latency_resource", "apiserver_latency_namespace", "apiserver_latency_cluster", "scheduler_up", "advance_scheduler_up", "scheduler_e2e_latency", "controller_manager_up", "apiserver_success"]
+        - podName: "eks-sli-slo-metrics-exporter-0"
+          id: "cls-94kdwxfj"
+          parent: "eks-sli-slo"
+          exportConfig:
+            datasourceType: "http"
+            httpConfig:
+              metricsUrl: "/api/v1/query_range"
+              sampleDuration: 300
+  kind: ConfigMap
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-11-21T08:24:21Z'
+    labels:
+      app.kubernetes.io/instance: insight-store-cls-94kdwxfj
+    name: eks-sli-slo-metrics-exporter-config
+    namespace: super-compute-system
+    resourceVersion: '6169560847'
+    uid: 3c39a7d6-b93f-409b-aebe-b2b4a572add0
+- apiVersion: v1
+  data:
+    config.yaml: |
+      kafka_config:
+        userName: "batch_compute"
+        password: [REDACTED]
+        addrs: ["di-kafka-at01-bg1-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093","di-kafka-at01-bg1-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093","di-kafka-at01-bg1-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093"]
+        topic: "infra.ecp_insight_store_meta_message"
+      k8s_config:
+        - pod_name: "insight-meta-exporter-0"
+          cluster: "cls-94kdwxfj"
+  kind: ConfigMap
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-11-21T08:24:21Z'
+    labels:
+      app.kubernetes.io/instance: insight-store-cls-94kdwxfj
+    name: insight-meta-exporter-config
+    namespace: super-compute-system
+    resourceVersion: '621042687'
+    uid: e6c0f1f3-d8a9-46de-b0b0-34f58b71cfef
+- apiVersion: v1
+  data:
+    config.yaml: |
+      version: "v0.0.2"
+      ETLConfigs:
+        - podName: "insight-store"
+          id: "insight-store"
+          monitorPlatformConfig:
+            cluster: "cls-94kdwxfj"
+            url: "https://monitoring.infra.sz.shopee.io/nodeapi/v1"
+            clientId: "mP9xNMpP"
+            clientSecret: [REDACTED]
+          exportConfig:
+            datasourceType: "http"
+            httpConfig:
+              promQLs:
+                - targetPromQL: insightstore:eks_pod_cpu_usage:sum_irate
+                  metricsTarget: "pod"
+                  targetType: "cpu_usage"
+                  step: 30
+                  queryType: "range"
+                - targetPromQL: insightstore:eks_pod_mem_usage:rss
+                  metricsTarget: "pod"
+                  targetType: "memory_usage"
+                  step: 30
+                  queryType: "range"
+                - targetPromQL: insightstore:cluster_node_cpu_usage:sum_irate
+                  metricsTarget: "node"
+                  targetType: "cpu_usage"
+                  step: 30
+                  queryType: "range"
+                - targetPromQL: insightstore:cluster_node_mem_usage
+                  metricsTarget: "node"
+                  targetType: "memory_usage"
+                  step: 30
+                  queryType: "range"
+          publishConfig:
+            dataDestinyType: "kafka"
+            kafkaPublishConfig:
+              userName: "batch_compute"
+              password: [REDACTED]
+              addrs: ["di-kafka-at01-bg1-bootstrap01-airtrunk-sg.data-infra.shopee.io:9093","di-kafka-at01-bg1-bootstrap02-airtrunk-sg.data-infra.shopee.io:9093","di-kafka-at01-bg1-bootstrap03-airtrunk-sg.data-infra.shopee.io:9093"]
+              podTopic: "infra.ecp_insight_store_pod_metrics"
+              nodeTopic: "infra.ecp_insight_store_node_metrics"
+              tls:
+                enabled: false
+                caFile: ""
+                insecureSkipVerify: false
+          transformConfig:
+            isReclaim: false
+            transformMode: "assemble"
+            monitorType: EKS
+            assembleConfigs:
+              - metricsTarget: pod
+                primary_key: ["pod"]
+                labels: [ "pod", "mon_cluster" ]  # from label
+                targetTypes: [ "cpu_usage", "memory_usage" ]
+              - metricsTarget: node
+                primary_key: ["node"]
+                labels: [ "node","mon_cluster" ]  # from label
+                targetTypes: [ "cpu_usage","memory_usage" ]
+        - podName: "insight-store-metrics-exporter-0"
+          id: "cls-94kdwxfj"
+          parent: "insight-store"
+          exportConfig:
+            datasourceType: "http"
+            httpConfig:
+              metricsUrl: "/api/v1/query_range"
+              sampleDuration: 300
+  kind: ConfigMap
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-11-21T08:24:21Z'
+    labels:
+      app.kubernetes.io/instance: insight-store-cls-94kdwxfj
+    name: metrics-exporter-config
+    namespace: super-compute-system
+    resourceVersion: '6169560844'
+    uid: 10aee550-bfd1-4624-a7f7-cb6443e34ab2
+kind: List
+metadata:
+  resourceVersion: ''
+  selfLink: ''

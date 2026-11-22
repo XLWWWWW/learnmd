@@ -1,0 +1,94 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: ConfigMap
+  metadata:
+    annotations: {}
+    creationTimestamp: '2026-03-26T06:25:41Z'
+    labels:
+      app.kubernetes.io/instance: spire-cls-94kdwxfj
+    name: spire-bundle
+    namespace: spire
+    resourceVersion: '4820257107'
+    uid: 22375146-81b2-4747-8332-4b7fddbbff56
+- apiVersion: v1
+  data:
+    agent.conf: |
+      {
+        "agent": {
+          "data_dir": "/var/lib/spire",
+          "experimental": {
+            "rate_limit": {
+              "enabled": true,
+              "max_active_streams_per_pid": 50,
+              "max_burst_per_pid": 10,
+              "max_rate_per_pid": 10,
+              "pid_cache_size": 1000
+            },
+            "sync_interval": "5s"
+          },
+          "insecure_bootstrap": true,
+          "log_level": "info",
+          "retry_bootstrap": true,
+          "server_address": "bizspireserver.toc.shopee.io",
+          "server_port": "443",
+          "socket_path": "/run/spire/agent/k8s/api.sock",
+          "trust_domain": "biz.shopee.io"
+        },
+        "health_checks": {
+          "bind_address": "0.0.0.0",
+          "bind_port": "9982",
+          "listener_enabled": true,
+          "live_path": "/live",
+          "ready_path": "/ready"
+        },
+        "plugins": {
+          "KeyManager": [
+            {
+              "memory": {
+                "plugin_data": null
+              }
+            }
+          ],
+          "NodeAttestor": [
+            {
+              "k8s_psat": {
+                "plugin_data": {
+                  "cluster": "cls-94kdwxfj"
+                }
+              }
+            }
+          ],
+          "WorkloadAttestor": [
+            {
+              "k8s": {
+                "plugin_data": {
+                  "disable_container_selectors": false,
+                  "skip_kubelet_verification": true,
+                  "use_new_container_locator": true,
+                  "verbose_container_locator_logs": false
+                }
+              }
+            },
+            {
+              "unix": {
+                "plugin_data": {}
+              }
+            }
+          ]
+        }
+      }
+  kind: ConfigMap
+  metadata:
+    annotations: {}
+    creationTimestamp: '2026-03-26T06:25:41Z'
+    labels:
+      app.kubernetes.io/instance: spire-cls-94kdwxfj
+    name: spire-cls-94kdwxfj-agent
+    namespace: spire
+    resourceVersion: '4820257108'
+    uid: e83fd5ac-f03d-43b3-80fd-d954ac2cac54
+kind: List
+metadata:
+  resourceVersion: ''
+  selfLink: ''

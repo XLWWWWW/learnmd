@@ -1,0 +1,347 @@
+{
+  "cluster": "cls-94kdwxfj",
+  "identity": "Viewer",
+  "query_count": 34,
+  "queries": [
+    {
+      "name": "workloads",
+      "command": "kubectl get daemonsets,deployments,statefulsets -A -o json --request-timeout=60s",
+      "capture_file_mtime": "2026-10-19T15:07:57.447044+08:00",
+      "note": "Initial inventory; report retains selected infrastructure namespaces only."
+    },
+    {
+      "name": "cm-anchor",
+      "command": "kubectl get configmaps -n anchor cluster-id cni-config minion-config operator-configmap -o json --request-timeout=60s",
+      "started": "2026-10-19T15:11:01.183873+08:00",
+      "ended": "2026-10-19T15:11:06.620615+08:00",
+      "returncode": 0,
+      "bytes": 3056,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "cm-kube-system",
+      "command": "kubectl get configmaps -n kube-system coredns kube-dns kube-proxy node-local-dns node-problem-detector-config ntp-config -o json --request-timeout=60s",
+      "started": "2026-10-19T15:11:01.183973+08:00",
+      "ended": "2026-10-19T15:11:05.847268+08:00",
+      "returncode": 0,
+      "bytes": 24287,
+      "remote_result_warning": "[STDERR]\nError from server (NotFound): configmaps \"kube-dns\" not found\n\n[Exit Code: 1]",
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "cm-lens-metrics",
+      "command": "kubectl get configmaps -n lens-metrics prometheus-config prometheus-rules -o json --request-timeout=60s",
+      "started": "2026-10-19T15:11:01.185252+08:00",
+      "ended": "2026-10-19T15:11:04.966596+08:00",
+      "returncode": 0,
+      "bytes": 62445,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "cm-log-filebeat",
+      "command": "kubectl get configmaps -n log-filebeat filebeat-config-querysample -o json --request-timeout=60s",
+      "started": "2026-10-19T15:11:04.967689+08:00",
+      "ended": "2026-10-19T15:11:08.486041+08:00",
+      "returncode": 0,
+      "bytes": 1676,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "cm-spire",
+      "command": "kubectl get configmaps -n spire spire-bundle spire-cls-94kdwxfj-agent -o json --request-timeout=60s",
+      "started": "2026-10-19T15:11:05.847908+08:00",
+      "ended": "2026-10-19T15:11:09.109170+08:00",
+      "returncode": 0,
+      "bytes": 5291,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "cm-cert-manager",
+      "command": "kubectl get configmaps -n cert-manager acmedns acmedns-coredns -o json --request-timeout=60s",
+      "started": "2026-10-19T15:11:06.621077+08:00",
+      "ended": "2026-10-19T15:11:10.148446+08:00",
+      "returncode": 0,
+      "bytes": 3465,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "cm-local-path-storage",
+      "command": "kubectl get configmaps -n local-path-storage local-path-config -o json --request-timeout=60s",
+      "started": "2026-10-19T15:11:08.486981+08:00",
+      "ended": "2026-10-19T15:11:12.216441+08:00",
+      "returncode": 0,
+      "bytes": 1735,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "cm-super-compute-system",
+      "command": "kubectl get configmaps -n super-compute-system eks-sli-slo-metrics-exporter-config insight-meta-exporter-config metrics-exporter-config -o json --request-timeout=60s",
+      "started": "2026-10-19T15:11:09.109848+08:00",
+      "ended": "2026-10-19T15:11:12.736551+08:00",
+      "returncode": 0,
+      "bytes": 17055,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "services",
+      "command": "kubectl get services -A -o json --request-timeout=60s",
+      "started": "2026-10-19T15:11:10.149023+08:00",
+      "ended": "2026-10-19T15:11:13.657059+08:00",
+      "returncode": 0,
+      "bytes": 286663,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "nodes",
+      "command": "kubectl get nodes -o json --request-timeout=60s",
+      "started": "2026-10-19T15:11:12.217440+08:00",
+      "ended": "2026-10-19T15:11:17.837803+08:00",
+      "returncode": 0,
+      "bytes": 6510773,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "storage",
+      "command": "kubectl get storageclasses,csidrivers -o json --request-timeout=60s",
+      "started": "2026-10-19T15:11:12.737123+08:00",
+      "ended": "2026-10-19T15:11:16.599018+08:00",
+      "returncode": 0,
+      "bytes": 4609,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "crds",
+      "command": "kubectl get customresourcedefinitions -o custom-columns=NAME:.metadata.name,GROUP:.spec.group,KIND:.spec.names.kind,SCOPE:.spec.scope --no-headers --request-timeout=60s",
+      "started": "2026-10-19T15:11:13.657401+08:00",
+      "ended": "2026-10-19T15:11:18.465604+08:00",
+      "returncode": 0,
+      "bytes": 18011,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "bindings",
+      "command": "kubectl get rolebindings,clusterrolebindings -A -o json --request-timeout=60s",
+      "started": "2026-10-19T15:11:16.599615+08:00",
+      "ended": "2026-10-19T15:11:20.289979+08:00",
+      "returncode": 0,
+      "bytes": 675,
+      "remote_result_warning": "[STDERR]\nError from server (Forbidden): rolebindings.rbac.authorization.k8s.io is forbidden: User \"system:serviceaccount:eks-live:liwu.xing-shopee.com-view\" cannot list resource \"rolebindings\" in API group \"rbac.authorization.k8s.io\" at the cluster scope\nError from server (Forbidden): clusterrolebindings.rbac.authorization.k8s.io is forbidden: User \"system:serviceaccount:eks-live:liwu.xing-shopee.com-view\" cannot list resource \"clusterrolebindings\" in API group \"rbac.authorization.k8s.io\" at the cluster scope\n\n[Exit Code: 1]",
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "ingress",
+      "command": "kubectl get ingresses,ingressclasses -A -o json --request-timeout=60s",
+      "started": "2026-10-19T15:11:17.838324+08:00",
+      "ended": "2026-10-19T15:11:22.636992+08:00",
+      "returncode": 0,
+      "bytes": 139925,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "webhooks",
+      "command": "kubectl get mutatingwebhookconfigurations,validatingwebhookconfigurations -o json --request-timeout=60s",
+      "started": "2026-10-19T15:11:18.466229+08:00",
+      "ended": "2026-10-19T15:11:22.148767+08:00",
+      "returncode": 0,
+      "bytes": 69509,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "pods-summary",
+      "command": "kubectl get pods -A -o 'custom-columns=NS:.metadata.namespace,NAME:.metadata.name,NODE:.spec.nodeName,OWNER:.metadata.ownerReferences[0].kind,PHASE:.status.phase,READY:.status.containerStatuses[*].ready,SOURCE:.metadata.annotations.kubernetes\\.io/config\\.source,IMAGES:.spec.containers[*].image' --no-headers --request-timeout=60s",
+      "started": "2026-10-19T15:13:25.774660+08:00",
+      "ended": "2026-10-19T15:13:43.099443+08:00",
+      "returncode": 0,
+      "bytes": 1419408,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "dns-endpoints",
+      "command": "kubectl get endpoints -n kube-system kube-dns kube-dns-upstream -o json --request-timeout=60s",
+      "started": "2026-10-19T15:13:25.774761+08:00",
+      "ended": "2026-10-19T15:13:30.393427+08:00",
+      "returncode": 0,
+      "bytes": 8913,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "longhorn-cr",
+      "command": "kubectl get volumes.longhorn.io,engines.longhorn.io,replicas.longhorn.io,instancemanagers.longhorn.io -n longhorn-system -o json --request-timeout=60s",
+      "started": "2026-10-19T15:13:25.774912+08:00",
+      "ended": "2026-10-19T15:13:30.347477+08:00",
+      "returncode": 0,
+      "bytes": 977087,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "longhorn-settings",
+      "command": "kubectl get settings.longhorn.io -n longhorn-system -o json --request-timeout=60s",
+      "started": "2026-10-19T15:13:30.347894+08:00",
+      "ended": "2026-10-19T15:13:34.477026+08:00",
+      "returncode": 0,
+      "bytes": 39578,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "pv-summary",
+      "command": "kubectl get pv -o custom-columns=NAME:.metadata.name,SC:.spec.storageClassName,DRIVER:.spec.csi.driver,CLAIMNS:.spec.claimRef.namespace,CLAIM:.spec.claimRef.name,HOSTPATH:.spec.hostPath.path,LOCAL:.spec.local.path,STATUS:.status.phase --no-headers --request-timeout=60s",
+      "started": "2026-10-19T15:13:30.393736+08:00",
+      "ended": "2026-10-19T15:13:35.291935+08:00",
+      "returncode": 0,
+      "bytes": 128261,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "core-pv",
+      "command": "kubectl get pv host-volume core-volume -o json --request-timeout=60s",
+      "started": "2026-10-19T15:13:34.477519+08:00",
+      "ended": "2026-10-19T15:13:38.720082+08:00",
+      "returncode": 0,
+      "bytes": 3655,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "lens-pods-pvc",
+      "command": "kubectl get pods,pvc -n lens-metrics -o json --request-timeout=60s",
+      "started": "2026-10-19T15:13:35.292701+08:00",
+      "ended": "2026-10-19T15:13:40.146347+08:00",
+      "returncode": 0,
+      "bytes": 2642970,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "traefik-routes",
+      "command": "kubectl get ingressroutes.traefik.containo.us,ingressroutetcps.traefik.containo.us,ingressrouteudps.traefik.containo.us -A -o json --request-timeout=60s",
+      "started": "2026-10-19T15:13:38.720538+08:00",
+      "ended": "2026-10-19T15:13:42.467390+08:00",
+      "returncode": 0,
+      "bytes": 42148,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "gateway-routes",
+      "command": "kubectl get gatewayclasses.gateway.networking.k8s.io,gateways.gateway.networking.k8s.io,httproutes.gateway.networking.k8s.io -A -o json --request-timeout=60s",
+      "started": "2026-10-19T15:13:40.146832+08:00",
+      "ended": "2026-10-19T15:13:43.726173+08:00",
+      "returncode": 0,
+      "bytes": 144,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "certificates",
+      "command": "kubectl get certificates.cert-manager.io,issuers.cert-manager.io,clusterissuers.cert-manager.io -A -o json --request-timeout=60s",
+      "started": "2026-10-19T15:13:42.467725+08:00",
+      "ended": "2026-10-19T15:13:46.477133+08:00",
+      "returncode": 0,
+      "bytes": 25464,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "anchor-routes",
+      "command": "kubectl get routes.anchor.shopee.com -o json --request-timeout=60s",
+      "started": "2026-10-19T15:13:43.100097+08:00",
+      "ended": "2026-10-19T15:13:46.743196+08:00",
+      "returncode": 0,
+      "bytes": 144,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "coredns-pods",
+      "command": "kubectl get pods -n kube-system -l k8s-app=kube-dns -o json --request-timeout=60s",
+      "started": "2026-10-19T15:13:43.726475+08:00",
+      "ended": "2026-10-19T15:13:47.447110+08:00",
+      "returncode": 0,
+      "bytes": 57086,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "kube-config-names",
+      "command": "kubectl get configmaps -n kube-system -o custom-columns=NAME:.metadata.name --no-headers --request-timeout=60s",
+      "started": "2026-10-19T15:15:17.957754+08:00",
+      "ended": "2026-10-19T15:15:21.514139+08:00",
+      "returncode": 0,
+      "bytes": 143,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "sample-pv",
+      "command": "kubectl get pv pvc-01417bef-ed2a-4ed2-aeed-29036b8e7607 pvc-26a13e83-c5f5-40ed-82f1-8ff2284208a0 -o json --request-timeout=60s",
+      "started": "2026-10-19T15:15:17.957847+08:00",
+      "ended": "2026-10-19T15:15:23.053466+08:00",
+      "returncode": 0,
+      "bytes": 4674,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "prometheus-events",
+      "command": "kubectl get events -n lens-metrics --field-selector involvedObject.name=prometheus-0 -o json --request-timeout=60s",
+      "started": "2026-10-19T15:15:17.959059+08:00",
+      "ended": "2026-10-19T15:15:23.382480+08:00",
+      "returncode": 0,
+      "bytes": 5552,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "networkpolicies",
+      "command": "kubectl get networkpolicies -A -o json --request-timeout=60s",
+      "started": "2026-10-19T15:15:21.514555+08:00",
+      "ended": "2026-10-19T15:15:24.949788+08:00",
+      "returncode": 0,
+      "bytes": 1698,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "node-metrics-api",
+      "command": "kubectl get apiservices -o 'custom-columns=NAME:.metadata.name,SERVICE_NS:.spec.service.namespace,SERVICE:.spec.service.name,AVAILABLE:.status.conditions[?(@.type==\"Available\")].status' --no-headers --request-timeout=60s",
+      "started": "2026-10-19T15:15:23.053909+08:00",
+      "ended": "2026-10-19T15:15:26.447568+08:00",
+      "returncode": 0,
+      "bytes": 4713,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    },
+    {
+      "name": "monitor-resources",
+      "command": "kubectl get servicemonitors.monitoring.coreos.com,podmonitors.monitoring.coreos.com -A -o json --request-timeout=60s",
+      "started": "2026-10-19T15:15:23.383144+08:00",
+      "ended": "2026-10-19T15:15:27.349886+08:00",
+      "returncode": 0,
+      "bytes": 144,
+      "remote_result_warning": null,
+      "note": "SMC process exit code may be zero even when the remote query returns an error; see remote_result_warning."
+    }
+  ],
+  "warnings": {
+    "bindings": "[STDERR]\nError from server (Forbidden): rolebindings.rbac.authorization.k8s.io is forbidden: User \"system:serviceaccount:eks-live:liwu.xing-shopee.com-view\" cannot list resource \"rolebindings\" in API group \"rbac.authorization.k8s.io\" at the cluster scope\nError from server (Forbidden): clusterrolebindings.rbac.authorization.k8s.io is forbidden: User \"system:serviceaccount:eks-live:liwu.xing-shopee.com-view\" cannot list resource \"clusterrolebindings\" in API group \"rbac.authorization.k8s.io\" at the cluster scope\n\n[Exit Code: 1]",
+    "cm-kube-system": "[STDERR]\nError from server (NotFound): configmaps \"kube-dns\" not found\n\n[Exit Code: 1]"
+  }
+}

@@ -1,0 +1,639 @@
+apiVersion: v1
+items:
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    creationTimestamp: '2026-01-13T07:37:19Z'
+    generation: 1
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-1
+    namespace: deep-vespa-ads-test
+    resourceVersion: '3821459633'
+    uid: a055df97-2d65-4d8b-adef-460629eb161d
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`1.ads-test.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-1
+        namespace: deep-vespa-ads-test
+        port: 8080
+        scheme: h2c
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    creationTimestamp: '2026-01-13T07:50:39Z'
+    generation: 1
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-2
+    namespace: deep-vespa-ads-test
+    resourceVersion: '3821571385'
+    uid: e6d36984-f5ae-4546-b9f5-2d4647ac22fc
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`2.ads-test.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-2
+        namespace: deep-vespa-ads-test
+        port: 8080
+        scheme: h2c
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    creationTimestamp: '2026-04-13T03:11:58Z'
+    generation: 2
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-3
+    namespace: deep-vespa-ads
+    resourceVersion: '6217888382'
+    uid: 84a8da6a-a2e4-4a67-bf86-d9cea2d3f8b5
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`3.ads.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-3
+        namespace: deep-vespa-ads
+        port: 8080
+        scheme: http
+        serversTransport: default-services-container@kubernetescrd
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    creationTimestamp: '2026-09-08T09:22:29Z'
+    generation: 1
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-2
+    namespace: deep-vespa-drama
+    resourceVersion: '7207376738'
+    uid: bf92e1ef-fd47-4c58-ba6f-5aa30264429b
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`2.drama.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-2
+        namespace: deep-vespa-drama
+        port: 8080
+        scheme: http
+        serversTransport: services-container-1
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    creationTimestamp: '2026-05-11T08:59:26Z'
+    generation: 1
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-1
+    namespace: deep-vespa-food
+    resourceVersion: '5442838978'
+    uid: 9fe5cf88-c100-46d5-98d6-75299b9a1b34
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`1.food.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-1
+        namespace: deep-vespa-food
+        port: 8080
+        scheme: h2c
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    creationTimestamp: '2026-01-30T02:01:35Z'
+    generation: 1
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-1
+    namespace: deep-vespa-general-test
+    resourceVersion: '4027959915'
+    uid: e7afc098-0d50-4549-aa46-61519c5bf2ec
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`1.general-test.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-1
+        namespace: deep-vespa-general-test
+        port: 8080
+        scheme: h2c
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-07-22T11:55:08Z'
+    generation: 1
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-2
+    namespace: deep-vespa-glob
+    resourceVersion: '803853730'
+    uid: 0a120f94-bd7e-40fd-8ee4-f9c8d4676217
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`2.glob.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-2
+        namespace: deep-vespa-glob
+        port: 8080
+        scheme: h2c
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    creationTimestamp: '2025-12-01T09:03:34Z'
+    generation: 1
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-5
+    namespace: deep-vespa-glob
+    resourceVersion: '3322075781'
+    uid: 75817d88-becf-459e-83d8-212dd08c53ce
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`5.glob.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-5
+        namespace: deep-vespa-glob
+        port: 8080
+        scheme: h2c
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-06-25T08:35:23Z'
+    generation: 1
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-2
+    namespace: deep-vespa-i2i
+    resourceVersion: '759682122'
+    uid: ba75677b-d6c5-4fc8-b0e0-ede9c27a347d
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`2.i2i.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-2
+        namespace: deep-vespa-i2i
+        port: 8080
+        scheme: h2c
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    creationTimestamp: '2026-06-04T04:06:00Z'
+    generation: 1
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-1
+    namespace: deep-vespa-kb-memory-test
+    resourceVersion: '5780118215'
+    uid: 6866caf3-31f7-4974-9fde-1b17351e1568
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`1.kb-memory-test.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-1
+        namespace: deep-vespa-kb-memory-test
+        port: 8080
+        scheme: http
+        serversTransport: services-container-1
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    creationTimestamp: '2026-07-14T09:18:15Z'
+    generation: 1
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-1
+    namespace: deep-vespa-ls
+    resourceVersion: '6390883070'
+    uid: b394d032-9ac9-4259-8d33-c5d145c4989e
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`1.ls.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-1
+        namespace: deep-vespa-ls
+        port: 8080
+        scheme: http
+        serversTransport: services-container-1
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    creationTimestamp: '2026-07-13T02:20:38Z'
+    generation: 1
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-1
+    namespace: deep-vespa-rcmd-batch
+    resourceVersion: '6371139612'
+    uid: 1ac74f12-1a6b-48fe-a8cd-dc45fb5c06f3
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`1.rcmd-batch.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-1
+        namespace: deep-vespa-rcmd-batch
+        port: 8080
+        scheme: h2c
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    creationTimestamp: '2025-12-10T04:39:33Z'
+    generation: 3
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-1
+    namespace: deep-vespa-rcmd
+    resourceVersion: '5768265966'
+    uid: adfec674-b495-4673-8b00-c83b7ffcc9d9
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`1.rcmd.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-1
+        namespace: deep-vespa-rcmd
+        port: 8080
+        scheme: http
+        serversTransport: services-container-1
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-08-27T03:37:43Z'
+    generation: 2
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-2
+    namespace: deep-vespa-rcmd
+    resourceVersion: '862066097'
+    uid: 7267e64e-a614-438f-8d4c-77f3c6a303fc
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`2.rcmd.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-2
+        namespace: deep-vespa-rcmd
+        port: 8080
+        scheme: h2c
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    creationTimestamp: '2025-09-22T02:43:18Z'
+    generation: 1
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-4
+    namespace: deep-vespa-rcmd
+    resourceVersion: '2581776977'
+    uid: 7f89350c-17be-43bf-9fd1-7411b3218bfb
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`4.rcmd.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-4
+        namespace: deep-vespa-rcmd
+        port: 8080
+        scheme: h2c
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    creationTimestamp: '2026-01-21T08:54:26Z'
+    generation: 1
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-1
+    namespace: deep-vespa-search-test
+    resourceVersion: '3917853589'
+    uid: abf2d03d-a5ed-4730-8ba6-d4418820cf07
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`1.search-test.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-1
+        namespace: deep-vespa-search-test
+        port: 8080
+        scheme: h2c
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    creationTimestamp: '2025-12-16T07:57:32Z'
+    generation: 1
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-2
+    namespace: deep-vespa-search-video
+    resourceVersion: '3490495105'
+    uid: cd282140-bf9a-4a24-9a3e-b4da0eefeed1
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`2.search-video.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-2
+        namespace: deep-vespa-search-video
+        port: 8080
+        scheme: h2c
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    annotations: {}
+    creationTimestamp: '2025-03-04T09:41:20Z'
+    generation: 1
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-2
+    namespace: deep-vespa-shop
+    resourceVersion: '1372796217'
+    uid: 3f0ccaa4-4c63-4011-8cb0-9c50d0c6c7e8
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`2.shop.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-2
+        namespace: deep-vespa-shop
+        port: 8080
+        scheme: h2c
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-05-20T12:29:09Z'
+    generation: 1
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-2
+    namespace: deep-vespa-u2i
+    resourceVersion: '710267271'
+    uid: cb4a3d8a-ae5d-4197-ac5e-f84fa8e7645d
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`2.u2i.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-2
+        namespace: deep-vespa-u2i
+        port: 8080
+        scheme: h2c
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    creationTimestamp: '2025-09-09T03:08:20Z'
+    generation: 1
+    name: services-container-2
+    namespace: deep-vespa-video
+    resourceVersion: '2451952155'
+    uid: 745b5edf-8731-463b-8995-c89f884a9aaa
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`2.video.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-2
+        namespace: deep-vespa-video
+        port: 8080
+        scheme: h2c
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    creationTimestamp: '2026-06-05T10:26:30Z'
+    generation: 1
+    labels:
+      k8slens-edit-resource-version: v1alpha1
+    name: services-container-5
+    namespace: deep-vespa-video
+    resourceVersion: '5798611173'
+    uid: 6413a7a1-b0ed-4d88-bb99-284c03b0e267
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`5.video.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-5
+        namespace: deep-vespa-video
+        port: 8080
+        scheme: h2c
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-09-26T08:22:04Z'
+    generation: 1
+    name: services-container-2
+    namespace: deep-vespa-x2i
+    resourceVersion: '916853235'
+    uid: f45d5693-bf3c-403a-848d-24919e098aa0
+  spec:
+    entryPoints:
+    - web
+    routes:
+    - kind: Rule
+      match: HostRegexp(`2.x2i.c.{instance:\d+}.{cluster:\d+}.in.dv.shopee.io`)
+      priority: 8000
+      services:
+      - kind: Service
+        name: services-container-2
+        namespace: deep-vespa-x2i
+        port: 8080
+        scheme: h2c
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRoute
+  metadata:
+    annotations:
+      helm.sh/hook: post-install,post-upgrade
+      meta.helm.sh/release-name: traefik
+      meta.helm.sh/release-namespace: traefik-labs
+    creationTimestamp: '2026-05-21T03:07:16Z'
+    generation: 1
+    labels:
+      app.kubernetes.io/instance: traefik-traefik-labs
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: traefik
+      helm.sh/chart: traefik-18.0.0
+    name: traefik-dashboard
+    namespace: traefik-labs
+    resourceVersion: '5577938559'
+    uid: a6b439af-c7e9-4e21-998f-bf3ef5d56620
+  spec:
+    entryPoints:
+    - traefik
+    routes:
+    - kind: Rule
+      match: PathPrefix(`/dashboard`) || PathPrefix(`/api`)
+      services:
+      - kind: TraefikService
+        name: api@internal
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRouteTCP
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-30T08:38:20Z'
+    generation: 1
+    name: frps-tcp
+    namespace: shopee-operating
+    resourceVersion: '94894026'
+    uid: 1a5b214e-20aa-416b-adec-90e201c5f07d
+  spec:
+    entryPoints:
+    - frps-tcp
+    routes:
+    - match: HostSNI(`*`)
+      services:
+      - name: frps
+        port: frps-tcp
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRouteTCP
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-30T08:39:13Z'
+    generation: 1
+    name: git-https
+    namespace: shopee-operating
+    resourceVersion: '94894862'
+    uid: 021bf189-2718-4b53-8a9d-ec9fbfe78510
+  spec:
+    entryPoints:
+    - git-https
+    routes:
+    - match: HostSNI(`*`)
+      services:
+      - name: frps
+        port: git-https
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRouteTCP
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-30T08:38:50Z'
+    generation: 1
+    name: git-ssh
+    namespace: shopee-operating
+    resourceVersion: '94894494'
+    uid: b602203e-72d2-4757-afcc-314838c612dc
+  spec:
+    entryPoints:
+    - git-ssh
+    routes:
+    - match: HostSNI(`*`)
+      services:
+      - name: frps
+        port: git-ssh
+- apiVersion: traefik.containo.us/v1alpha1
+  kind: IngressRouteUDP
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-21T09:34:59Z'
+    generation: 4
+    name: acmedns
+    namespace: cert-manager
+    resourceVersion: '82848728'
+    uid: fc0c5ca9-3553-41fd-ab57-710bc8c3318b
+  spec:
+    entryPoints:
+    - dns
+    routes:
+    - services:
+      - name: acmedns-coredns
+        port: 53
+kind: List
+metadata:
+  resourceVersion: ''
+  selfLink: ''

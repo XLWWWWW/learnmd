@@ -1,0 +1,5503 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2023-06-27T13:44:29Z'
+    name: anchor-ipam-shim
+    namespace: anchor
+    resourceVersion: '293863250'
+    uid: f69b0d3c-d03b-4e55-8ec2-a81118c1a27b
+  spec:
+    clusterIP: 192.168.26.22
+    clusterIPs:
+    - 192.168.26.22
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: server
+      port: 80
+      protocol: TCP
+      targetPort: server
+    selector:
+      app: anchor-ipam-shim
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2024-01-08T09:03:58Z'
+    name: anchor-minion-prometheus
+    namespace: anchor
+    resourceVersion: '537604339'
+    uid: 2adc43a2-625f-450b-af6f-f699d734c4a8
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-metrics
+      port: 2100
+      protocol: TCP
+      targetPort: 2100
+    selector:
+      app: anchor-minion
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-21T09:29:24Z'
+    name: acmedns
+    namespace: cert-manager
+    resourceVersion: '80897527'
+    uid: e63bf2dc-b226-45c8-b9e3-3e6dbb26c50b
+  spec:
+    clusterIP: 192.168.170.105
+    clusterIPs:
+    - 192.168.170.105
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: dns
+      port: 53
+      protocol: UDP
+      targetPort: 5353
+    - name: dns-tcp
+      port: 53
+      protocol: TCP
+      targetPort: 5353
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: acmedns
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: acmedns
+      meta.helm.sh/release-namespace: cert-manager
+    creationTimestamp: '2023-01-22T11:41:07Z'
+    labels:
+      app.kubernetes.io/instance: acmedns
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: coredns
+      helm.sh/chart: coredns-1.19.7
+      k8s-app: coredns
+      kubernetes.io/cluster-service: 'true'
+      kubernetes.io/name: CoreDNS
+    name: acmedns-coredns
+    namespace: cert-manager
+    resourceVersion: '82847690'
+    uid: 761db145-32c5-46f3-8403-efa51ea805b8
+  spec:
+    clusterIP: 192.168.230.47
+    clusterIPs:
+    - 192.168.230.47
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: udp-53
+      port: 53
+      protocol: UDP
+      targetPort: 53
+    - name: tcp-53
+      port: 53
+      protocol: TCP
+      targetPort: 53
+    selector:
+      app.kubernetes.io/instance: acmedns
+      app.kubernetes.io/name: coredns
+      k8s-app: coredns
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: cert-manager
+      meta.helm.sh/release-namespace: cert-manager
+    creationTimestamp: '2023-01-21T11:24:52Z'
+    labels:
+      app: cert-manager
+      app.kubernetes.io/component: controller
+      app.kubernetes.io/instance: cert-manager
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: cert-manager
+      app.kubernetes.io/version: v1.10.2
+      helm.sh/chart: cert-manager-v1.10.2
+    name: cert-manager
+    namespace: cert-manager
+    resourceVersion: '81039762'
+    uid: 0152c7ab-e43b-4e64-84f1-413193eaf68e
+  spec:
+    clusterIP: 192.168.112.198
+    clusterIPs:
+    - 192.168.112.198
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: tcp-prometheus-servicemonitor
+      port: 9402
+      protocol: TCP
+      targetPort: 9402
+    selector:
+      app.kubernetes.io/component: controller
+      app.kubernetes.io/instance: cert-manager
+      app.kubernetes.io/name: cert-manager
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: cert-manager
+      meta.helm.sh/release-namespace: cert-manager
+    creationTimestamp: '2023-01-21T11:24:52Z'
+    labels:
+      app: webhook
+      app.kubernetes.io/component: webhook
+      app.kubernetes.io/instance: cert-manager
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: webhook
+      app.kubernetes.io/version: v1.10.2
+      helm.sh/chart: cert-manager-v1.10.2
+    name: cert-manager-webhook
+    namespace: cert-manager
+    resourceVersion: '81039764'
+    uid: 2ff9293d-b7a7-492a-bedb-5c793630f326
+  spec:
+    clusterIP: 192.168.222.41
+    clusterIPs:
+    - 192.168.222.41
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: https
+      port: 443
+      protocol: TCP
+      targetPort: https
+    selector:
+      app.kubernetes.io/component: webhook
+      app.kubernetes.io/instance: cert-manager
+      app.kubernetes.io/name: webhook
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-17T12:18:22Z'
+    labels:
+      control-plane: cockroach-operator
+    name: cockroach-operator-webhook-service
+    namespace: cockroach-operator-system
+    resourceVersion: '73994464'
+    uid: ff5d8456-07bc-49ff-b3a1-74f2da28f792
+  spec:
+    clusterIP: 192.168.83.236
+    clusterIPs:
+    - 192.168.83.236
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 443
+      protocol: TCP
+      targetPort: 9443
+    selector:
+      app: cockroach-operator
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: adminer
+      meta.helm.sh/release-namespace: crdb-tenant
+    creationTimestamp: '2023-01-24T12:31:26Z'
+    labels:
+      app.kubernetes.io/instance: adminer
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: adminer
+      helm.sh/chart: adminer-0.2.1
+    name: adminer
+    namespace: crdb-tenant
+    resourceVersion: '86469204'
+    uid: fd56dc65-e091-43ba-8e36-742617f916a4
+  spec:
+    clusterIP: 192.168.182.5
+    clusterIPs:
+    - 192.168.182.5
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: http
+    selector:
+      app.kubernetes.io/instance: adminer
+      app.kubernetes.io/name: adminer
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-01-13T07:37:19Z'
+    name: ads-test-1
+    namespace: deep-vespa-ads-test
+    resourceVersion: '3821459608'
+    uid: 93f2488e-d617-4e69-a9b5-43b94a60409f
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/ads-test-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-01-13T07:50:39Z'
+    name: ads-test-2
+    namespace: deep-vespa-ads-test
+    resourceVersion: '3821571361'
+    uid: 7f581b9d-8fdf-4192-a1f4-75693f79ba42
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/ads-test-2: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2026-01-13T07:37:19Z'
+    name: configserver-1
+    namespace: deep-vespa-ads-test
+    resourceVersion: '3821459603'
+    uid: 6acb9a25-4084-42d3-8e06-6b1a11e0ab97
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2026-01-13T07:50:38Z'
+    name: configserver-2
+    namespace: deep-vespa-ads-test
+    resourceVersion: '3821571321'
+    uid: 7b1cb9f3-8d13-4fb7-9c1f-f2a2c15e01fc
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-01-13T07:37:19Z'
+    name: prometheus-ads-test-1
+    namespace: deep-vespa-ads-test
+    resourceVersion: '3821459604'
+    uid: 20df5f5d-b02d-445b-960d-3158aab2db79
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/ads-test-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-01-13T07:50:39Z'
+    name: prometheus-ads-test-2
+    namespace: deep-vespa-ads-test
+    resourceVersion: '3821571339'
+    uid: 414fc9ef-c11e-4dfa-9598-709a87db8ace
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/ads-test-2: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2026-01-13T07:37:19Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-1
+    namespace: deep-vespa-ads-test
+    resourceVersion: '3821459619'
+    uid: 94e72858-8b37-4750-a84c-5607742e6e9a
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2026-01-13T07:50:39Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-2
+    namespace: deep-vespa-ads-test
+    resourceVersion: '3821571370'
+    uid: aec2bee2-9c60-48ad-bc47-392732b943e3
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-01-13T07:37:19Z'
+    name: services-qrs-1
+    namespace: deep-vespa-ads-test
+    resourceVersion: '3821459624'
+    uid: 3ab1dc66-5963-412c-acec-2b78524a1e74
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-01-13T07:50:39Z'
+    name: services-qrs-2
+    namespace: deep-vespa-ads-test
+    resourceVersion: '3821571374'
+    uid: 802fe574-31f6-4d78-ae56-746135c5194f
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-04-13T03:11:57Z'
+    name: ads-3
+    namespace: deep-vespa-ads
+    resourceVersion: '5056897984'
+    uid: b76da755-25a9-4a5a-b943-6a31d7a689d9
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/ads-3: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2026-04-13T03:11:57Z'
+    name: configserver-3
+    namespace: deep-vespa-ads
+    resourceVersion: '5056897966'
+    uid: f41803ec-34ea-4bb9-8a46-2311b01a0b00
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-3
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-04-13T03:11:57Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: prometheus-ads-3
+    namespace: deep-vespa-ads
+    resourceVersion: '5056897974'
+    uid: 39624be7-207c-46f5-8045-949c53398cbb
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/ads-3: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2026-04-13T03:11:57Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-3
+    namespace: deep-vespa-ads
+    resourceVersion: '5056898017'
+    uid: 543d7b93-b61c-4f52-a262-316caae3b86c
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-3
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-04-13T03:11:57Z'
+    name: services-qrs-3
+    namespace: deep-vespa-ads
+    resourceVersion: '5056898023'
+    uid: 833b687c-6cd7-4366-ad7b-2947616d0702
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-3
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2026-09-08T09:22:29Z'
+    name: configserver-2
+    namespace: deep-vespa-drama
+    resourceVersion: '7207376715'
+    uid: 2a9f586e-476c-4116-b162-5ff099f24aea
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-09-08T09:22:29Z'
+    name: drama-2
+    namespace: deep-vespa-drama
+    resourceVersion: '7207376722'
+    uid: 7c1be089-8709-4c54-8a45-6a18b4a6e350
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/drama-2: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-09-08T09:22:29Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: prometheus-drama-2
+    namespace: deep-vespa-drama
+    resourceVersion: '7207376717'
+    uid: 54307b49-82f1-40ff-9d2e-017e0f6c128c
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/drama-2: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2026-09-08T09:22:29Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-2
+    namespace: deep-vespa-drama
+    resourceVersion: '7207376725'
+    uid: 1852af11-c57b-4a23-b819-c10147336c78
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-09-08T09:22:29Z'
+    name: services-qrs-2
+    namespace: deep-vespa-drama
+    resourceVersion: '7207376729'
+    uid: 86643cd8-1063-42d4-aba5-ef01c76869e0
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2026-05-11T07:46:29Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: configserver-1
+    namespace: deep-vespa-food
+    resourceVersion: '5442133287'
+    uid: 161aa29b-455e-4fb5-93dd-fcca73d40fab
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-05-11T07:46:29Z'
+    name: food-1
+    namespace: deep-vespa-food
+    resourceVersion: '5442133303'
+    uid: 3a323ee6-e820-43a5-b4c0-fe6f61fa626a
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/food-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-05-11T07:46:29Z'
+    name: prometheus-food-1
+    namespace: deep-vespa-food
+    resourceVersion: '5442133294'
+    uid: 4eaeca5f-56a4-4642-8452-209bbe6076af
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/food-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+      traefik.ingress.kubernetes.io/service.serverstransport: default-mirror@kubernetescrd
+    creationTimestamp: '2026-05-11T07:46:29Z'
+    name: services-container-1
+    namespace: deep-vespa-food
+    resourceVersion: '5442133314'
+    uid: bb6f7cb3-b9b6-47d9-9142-93a06637142d
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2026-05-11T07:46:29Z'
+    name: services-qrs-1
+    namespace: deep-vespa-food
+    resourceVersion: '5442133318'
+    uid: d6944683-d746-4dd9-b76c-fe9d86fd68f7
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2026-01-30T02:01:35Z'
+    name: configserver-1
+    namespace: deep-vespa-general-test
+    resourceVersion: '4027959835'
+    uid: cd53c050-a0d2-4b08-a419-6a9f1a065985
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-01-30T02:01:35Z'
+    name: general-test-1
+    namespace: deep-vespa-general-test
+    resourceVersion: '4027959870'
+    uid: 2b1d490b-61ea-4a39-acfe-7586deca3801
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/general-test-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-01-30T02:01:35Z'
+    name: prometheus-general-test-1
+    namespace: deep-vespa-general-test
+    resourceVersion: '4027959855'
+    uid: 4081c119-a539-4d45-82d1-61115ddc7c35
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/general-test-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2026-01-30T02:01:35Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-1
+    namespace: deep-vespa-general-test
+    resourceVersion: '4027959875'
+    uid: 7c558658-772d-45d6-b4f3-02d256832c74
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-01-30T02:01:35Z'
+    name: services-qrs-1
+    namespace: deep-vespa-general-test
+    resourceVersion: '4027959884'
+    uid: 9140beb7-c547-4f30-8108-a0fc1e0945e9
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-08-12T09:19:15Z'
+    labels:
+      app.kubernetes.io/component: eval-worker
+      eval-group: mh-hnsw-prefetch-nn-worker
+    name: mh-hnsw-prefetch-nn-worker-svc
+    namespace: deep-vespa-harness
+    resourceVersion: '6855291520'
+    uid: 2ab0c3bc-4d93-4bc4-8b5d-a5521e4a9a48
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: drb
+      port: 27183
+      protocol: TCP
+      targetPort: 27183
+    selector:
+      eval-group: mh-hnsw-prefetch-nn-worker
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-05-12T04:17:56Z'
+    labels:
+      app.kubernetes.io/component: eval-worker
+      eval-group: mh-test-st-a3b-r39
+    name: mh-test-st-a3b-r39-svc
+    namespace: deep-vespa-harness
+    resourceVersion: '5454062202'
+    uid: c387a31e-f4ac-4919-8e92-375710f66e32
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: drb
+      port: 27183
+      protocol: TCP
+      targetPort: 27183
+    selector:
+      eval-group: mh-test-st-a3b-r39
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-05-12T05:18:43Z'
+    labels:
+      app.kubernetes.io/component: eval-worker
+      eval-group: mh-test-st-a3b-r40
+    name: mh-test-st-a3b-r40-svc
+    namespace: deep-vespa-harness
+    resourceVersion: '5454652353'
+    uid: 206745fa-3aa1-4d62-b1ec-8650a0636953
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: drb
+      port: 27183
+      protocol: TCP
+      targetPort: 27183
+    selector:
+      eval-group: mh-test-st-a3b-r40
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-05-12T06:17:43Z'
+    labels:
+      app.kubernetes.io/component: eval-worker
+      eval-group: mh-test-st-a3b-r41
+    name: mh-test-st-a3b-r41-svc
+    namespace: deep-vespa-harness
+    resourceVersion: '5455223474'
+    uid: 1ec4fcb2-e12e-414b-81d9-b6609693bb43
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: drb
+      port: 27183
+      protocol: TCP
+      targetPort: 27183
+    selector:
+      eval-group: mh-test-st-a3b-r41
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-05-12T07:17:58Z'
+    labels:
+      app.kubernetes.io/component: eval-worker
+      eval-group: mh-test-st-a3b-r42
+    name: mh-test-st-a3b-r42-svc
+    namespace: deep-vespa-harness
+    resourceVersion: '5455807796'
+    uid: 094c4338-c5a1-4b9d-a4d3-0dee069c8f41
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: drb
+      port: 27183
+      protocol: TCP
+      targetPort: 27183
+    selector:
+      eval-group: mh-test-st-a3b-r42
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-05-18T05:18:50Z'
+    labels:
+      app.vespa.ai/test-id: mr688v2
+    name: vespa-mr688v2-svc
+    namespace: deep-vespa-harness
+    resourceVersion: '5537431959'
+    uid: 02e7a71e-15aa-4295-a9b9-95e039236654
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: configserver
+      port: 19071
+      protocol: TCP
+      targetPort: 19071
+    - name: container-http
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    - name: qrs-brpc
+      port: 18080
+      protocol: TCP
+      targetPort: 18080
+    - name: proton-rpc-base
+      port: 19107
+      protocol: TCP
+      targetPort: 19107
+    - name: slobrok
+      port: 19099
+      protocol: TCP
+      targetPort: 19099
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/test-id: mr688v2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-05-18T06:23:30Z'
+    labels:
+      app.vespa.ai/test-id: mr688v4
+    name: vespa-mr688v4-svc
+    namespace: deep-vespa-harness
+    resourceVersion: '5538055991'
+    uid: 962a9730-0670-47ba-bdd6-3dbabbc9a439
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: configserver
+      port: 19071
+      protocol: TCP
+      targetPort: 19071
+    - name: container-http
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    - name: qrs-brpc
+      port: 18080
+      protocol: TCP
+      targetPort: 18080
+    - name: proton-rpc-base
+      port: 19107
+      protocol: TCP
+      targetPort: 19107
+    - name: slobrok
+      port: 19099
+      protocol: TCP
+      targetPort: 19099
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/test-id: mr688v4
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2024-06-25T08:34:50Z'
+    name: configserver-2
+    namespace: deep-vespa-i2i
+    resourceVersion: '759681498'
+    uid: e9cea341-fbd0-4e2e-8ab2-5f3eb643a469
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-06-25T08:34:50Z'
+    name: i2i-2
+    namespace: deep-vespa-i2i
+    resourceVersion: '759681514'
+    uid: b7766914-3c45-41be-9a1b-d284035cf004
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/i2i-2: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-06-25T08:34:50Z'
+    name: prometheus-i2i-2
+    namespace: deep-vespa-i2i
+    resourceVersion: '759681499'
+    uid: bae10698-1404-42ff-a7a7-317a5fe6b722
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/i2i-2: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2024-06-25T08:34:50Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-2
+    namespace: deep-vespa-i2i
+    resourceVersion: '759681504'
+    uid: 6465e27f-6816-400a-84f6-7c8302781b9b
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-06-25T08:34:50Z'
+    name: services-qrs-2
+    namespace: deep-vespa-i2i
+    resourceVersion: '759681510'
+    uid: 4ea4c271-cc0f-45a6-a254-6238ef471e92
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2026-06-04T04:06:00Z'
+    name: configserver-1
+    namespace: deep-vespa-kb-memory-test
+    resourceVersion: '5780117888'
+    uid: 58da58b0-46f2-4c9f-9f7d-7b6d0ed5c7d0
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-06-04T04:06:00Z'
+    name: kb-memory-test-1
+    namespace: deep-vespa-kb-memory-test
+    resourceVersion: '5780118061'
+    uid: 2a00cac7-d7bd-46d8-b631-773a63f85aa9
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/kb-memory-test-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-06-04T04:06:00Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: prometheus-kb-memory-test-1
+    namespace: deep-vespa-kb-memory-test
+    resourceVersion: '5780117990'
+    uid: bf299eaf-0b42-45fe-903c-4f31905f208b
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/kb-memory-test-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2026-06-04T04:06:00Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-1
+    namespace: deep-vespa-kb-memory-test
+    resourceVersion: '5780118112'
+    uid: b9e4b1c9-c8c0-40ea-b30d-d2b558f76869
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-06-04T04:06:00Z'
+    name: services-qrs-1
+    namespace: deep-vespa-kb-memory-test
+    resourceVersion: '5780118181'
+    uid: 71fbb20e-aa93-4e45-82bd-1288ea5cdcdf
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2026-03-10T09:50:25Z'
+    name: services-drs-1
+    namespace: deep-vespa-kbtest
+    resourceVersion: '4611154901'
+    uid: 26fb38db-7433-408c-bedd-4f63c77d1d26
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18070
+      protocol: TCP
+      targetPort: 18070
+    selector:
+      name: services-drs-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2026-07-14T09:18:15Z'
+    name: configserver-1
+    namespace: deep-vespa-ls
+    resourceVersion: '6390882986'
+    uid: f1c6b11f-8567-4538-8ad1-c6ca434ec9db
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-07-14T09:18:15Z'
+    name: ls-1
+    namespace: deep-vespa-ls
+    resourceVersion: '6390883023'
+    uid: 4b4d1766-ad8e-4a89-a8de-1aba10f02085
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/ls-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-07-14T09:18:15Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: prometheus-ls-1
+    namespace: deep-vespa-ls
+    resourceVersion: '6390883013'
+    uid: fdceb1a4-a1a4-4d65-ac88-d954a61ac576
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/ls-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2026-07-14T09:18:15Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-1
+    namespace: deep-vespa-ls
+    resourceVersion: '6390883028'
+    uid: 84383d02-fb40-43cd-984c-718eb704b632
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-07-14T09:18:15Z'
+    name: services-qrs-1
+    namespace: deep-vespa-ls
+    resourceVersion: '6390883045'
+    uid: e625f090-7a1d-4499-aa39-f2d5efe2d28b
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2026-07-13T02:20:38Z'
+    name: configserver-1
+    namespace: deep-vespa-rcmd-batch
+    resourceVersion: '6371139489'
+    uid: 765e3645-a00c-4330-a465-bc977ee147c1
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-07-13T02:20:38Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: prometheus-rcmd-batch-1
+    namespace: deep-vespa-rcmd-batch
+    resourceVersion: '6371139531'
+    uid: 75792b79-515b-4c1e-90b5-054a6c251e29
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/rcmd-batch-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-07-13T02:20:38Z'
+    name: rcmd-batch-1
+    namespace: deep-vespa-rcmd-batch
+    resourceVersion: '6371139560'
+    uid: 40a22a8a-c1c0-4f97-9153-3ad00c50a8bc
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/rcmd-batch-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2026-07-13T02:20:38Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-1
+    namespace: deep-vespa-rcmd-batch
+    resourceVersion: '6371139590'
+    uid: fc887dad-846c-40dc-8ea8-44f0d422a284
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-07-13T02:20:38Z'
+    name: services-qrs-1
+    namespace: deep-vespa-rcmd-batch
+    resourceVersion: '6371139603'
+    uid: 02e2a683-e5ba-447a-8a47-326dd2962d79
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2025-12-10T04:39:33Z'
+    name: configserver-1
+    namespace: deep-vespa-rcmd
+    resourceVersion: '3420129167'
+    uid: 77d9ea79-9027-469c-adb6-a9caec1cda10
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2025-09-22T02:43:18Z'
+    name: configserver-4
+    namespace: deep-vespa-rcmd
+    resourceVersion: '2581776832'
+    uid: ebb66570-a933-4485-a730-252564143056
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-4
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2025-12-10T04:39:33Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: prometheus-rcmd-1
+    namespace: deep-vespa-rcmd
+    resourceVersion: '3420129173'
+    uid: 2eaf147b-ac6d-4c7f-8028-2b7f01f0a6ec
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/rcmd-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2025-09-22T02:43:18Z'
+    name: prometheus-rcmd-4
+    namespace: deep-vespa-rcmd
+    resourceVersion: '2581776884'
+    uid: ba4650fe-5adf-4c48-8802-8b298372dd32
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/rcmd-4: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2025-12-10T04:39:33Z'
+    name: rcmd-1
+    namespace: deep-vespa-rcmd
+    resourceVersion: '3420129179'
+    uid: dbe25e28-8fb5-4e8a-89f8-c50d88d93a75
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/rcmd-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2025-09-22T02:43:18Z'
+    name: rcmd-4
+    namespace: deep-vespa-rcmd
+    resourceVersion: '2581776910'
+    uid: 5eb2f8d9-566b-4e26-a8c2-a0926948da40
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/rcmd-4: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2025-12-10T04:39:33Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-1
+    namespace: deep-vespa-rcmd
+    resourceVersion: '3420129187'
+    uid: 8ffcd95c-b726-4f83-a122-7cd33fe51051
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2024-08-27T03:23:53Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-2
+    namespace: deep-vespa-rcmd
+    resourceVersion: '861660896'
+    uid: 9a4c5b30-8bbf-442c-bcfb-f6deea0897fd
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2025-09-22T02:43:18Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-4
+    namespace: deep-vespa-rcmd
+    resourceVersion: '2581776922'
+    uid: 5710c206-eaf3-4e8c-b57a-abb4cae3f297
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-4
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2025-12-10T04:39:33Z'
+    name: services-qrs-1
+    namespace: deep-vespa-rcmd
+    resourceVersion: '3420129194'
+    uid: b7d3e439-dd16-41b3-a695-efe5eab22b06
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-08-27T03:24:17Z'
+    name: services-qrs-2
+    namespace: deep-vespa-rcmd
+    resourceVersion: '861661413'
+    uid: 20e30ec3-1fe1-424c-b08a-7045ccea9e30
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2025-09-22T02:43:18Z'
+    name: services-qrs-4
+    namespace: deep-vespa-rcmd
+    resourceVersion: '2581776941'
+    uid: 652748ee-ca75-4d58-b1dc-25989247b2da
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-4
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2026-01-21T08:54:25Z'
+    name: configserver-1
+    namespace: deep-vespa-search-test
+    resourceVersion: '3917853466'
+    uid: 6a1888ad-7e01-41bf-a29e-e3c81636f591
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-01-21T08:54:25Z'
+    name: prometheus-search-test-1
+    namespace: deep-vespa-search-test
+    resourceVersion: '3917853475'
+    uid: febb4c87-179d-43f9-a598-0ebda0395258
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/search-test-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-01-21T08:54:25Z'
+    name: search-test-1
+    namespace: deep-vespa-search-test
+    resourceVersion: '3917853494'
+    uid: 4f995a57-1ad0-40b7-b6fd-4e7f2290db5d
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/search-test-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2026-01-21T08:54:25Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-1
+    namespace: deep-vespa-search-test
+    resourceVersion: '3917853511'
+    uid: b44514e3-b1cb-438a-9170-1ba606c1f2e0
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-01-21T08:54:25Z'
+    name: services-qrs-1
+    namespace: deep-vespa-search-test
+    resourceVersion: '3917853526'
+    uid: 1ad86f4c-4d5f-450f-b94a-a45c5e97b406
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2025-12-16T07:57:32Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: configserver-2
+    namespace: deep-vespa-search-video
+    resourceVersion: '3490494949'
+    uid: 5af018b0-0a13-41f3-ba8d-4af57995a769
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: configserver
+      port: 19071
+      protocol: TCP
+      targetPort: 19071
+    - name: controller
+      port: 19050
+      protocol: TCP
+      targetPort: 19050
+    selector:
+      name: configserver-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2025-12-16T07:57:32Z'
+    name: prometheus-search-video-2
+    namespace: deep-vespa-search-video
+    resourceVersion: '3490494961'
+    uid: 901b03b3-e34f-4e58-a2b5-e0c95f7a117f
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/search-video-2: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2025-12-16T07:57:32Z'
+    name: search-video-2
+    namespace: deep-vespa-search-video
+    resourceVersion: '3490494967'
+    uid: 2ac963c7-a555-4c9d-8b5a-44c77ea1d076
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/search-video-2: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2025-12-16T07:57:32Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-2
+    namespace: deep-vespa-search-video
+    resourceVersion: '3490495010'
+    uid: 6cdc124f-46ed-4079-9672-089766f6d86e
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2025-12-16T07:57:32Z'
+    name: services-qrs-2
+    namespace: deep-vespa-search-video
+    resourceVersion: '3490495064'
+    uid: bbba6540-a196-4c00-9249-a62fa964b7bd
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2025-03-04T09:22:37Z'
+    name: configserver-2
+    namespace: deep-vespa-shop
+    resourceVersion: '1372744639'
+    uid: ccc7bc09-e9b8-450f-a5af-9840cb68e735
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2025-03-04T09:24:27Z'
+    name: prometheus-shop-2
+    namespace: deep-vespa-shop
+    resourceVersion: '1372749245'
+    uid: b51f265e-a7ee-4aff-93d7-d3d1222ff67f
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/shop-2: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2025-03-04T09:34:25Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-2
+    namespace: deep-vespa-shop
+    resourceVersion: '1372776578'
+    uid: 67af75d3-acdc-4be5-80a1-9f15053f92c9
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2025-03-04T09:35:30Z'
+    name: services-qrs-2
+    namespace: deep-vespa-shop
+    resourceVersion: '1372779848'
+    uid: dbb23ea0-6b9e-49e7-a681-e37d30dfd251
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2025-03-04T09:23:33Z'
+    name: shop-2
+    namespace: deep-vespa-shop
+    resourceVersion: '1372746852'
+    uid: 8cd7fd38-a960-435f-8e1d-01e9387d02cb
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/shop-2: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2022-11-28T13:09:33Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: configserver-1
+    namespace: deep-vespa-test
+    resourceVersion: '306333452'
+    uid: cec5170a-1e80-4fa1-9ad5-5e37b5db309c
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2022-11-28T13:10:18Z'
+    name: prometheus-test-1
+    namespace: deep-vespa-test
+    resourceVersion: '27727060'
+    uid: 8a7bbf3d-fa7f-4271-ad94-010e8fc40a8d
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/test-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+      traefik.ingress.kubernetes.io/service.serverstransport: default-mirror@kubernetescrd
+    creationTimestamp: '2022-11-28T13:11:51Z'
+    name: services-container-1
+    namespace: deep-vespa-test
+    resourceVersion: '136931758'
+    uid: b4fd82c6-3de8-496c-9091-1bb3f1e4f763
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2022-11-28T13:12:19Z'
+    name: services-qrs-1
+    namespace: deep-vespa-test
+    resourceVersion: '126951669'
+    uid: 1cf4ad4e-3952-4e28-a871-6b4197066909
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-09-23T07:35:43Z'
+    name: socks5-proxy-service
+    namespace: deep-vespa-test
+    resourceVersion: '911225363'
+    uid: bf70cf9b-89e6-46e3-be43-3619f6f797e3
+  spec:
+    allocateLoadBalancerNodePorts: true
+    clusterIP: 192.168.133.189
+    clusterIPs:
+    - 192.168.133.189
+    externalTrafficPolicy: Cluster
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - nodePort: 32073
+      port: 1080
+      protocol: TCP
+      targetPort: 1080
+    selector:
+      app: socks5
+    sessionAffinity: None
+    type: LoadBalancer
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2022-11-28T12:38:47Z'
+    name: test-1
+    namespace: deep-vespa-test
+    resourceVersion: '27712512'
+    uid: 5f2a1ca4-cf27-4111-b14a-e09acc16915f
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/test-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2024-05-20T12:28:57Z'
+    name: configserver-2
+    namespace: deep-vespa-u2i
+    resourceVersion: '710266887'
+    uid: 4a87b1bc-1b71-44f3-922f-884f48ba7706
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-05-20T12:28:57Z'
+    name: prometheus-u2i-2
+    namespace: deep-vespa-u2i
+    resourceVersion: '710266892'
+    uid: c55e1bb1-5998-4b9c-9f59-3ffdb524fe93
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/u2i-2: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2024-05-20T12:28:57Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-2
+    namespace: deep-vespa-u2i
+    resourceVersion: '710266898'
+    uid: a62f20cd-f6cd-4a75-ba3f-91504c3bbcda
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-05-20T12:28:57Z'
+    name: services-qrs-2
+    namespace: deep-vespa-u2i
+    resourceVersion: '710266904'
+    uid: f6a7ccfe-e206-4d40-8572-fec13a840cc2
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-05-20T12:28:57Z'
+    name: u2i-2
+    namespace: deep-vespa-u2i
+    resourceVersion: '710266910'
+    uid: 598e6ca8-d941-481d-be3c-5b09c1402548
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/u2i-2: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2026-05-11T10:21:41Z'
+    name: configserver-1
+    namespace: deep-vespa-validate-test
+    resourceVersion: '5443639583'
+    uid: 5c6d49db-217a-476f-aba5-0af90b363c60
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-05-11T10:21:41Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: prometheus-validate-test-1
+    namespace: deep-vespa-validate-test
+    resourceVersion: '5443639601'
+    uid: b7a83887-4308-48a5-9263-e447194636b0
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/validate-test-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2026-05-11T10:21:42Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-1
+    namespace: deep-vespa-validate-test
+    resourceVersion: '5443639626'
+    uid: 441d3751-d4ef-4da4-8ba1-238677cfebd6
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-05-11T10:21:42Z'
+    name: services-qrs-1
+    namespace: deep-vespa-validate-test
+    resourceVersion: '5443639632'
+    uid: e8868804-2cff-42b2-b189-6e69f1d35e83
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-1
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-05-11T10:21:42Z'
+    name: validate-test-1
+    namespace: deep-vespa-validate-test
+    resourceVersion: '5443639609'
+    uid: 3580d9cd-e2a2-4fe3-ab5b-72445d11504c
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/validate-test-1: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2025-09-09T03:08:19Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: configserver-2
+    namespace: deep-vespa-video
+    resourceVersion: '2451951693'
+    uid: 204dd2a1-4b94-4ace-ad35-641e30d78e6f
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: configserver
+      port: 19071
+      protocol: TCP
+      targetPort: 19071
+    - name: controller
+      port: 19050
+      protocol: TCP
+      targetPort: 19050
+    selector:
+      name: configserver-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2026-06-05T10:26:30Z'
+    name: configserver-5
+    namespace: deep-vespa-video
+    resourceVersion: '5798611046'
+    uid: abdf633d-a8a6-4aab-8c3c-2b6adebd9d5a
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-5
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2025-09-09T03:08:19Z'
+    name: prometheus-video-2
+    namespace: deep-vespa-video
+    resourceVersion: '2451951958'
+    uid: 5b3c9045-c16b-4fe3-9790-b2dfdf9ae2aa
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/video-2: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-06-05T10:26:30Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: prometheus-video-5
+    namespace: deep-vespa-video
+    resourceVersion: '5798611056'
+    uid: c1d6dcdc-a852-47fc-ab12-e25ecc59059a
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/video-5: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2025-09-09T03:08:20Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-2
+    namespace: deep-vespa-video
+    resourceVersion: '2451952097'
+    uid: e2b7234e-b1e0-4311-8ebc-3945affa64e3
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2026-06-05T10:26:30Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-5
+    namespace: deep-vespa-video
+    resourceVersion: '5798611091'
+    uid: 013f2020-f397-4416-b57c-73d62b76e122
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-5
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-08-17T08:30:12Z'
+    name: services-drs-5
+    namespace: deep-vespa-video
+    resourceVersion: '6928425046'
+    uid: 8e5c1f03-2bf5-42b6-a533-1b98d4699976
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18070
+      protocol: TCP
+      targetPort: 18070
+    selector:
+      name: services-drs-5
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2025-09-09T03:08:20Z'
+    name: services-qrs-2
+    namespace: deep-vespa-video
+    resourceVersion: '2451952146'
+    uid: 0497d52c-6b99-4229-bbb4-62c377f8b2f4
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-06-05T10:26:30Z'
+    name: services-qrs-5
+    namespace: deep-vespa-video
+    resourceVersion: '5798611121'
+    uid: 3481ba84-5401-405a-a59d-9f56b1dedc15
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-5
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2025-09-09T03:08:19Z'
+    name: video-2
+    namespace: deep-vespa-video
+    resourceVersion: '2451952026'
+    uid: 4bc1a496-2d97-453a-a554-f4ff57fa8274
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/video-2: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2026-06-05T10:26:30Z'
+    name: video-5
+    namespace: deep-vespa-video
+    resourceVersion: '5798611073'
+    uid: 41e37a4a-c322-4bde-ab58-094d75f4872a
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/video-5: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2024-09-26T08:13:24Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: configserver-2
+    namespace: deep-vespa-x2i
+    resourceVersion: '916865036'
+    uid: 1757a6d8-deff-485b-9178-adedaee70725
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19071
+      protocol: TCP
+      targetPort: 19071
+    selector:
+      name: configserver-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-09-26T08:14:13Z'
+    name: prometheus-x2i-2
+    namespace: deep-vespa-x2i
+    resourceVersion: '916843441'
+    uid: ef2240a7-d68a-4bc0-b729-eaad020c73d4
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 19092
+      protocol: TCP
+      targetPort: 19092
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/x2i-2: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      projectcontour.io/upstream-protocol.h2c: '8080'
+      traefik.ingress.kubernetes.io/service.serversscheme: h2c
+    creationTimestamp: '2024-09-26T08:14:43Z'
+    labels:
+      k8slens-edit-resource-version: v1
+    name: services-container-2
+    namespace: deep-vespa-x2i
+    resourceVersion: '916861217'
+    uid: 7288ed99-7720-4d28-ab99-7c307aee2cd3
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: services-container-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-09-26T08:15:14Z'
+    name: services-qrs-2
+    namespace: deep-vespa-x2i
+    resourceVersion: '916844761'
+    uid: 7cbc0ae3-8438-4d01-b299-f771b40cd0b4
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      name: services-qrs-2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-09-26T08:10:24Z'
+    name: x2i-2
+    namespace: deep-vespa-x2i
+    resourceVersion: '916835289'
+    uid: 4ac6111b-90e6-465f-8aca-32eb570da5c4
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    publishNotReadyAddresses: true
+    selector:
+      app.vespa.ai/x2i-2: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2022-11-16T11:18:44Z'
+    labels:
+      app.kubernetes.io/managed-by: grafana-agent-operator
+      app.kubernetes.io/name: kubelet
+      k8s-app: kubelet
+    name: kubelet
+    namespace: default
+    resourceVersion: '20163210'
+    uid: f8ff73c9-10db-4c7f-a3a6-aa3f42147d3b
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    - IPv6
+    ipFamilyPolicy: PreferDualStack
+    ports:
+    - name: https-metrics
+      port: 10250
+      protocol: TCP
+      targetPort: 10250
+    - name: http-metrics
+      port: 10255
+      protocol: TCP
+      targetPort: 10255
+    - name: cadvisor
+      port: 4194
+      protocol: TCP
+      targetPort: 4194
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2022-10-12T08:15:34Z'
+    labels:
+      component: apiserver
+      provider: kubernetes
+    name: kubernetes
+    namespace: default
+    resourceVersion: '187'
+    uid: 14b7330b-d86a-4464-bdef-b4548d56a3dc
+  spec:
+    clusterIP: 192.168.0.1
+    clusterIPs:
+    - 192.168.0.1
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: https
+      port: 443
+      protocol: TCP
+      targetPort: 6443
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2026-04-21T09:01:24Z'
+    labels:
+      app: eks-logcleaner
+      app.kubernetes.io/instance: eks-logcleaner-cls-94kdwxfj
+    name: eks-logcleaner
+    namespace: ecp-system
+    resourceVersion: '5167929829'
+    uid: 5e0792cd-5986-4119-a855-ef935db480fa
+  spec:
+    clusterIP: 192.168.2.189
+    clusterIPs:
+    - 192.168.2.189
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: metrics
+      port: 9443
+      protocol: TCP
+      targetPort: 9443
+    selector:
+      app: eks-logcleaner
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2025-01-16T12:53:18Z'
+    labels:
+      app.kubernetes.io/instance: cluster-viewer-aggregator-cls-94kdwxfj
+      control-plane: controller-manager
+    name: viewer-aggregator-controller-manager-metrics-service
+    namespace: ecp-system
+    resourceVersion: '1205394555'
+    uid: f05a9fb0-3321-46f2-8bca-578a37292ad1
+  spec:
+    clusterIP: 192.168.141.2
+    clusterIPs:
+    - 192.168.141.2
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: metrics
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: viewer-aggregator-controller-manager
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2025-12-17T09:38:28Z'
+    name: nginx-proxy
+    namespace: external-access-nginx
+    resourceVersion: '3502877677'
+    uid: 4e779140-1ab2-4591-ba06-19747e2590e6
+  spec:
+    clusterIP: 192.168.146.222
+    clusterIPs:
+    - 192.168.146.222
+    externalTrafficPolicy: Cluster
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      nodePort: 30080
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: nginx-proxy
+    sessionAffinity: None
+    type: NodePort
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2022-10-19T07:35:48Z'
+    labels:
+      name: gateway-api-webhook-server
+    name: gateway-api-admission-server
+    namespace: gateway-system
+    resourceVersion: '3969964'
+    uid: ed7c92c3-bb21-4178-aff4-b4cb14626e1d
+  spec:
+    clusterIP: 192.168.66.45
+    clusterIPs:
+    - 192.168.66.45
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: https-webhook
+      port: 443
+      protocol: TCP
+      targetPort: 8443
+    selector:
+      name: gateway-api-admission-server
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2022-10-12T08:16:21Z'
+    name: kube-galio-node-readiness-check-service
+    namespace: kube-galio-ecp-system
+    resourceVersion: '1345'
+    uid: cb799c36-7150-4e2f-a9d4-9940833d6894
+  spec:
+    clusterIP: 192.168.180.154
+    clusterIPs:
+    - 192.168.180.154
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 8086
+      protocol: TCP
+      targetPort: 80
+    selector:
+      kube-galio-node-readiness-checking-pod: ''
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-11-27T10:15:28Z'
+    labels:
+      app.kubernetes.io/instance: monitor-platform-cls-94kdwxfj
+    name: etcd
+    namespace: kube-system
+    resourceVersion: '3208533237'
+    uid: 4ce92b9b-2158-4be9-b22d-d87b79143471
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    - IPv6
+    ipFamilyPolicy: PreferDualStack
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      argocd.argoproj.io/sync-wave: '-3'
+    creationTimestamp: '2023-06-28T10:53:26Z'
+    labels:
+      app.kubernetes.io/instance: kinitiras-webhook-cls-94kdwxfj
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: kinitiras-webhook
+      app.kubernetes.io/version: v0.5.6
+      helm.sh/chart: kinitiras-webhook-0.1.0
+    name: kinitiras-webhook
+    namespace: kube-system
+    resourceVersion: '7291717129'
+    uid: 3d1c5268-3376-4240-9c0c-b2ea9d346650
+  spec:
+    clusterIP: 192.168.80.180
+    clusterIPs:
+    - 192.168.80.180
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: webhook
+      port: 17443
+      protocol: TCP
+      targetPort: 17443
+    - name: metrics
+      port: 17080
+      protocol: TCP
+      targetPort: 17080
+    selector:
+      app.kubernetes.io/instance: kinitiras-webhook-cls-94kdwxfj
+      app.kubernetes.io/name: kinitiras-webhook
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-12-18T09:19:31Z'
+    labels:
+      app.kubernetes.io/instance: defender-server-cls-94kdwxfj
+    name: kube-defender
+    namespace: kube-system
+    resourceVersion: '1115659501'
+    uid: 12a51e73-c38e-4c45-b13c-53553248bbcc
+  spec:
+    clusterIP: 192.168.7.69
+    clusterIPs:
+    - 192.168.7.69
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - port: 80
+      protocol: TCP
+      targetPort: 9074
+    selector:
+      name: kube-defender
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      prometheus.io/port: '9153'
+      prometheus.io/scrape: 'true'
+    creationTimestamp: '2023-01-07T22:34:54Z'
+    labels:
+      app.kubernetes.io/instance: coredns-cls-94kdwxfj
+      k8s-app: kube-dns
+      kubernetes.io/cluster-service: 'true'
+      kubernetes.io/name: KubeDNS
+    name: kube-dns
+    namespace: kube-system
+    resourceVersion: '1553076058'
+    uid: 3f766c20-f838-44cf-89d0-572419128bf3
+  spec:
+    clusterIP: 192.168.0.11
+    clusterIPs:
+    - 192.168.0.11
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: dns
+      port: 53
+      protocol: UDP
+      targetPort: 53
+    - name: dns-tcp
+      port: 53
+      protocol: TCP
+      targetPort: 53
+    - name: metrics
+      port: 9153
+      protocol: TCP
+      targetPort: 9153
+    selector:
+      k8s-app: kube-dns
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-07T22:30:47Z'
+    labels:
+      addonmanager.kubernetes.io/mode: Reconcile
+      k8s-app: kube-dns
+      kubernetes.io/cluster-service: 'true'
+      kubernetes.io/name: KubeDNSUpstream
+    name: kube-dns-upstream
+    namespace: kube-system
+    resourceVersion: '59782036'
+    uid: df7df2fd-7e51-411f-8a52-070144bfb458
+  spec:
+    clusterIP: 192.168.162.44
+    clusterIPs:
+    - 192.168.162.44
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: dns
+      port: 53
+      protocol: UDP
+      targetPort: 53
+    - name: dns-tcp
+      port: 53
+      protocol: TCP
+      targetPort: 53
+    selector:
+      k8s-app: kube-dns
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2025-11-21T03:05:05Z'
+    labels:
+      app.kubernetes.io/instance: monitor-platform-cls-94kdwxfj
+    name: kube-proxy-prometheus
+    namespace: kube-system
+    resourceVersion: '3208541342'
+    uid: 0681912b-4199-4643-9438-82e5349778df
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-metrics
+      port: 10249
+      protocol: TCP
+      targetPort: 10249
+    selector:
+      k8s-app: kube-proxy
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      prometheus.io/port: '9253'
+      prometheus.io/scrape: 'true'
+    creationTimestamp: '2023-01-07T22:30:48Z'
+    labels:
+      k8s-app: node-local-dns
+    name: node-local-dns
+    namespace: kube-system
+    resourceVersion: '59782395'
+    uid: 560af58a-8f85-4bab-a61f-d0b91a62581e
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: metrics
+      port: 9253
+      protocol: TCP
+      targetPort: 9253
+    selector:
+      k8s-app: node-local-dns
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      prometheus.io/scrape: 'true'
+    creationTimestamp: '2022-10-18T06:53:33Z'
+    labels:
+      app.kubernetes.io/created-by: resource-stack
+      app.kubernetes.io/managed-by: Lens
+      app.kubernetes.io/name: lens-metrics
+      name: kube-state-metrics
+    name: kube-state-metrics
+    namespace: lens-metrics
+    resourceVersion: '3376426'
+    uid: 89c0c01b-2292-47f2-893c-8f6b82fd4ec0
+  spec:
+    clusterIP: 192.168.45.130
+    clusterIPs:
+    - 192.168.45.130
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: metrics
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      name: kube-state-metrics
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      prometheus.io/scrape: 'true'
+    creationTimestamp: '2022-10-18T06:53:36Z'
+    labels:
+      app.kubernetes.io/created-by: resource-stack
+      app.kubernetes.io/managed-by: Lens
+      app.kubernetes.io/name: lens-metrics
+    name: node-exporter
+    namespace: lens-metrics
+    resourceVersion: '3376474'
+    uid: b7e1da0a-1490-4040-b70e-675d9791fa0a
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: metrics
+      port: 80
+      protocol: TCP
+      targetPort: 9100
+    selector:
+      name: node-exporter
+      phase: prod
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      prometheus.io/scrape: 'true'
+    creationTimestamp: '2022-10-18T06:53:34Z'
+    labels:
+      app.kubernetes.io/created-by: resource-stack
+      app.kubernetes.io/managed-by: Lens
+      app.kubernetes.io/name: lens-metrics
+    name: prometheus
+    namespace: lens-metrics
+    resourceVersion: '3376439'
+    uid: a51b100a-7059-41b4-91a5-85abba9c4f9c
+  spec:
+    clusterIP: 192.168.67.140
+    clusterIPs:
+    - 192.168.67.140
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: web
+      port: 80
+      protocol: TCP
+      targetPort: 9090
+    selector:
+      name: prometheus
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      driver.longhorn.io/git-commit: 5457a480bba9487231db8692abc265396ef6036f-dirty
+      driver.longhorn.io/kubernetes-version: v1.22.13-ske.15
+      driver.longhorn.io/version: v1.4.2
+    creationTimestamp: '2026-02-07T17:23:46Z'
+    labels:
+      app: csi-attacher
+      longhorn.io/managed-by: longhorn-manager
+    name: csi-attacher
+    namespace: longhorn-system
+    resourceVersion: '4141330477'
+    uid: 0aabab9d-fbe2-4b9d-ae22-aa61953796d7
+  spec:
+    clusterIP: 192.168.219.175
+    clusterIPs:
+    - 192.168.219.175
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: dummy
+      port: 12345
+      protocol: TCP
+      targetPort: 12345
+    selector:
+      app: csi-attacher
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      driver.longhorn.io/git-commit: 5457a480bba9487231db8692abc265396ef6036f-dirty
+      driver.longhorn.io/kubernetes-version: v1.22.13-ske.15
+      driver.longhorn.io/version: v1.4.2
+    creationTimestamp: '2026-02-07T17:23:48Z'
+    labels:
+      app: csi-provisioner
+      longhorn.io/managed-by: longhorn-manager
+    name: csi-provisioner
+    namespace: longhorn-system
+    resourceVersion: '4141331141'
+    uid: 5dc7e776-cbf3-4e5a-8b10-b42308fb5851
+  spec:
+    clusterIP: 192.168.1.235
+    clusterIPs:
+    - 192.168.1.235
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: dummy
+      port: 12345
+      protocol: TCP
+      targetPort: 12345
+    selector:
+      app: csi-provisioner
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      driver.longhorn.io/git-commit: 5457a480bba9487231db8692abc265396ef6036f-dirty
+      driver.longhorn.io/kubernetes-version: v1.22.13-ske.15
+      driver.longhorn.io/version: v1.4.2
+    creationTimestamp: '2026-02-07T17:23:51Z'
+    labels:
+      app: csi-resizer
+      longhorn.io/managed-by: longhorn-manager
+    name: csi-resizer
+    namespace: longhorn-system
+    resourceVersion: '4141332259'
+    uid: edbc7957-e44d-4d7a-8c47-bbb31cd7e08d
+  spec:
+    clusterIP: 192.168.107.108
+    clusterIPs:
+    - 192.168.107.108
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: dummy
+      port: 12345
+      protocol: TCP
+      targetPort: 12345
+    selector:
+      app: csi-resizer
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      driver.longhorn.io/git-commit: 5457a480bba9487231db8692abc265396ef6036f-dirty
+      driver.longhorn.io/kubernetes-version: v1.22.13-ske.15
+      driver.longhorn.io/version: v1.4.2
+    creationTimestamp: '2026-02-07T17:23:54Z'
+    labels:
+      app: csi-snapshotter
+      longhorn.io/managed-by: longhorn-manager
+    name: csi-snapshotter
+    namespace: longhorn-system
+    resourceVersion: '4141333221'
+    uid: fd9275fa-2c9a-4eec-a4a1-9006007d9da5
+  spec:
+    clusterIP: 192.168.134.129
+    clusterIPs:
+    - 192.168.134.129
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: dummy
+      port: 12345
+      protocol: TCP
+      targetPort: 12345
+    selector:
+      app: csi-snapshotter
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: longhorn
+      meta.helm.sh/release-namespace: longhorn-system
+    creationTimestamp: '2022-12-29T13:31:59Z'
+    labels:
+      app: longhorn-admission-webhook
+      app.kubernetes.io/instance: longhorn
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: longhorn
+      app.kubernetes.io/version: v1.4.2
+      helm.sh/chart: longhorn-1.4.2
+    name: longhorn-admission-webhook
+    namespace: longhorn-system
+    resourceVersion: '265337748'
+    uid: f88900e2-93a5-46ca-bb07-5a0272de567c
+  spec:
+    clusterIP: 192.168.99.11
+    clusterIPs:
+    - 192.168.99.11
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: admission-webhook
+      port: 9443
+      protocol: TCP
+      targetPort: admission-wh
+    selector:
+      app: longhorn-admission-webhook
+    sessionAffinity: ClientIP
+    sessionAffinityConfig:
+      clientIP:
+        timeoutSeconds: 10800
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: longhorn
+      meta.helm.sh/release-namespace: longhorn-system
+    creationTimestamp: '2022-12-29T13:31:59Z'
+    labels:
+      app: longhorn-manager
+      app.kubernetes.io/instance: longhorn
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: longhorn
+      app.kubernetes.io/version: v1.4.2
+      helm.sh/chart: longhorn-1.4.2
+    name: longhorn-backend
+    namespace: longhorn-system
+    resourceVersion: '265337738'
+    uid: ffe03abd-57f1-4838-a5ce-bb3070675ec7
+  spec:
+    clusterIP: 192.168.93.71
+    clusterIPs:
+    - 192.168.93.71
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: manager
+      port: 9500
+      protocol: TCP
+      targetPort: manager
+    selector:
+      app: longhorn-manager
+    sessionAffinity: ClientIP
+    sessionAffinityConfig:
+      clientIP:
+        timeoutSeconds: 10800
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: longhorn
+      meta.helm.sh/release-namespace: longhorn-system
+    creationTimestamp: '2022-12-29T13:31:59Z'
+    labels:
+      app: longhorn-conversion-webhook
+      app.kubernetes.io/instance: longhorn
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: longhorn
+      app.kubernetes.io/version: v1.4.2
+      helm.sh/chart: longhorn-1.4.2
+    name: longhorn-conversion-webhook
+    namespace: longhorn-system
+    resourceVersion: '265337744'
+    uid: cffa64b3-696f-4c02-8dc4-1dd7ee5b1bf1
+  spec:
+    clusterIP: 192.168.10.112
+    clusterIPs:
+    - 192.168.10.112
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: conversion-webhook
+      port: 9443
+      protocol: TCP
+      targetPort: conversion-wh
+    selector:
+      app: longhorn-conversion-webhook
+    sessionAffinity: ClientIP
+    sessionAffinityConfig:
+      clientIP:
+        timeoutSeconds: 10800
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: longhorn
+      meta.helm.sh/release-namespace: longhorn-system
+    creationTimestamp: '2022-12-29T13:31:59Z'
+    labels:
+      app.kubernetes.io/instance: longhorn
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: longhorn
+      app.kubernetes.io/version: v1.4.2
+      helm.sh/chart: longhorn-1.4.2
+    name: longhorn-engine-manager
+    namespace: longhorn-system
+    resourceVersion: '265337754'
+    uid: dde98d87-6d4b-4d92-af88-3974df4180bc
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    selector:
+      longhorn.io/component: instance-manager
+      longhorn.io/instance-manager-type: engine
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: longhorn
+      meta.helm.sh/release-namespace: longhorn-system
+    creationTimestamp: '2022-12-29T13:31:59Z'
+    labels:
+      app: longhorn-ui
+      app.kubernetes.io/instance: longhorn
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: longhorn
+      app.kubernetes.io/version: v1.4.2
+      helm.sh/chart: longhorn-1.4.2
+    name: longhorn-frontend
+    namespace: longhorn-system
+    resourceVersion: '265337739'
+    uid: f03d8631-ade6-4274-80d0-3baf38324aab
+  spec:
+    clusterIP: 192.168.193.216
+    clusterIPs:
+    - 192.168.193.216
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: http
+    selector:
+      app: longhorn-ui
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: longhorn
+      meta.helm.sh/release-namespace: longhorn-system
+    creationTimestamp: '2023-01-07T11:40:12Z'
+    labels:
+      app: longhorn-recovery-backend
+      app.kubernetes.io/instance: longhorn
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: longhorn
+      app.kubernetes.io/version: v1.4.2
+      helm.sh/chart: longhorn-1.4.2
+    name: longhorn-recovery-backend
+    namespace: longhorn-system
+    resourceVersion: '265337751'
+    uid: 8477add9-a681-4c78-8beb-a40278c061a4
+  spec:
+    clusterIP: 192.168.172.104
+    clusterIPs:
+    - 192.168.172.104
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: recovery-backend
+      port: 9600
+      protocol: TCP
+      targetPort: recov-backend
+    selector:
+      app: longhorn-recovery-backend
+    sessionAffinity: ClientIP
+    sessionAffinityConfig:
+      clientIP:
+        timeoutSeconds: 10800
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: longhorn
+      meta.helm.sh/release-namespace: longhorn-system
+    creationTimestamp: '2022-12-29T13:31:59Z'
+    labels:
+      app.kubernetes.io/instance: longhorn
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: longhorn
+      app.kubernetes.io/version: v1.4.2
+      helm.sh/chart: longhorn-1.4.2
+    name: longhorn-replica-manager
+    namespace: longhorn-system
+    resourceVersion: '265337757'
+    uid: 5c1434bd-27c3-49c0-a355-f2c7b19b4f84
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    selector:
+      longhorn.io/component: instance-manager
+      longhorn.io/instance-manager-type: replica
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2023-01-25T20:30:00Z'
+    labels:
+      longhorn.io/managed-by: longhorn-manager
+      longhorn.io/share-manager: pvc-08f2c821-3321-4c44-839e-3d3b259863a2
+    name: pvc-08f2c821-3321-4c44-839e-3d3b259863a2
+    namespace: longhorn-system
+    ownerReferences:
+    - apiVersion: longhorn.io/v1beta2
+      controller: false
+      kind: ShareManager
+      name: pvc-08f2c821-3321-4c44-839e-3d3b259863a2
+      uid: b8899707-a50f-4dad-8169-6465bc8b5842
+    resourceVersion: '88832496'
+    uid: 758fb13a-df5d-4515-a22c-0f8b3a241a7c
+  spec:
+    clusterIP: 192.168.86.154
+    clusterIPs:
+    - 192.168.86.154
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: nfs
+      port: 2049
+      protocol: TCP
+      targetPort: 2049
+    selector:
+      longhorn.io/managed-by: longhorn-manager
+      longhorn.io/share-manager: pvc-08f2c821-3321-4c44-839e-3d3b259863a2
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: minio-operator
+      meta.helm.sh/release-namespace: minio-operator
+    creationTimestamp: '2023-01-06T08:57:46Z'
+    labels:
+      app.kubernetes.io/instance: minio-operator
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: operator
+      app.kubernetes.io/version: v4.5.6
+      helm.sh/chart: operator-4.5.6
+    name: console
+    namespace: minio-operator
+    resourceVersion: '57651445'
+    uid: f3359f0d-d640-4121-b8a8-009225087846
+  spec:
+    clusterIP: 192.168.105.190
+    clusterIPs:
+    - 192.168.105.190
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 9090
+      protocol: TCP
+      targetPort: 9090
+    - name: https
+      port: 9443
+      protocol: TCP
+      targetPort: 9443
+    selector:
+      app.kubernetes.io/instance: minio-operator-console
+      app.kubernetes.io/name: operator
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: minio-operator
+      meta.helm.sh/release-namespace: minio-operator
+    creationTimestamp: '2023-01-06T08:57:46Z'
+    labels:
+      app.kubernetes.io/instance: minio-operator
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: operator
+      app.kubernetes.io/version: v4.5.6
+      helm.sh/chart: operator-4.5.6
+    name: operator
+    namespace: minio-operator
+    resourceVersion: '57651447'
+    uid: 263a2af5-551b-409f-ab11-fd65b7f2a0f2
+  spec:
+    clusterIP: 192.168.70.152
+    clusterIPs:
+    - 192.168.70.152
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: https
+      port: 4222
+      protocol: TCP
+      targetPort: 4222
+    selector:
+      app.kubernetes.io/instance: minio-operator
+      app.kubernetes.io/name: operator
+      operator: leader
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'false'
+    creationTimestamp: '2023-01-06T12:46:02Z'
+    name: default-console
+    namespace: minio-tenant
+    ownerReferences:
+    - apiVersion: minio.min.io/v2
+      blockOwnerDeletion: true
+      controller: true
+      kind: Tenant
+      name: default
+      uid: 7fdb3c9e-644e-4e00-9e6d-0c46abdb0965
+    resourceVersion: '59591380'
+    uid: 37d14ce2-4766-453b-b327-f3d76e47d5fa
+  spec:
+    clusterIP: 192.168.53.109
+    clusterIPs:
+    - 192.168.53.109
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-console
+      port: 9090
+      protocol: TCP
+      targetPort: 9090
+    selector:
+      v1.min.io/tenant: default
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2023-01-06T12:46:03Z'
+    labels:
+      v1.min.io/tenant: default
+    name: default-hl
+    namespace: minio-tenant
+    ownerReferences:
+    - apiVersion: minio.min.io/v2
+      blockOwnerDeletion: true
+      controller: true
+      kind: Tenant
+      name: default
+      uid: 7fdb3c9e-644e-4e00-9e6d-0c46abdb0965
+    resourceVersion: '57879549'
+    uid: ad46f307-ac08-4f9a-9791-9cdc96eedd1d
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-minio
+      port: 9000
+      protocol: TCP
+      targetPort: 9000
+    selector:
+      v1.min.io/tenant: default
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2023-01-06T12:46:10Z'
+    labels:
+      v1.min.io/log-pg: default-log
+    name: default-log-hl-svc
+    namespace: minio-tenant
+    ownerReferences:
+    - apiVersion: minio.min.io/v2
+      blockOwnerDeletion: true
+      controller: true
+      kind: Tenant
+      name: default
+      uid: 7fdb3c9e-644e-4e00-9e6d-0c46abdb0965
+    resourceVersion: '57879872'
+    uid: 4d40d4f8-7df8-408a-b529-94172086edcb
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: tcp-log-pg
+      port: 5432
+      protocol: TCP
+      targetPort: 5432
+    selector:
+      v1.min.io/log-pg: default-log
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2023-01-06T12:46:13Z'
+    labels:
+      v1.min.io/logsearchapi: default-log-search-api
+    name: default-log-search-api
+    namespace: minio-tenant
+    ownerReferences:
+    - apiVersion: minio.min.io/v2
+      blockOwnerDeletion: true
+      controller: true
+      kind: Tenant
+      name: default
+      uid: 7fdb3c9e-644e-4e00-9e6d-0c46abdb0965
+    resourceVersion: '57880095'
+    uid: 7d6441e9-946e-4032-ba4a-d6bf1cfed08a
+  spec:
+    clusterIP: 192.168.57.56
+    clusterIPs:
+    - 192.168.57.56
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-logsearchapi
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      v1.min.io/logsearchapi: default-log-search-api
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2023-01-06T12:50:13Z'
+    labels:
+      v1.min.io/prometheus: default-prometheus
+    name: default-prometheus-hl-svc
+    namespace: minio-tenant
+    ownerReferences:
+    - apiVersion: minio.min.io/v2
+      blockOwnerDeletion: true
+      controller: true
+      kind: Tenant
+      name: default
+      uid: 7fdb3c9e-644e-4e00-9e6d-0c46abdb0965
+    resourceVersion: '57886249'
+    uid: c10a330b-cb35-4afc-8a80-4e4d48a41a03
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-prometheus
+      port: 9090
+      protocol: TCP
+      targetPort: 9090
+    selector:
+      v1.min.io/prometheus: default-prometheus
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2023-01-06T12:46:02Z'
+    labels:
+      v1.min.io/tenant: default
+    name: minio
+    namespace: minio-tenant
+    ownerReferences:
+    - apiVersion: minio.min.io/v2
+      blockOwnerDeletion: true
+      controller: true
+      kind: Tenant
+      name: default
+      uid: 7fdb3c9e-644e-4e00-9e6d-0c46abdb0965
+    resourceVersion: '57879518'
+    uid: 755b28f0-889c-4d60-b1ea-51147e58ab38
+  spec:
+    clusterIP: 192.168.161.247
+    clusterIPs:
+    - 192.168.161.247
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-minio
+      port: 80
+      protocol: TCP
+      targetPort: 9000
+    selector:
+      v1.min.io/tenant: default
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2022-10-12T08:15:52Z'
+    name: kube-state-metrics
+    namespace: monitoring
+    resourceVersion: '244'
+    uid: 19f2f420-ad6c-46da-ac33-9b6d7d2a6d97
+  spec:
+    clusterIP: 192.168.165.65
+    clusterIPs:
+    - 192.168.165.65
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-metrics
+      port: 8080
+      protocol: TCP
+      targetPort: http-metrics
+    - name: telemetry
+      port: 8081
+      protocol: TCP
+      targetPort: telemetry
+    selector:
+      app.kubernetes.io/name: kube-state-metrics
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    creationTimestamp: '2022-10-12T08:15:51Z'
+    name: shopee-cadvisor-prometheus
+    namespace: monitoring
+    resourceVersion: '218'
+    uid: ad276462-7843-4d50-abfb-1ccc8ae21791
+  spec:
+    clusterIP: 192.168.23.50
+    clusterIPs:
+    - 192.168.23.50
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http-metrics
+      port: 9189
+      protocol: TCP
+      targetPort: 9189
+    selector:
+      name: shopee-cadvisor
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: pgadmin4
+      meta.helm.sh/release-namespace: postgresql
+    creationTimestamp: '2023-01-25T13:10:13Z'
+    labels:
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: pgadmin4
+      app.kubernetes.io/version: '6.19'
+      helm.sh/chart: pgadmin4-1.14.3
+    name: pgadmin4
+    namespace: postgresql
+    resourceVersion: '88279150'
+    uid: 62d9929c-fe26-4bf1-b6f9-ed68fe23e69b
+  spec:
+    clusterIP: 192.168.36.81
+    clusterIPs:
+    - 192.168.36.81
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 80
+    selector:
+      app.kubernetes.io/instance: pgadmin4
+      app.kubernetes.io/name: pgadmin4
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: postgresql
+      meta.helm.sh/release-namespace: postgresql
+    creationTimestamp: '2023-01-25T15:21:53Z'
+    labels:
+      app.kubernetes.io/component: pgpool
+      app.kubernetes.io/instance: postgresql
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: postgresql-ha
+      helm.sh/chart: postgresql-ha-11.1.1
+    name: postgresql-postgresql-ha-pgpool
+    namespace: postgresql
+    resourceVersion: '109057925'
+    uid: ef301d35-7ad5-44ae-a665-e61b90e6a373
+  spec:
+    clusterIP: 192.168.193.45
+    clusterIPs:
+    - 192.168.193.45
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: postgresql
+      port: 5432
+      protocol: TCP
+      targetPort: postgresql
+    selector:
+      app.kubernetes.io/component: pgpool
+      app.kubernetes.io/instance: postgresql
+      app.kubernetes.io/name: postgresql-ha
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: postgresql
+      meta.helm.sh/release-namespace: postgresql
+    creationTimestamp: '2023-01-25T15:21:53Z'
+    labels:
+      app.kubernetes.io/component: postgresql
+      app.kubernetes.io/instance: postgresql
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: postgresql-ha
+      helm.sh/chart: postgresql-ha-11.1.1
+    name: postgresql-postgresql-ha-postgresql
+    namespace: postgresql
+    resourceVersion: '109057935'
+    uid: 5140c2b8-891c-4edf-a1bd-c2c38753ac2d
+  spec:
+    clusterIP: 192.168.75.132
+    clusterIPs:
+    - 192.168.75.132
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: postgresql
+      port: 5432
+      protocol: TCP
+      targetPort: postgresql
+    selector:
+      app.kubernetes.io/component: postgresql
+      app.kubernetes.io/instance: postgresql
+      app.kubernetes.io/name: postgresql-ha
+      role: data
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: postgresql
+      meta.helm.sh/release-namespace: postgresql
+    creationTimestamp: '2023-01-25T15:21:53Z'
+    labels:
+      app.kubernetes.io/instance: postgresql
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: postgresql-ha
+      helm.sh/chart: postgresql-ha-11.1.1
+    name: postgresql-postgresql-ha-postgresql-headless
+    namespace: postgresql
+    resourceVersion: '109057931'
+    uid: 75cdaee7-6af6-4e03-b892-57a791b594cb
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: postgresql
+      port: 5432
+      protocol: TCP
+      targetPort: postgresql
+    selector:
+      app.kubernetes.io/component: postgresql
+      app.kubernetes.io/instance: postgresql
+      app.kubernetes.io/name: postgresql-ha
+      role: data
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: postgresql
+      meta.helm.sh/release-namespace: postgresql
+      prometheus.io/port: '9187'
+      prometheus.io/scrape: 'true'
+    creationTimestamp: '2023-01-25T15:21:53Z'
+    labels:
+      app.kubernetes.io/component: postgresql
+      app.kubernetes.io/instance: postgresql
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: postgresql-ha
+      helm.sh/chart: postgresql-ha-11.1.1
+      prometheus: kube-prometheus
+    name: postgresql-postgresql-ha-postgresql-metrics
+    namespace: postgresql
+    resourceVersion: '109057928'
+    uid: afe9e89f-4f5a-4f50-b40e-74a95aea3608
+  spec:
+    clusterIP: 192.168.159.195
+    clusterIPs:
+    - 192.168.159.195
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: metrics
+      port: 9187
+      protocol: TCP
+      targetPort: metrics
+    selector:
+      app.kubernetes.io/component: postgresql
+      app.kubernetes.io/instance: postgresql
+      app.kubernetes.io/name: postgresql-ha
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: reposilite
+      meta.helm.sh/release-namespace: reposilite
+    creationTimestamp: '2023-02-10T11:38:56Z'
+    labels:
+      app.kubernetes.io/instance: reposilite
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: reposilite
+      app.kubernetes.io/version: 3.3.0
+      helm.sh/chart: reposilite-1.1.0
+    name: reposilite
+    namespace: reposilite
+    resourceVersion: '110313512'
+    uid: 760b1a27-eaa0-4b79-8b9c-cfcb5ec754e9
+  spec:
+    clusterIP: 192.168.135.216
+    clusterIPs:
+    - 192.168.135.216
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 8080
+      protocol: TCP
+      targetPort: http
+    selector:
+      app.kubernetes.io/instance: reposilite
+      app.kubernetes.io/name: reposilite
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: coder
+      meta.helm.sh/release-namespace: shopee-operating
+    creationTimestamp: '2023-01-30T10:13:54Z'
+    labels:
+      app.kubernetes.io/instance: coder
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: coder
+      app.kubernetes.io/part-of: coder
+      app.kubernetes.io/version: 0.15.3
+      helm.sh/chart: coder-0.15.3
+    name: coder
+    namespace: shopee-operating
+    resourceVersion: '94983807'
+    uid: 85b1a9ee-cceb-41a9-a995-5ffc2baef1a5
+  spec:
+    clusterIP: 192.168.209.120
+    clusterIPs:
+    - 192.168.209.120
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: http
+    selector:
+      app.kubernetes.io/instance: coder
+      app.kubernetes.io/name: coder
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2025-10-23T08:14:24Z'
+    name: mattermost-nodeport
+    namespace: shopee-operating
+    resourceVersion: '2909118139'
+    uid: 36802f76-d65a-4fb5-bd62-9101e2110319
+  spec:
+    clusterIP: 192.168.36.45
+    clusterIPs:
+    - 192.168.36.45
+    externalTrafficPolicy: Cluster
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - nodePort: 32141
+      port: 8065
+      protocol: TCP
+      targetPort: http
+    selector:
+      app.kubernetes.io/name: mattermost-team-edition
+    sessionAffinity: None
+    type: NodePort
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: postgrest
+      meta.helm.sh/release-namespace: shopee-operating
+    creationTimestamp: '2023-01-26T09:20:02Z'
+    labels:
+      app.kubernetes.io/instance: postgrest
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: postgrest
+      app.kubernetes.io/version: v11.1.0
+      helm.sh/chart: postgrest-0.3.5
+    name: postgrest
+    namespace: shopee-operating
+    resourceVersion: '621221053'
+    uid: 7b8c5cc0-b82a-4a90-806b-52f406adebd6
+  spec:
+    clusterIP: 192.168.19.97
+    clusterIPs:
+    - 192.168.19.97
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: http
+    - name: http-admin
+      port: 9001
+      protocol: TCP
+      targetPort: http-admin
+    selector:
+      app.kubernetes.io/instance: postgrest
+      app.kubernetes.io/name: postgrest
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2024-09-14T11:39:21Z'
+    labels:
+      app.kubernetes.io/instance: proxy
+      app.kubernetes.io/name: proxy
+    name: proxy
+    namespace: shopee-operating
+    resourceVersion: '894871339'
+    uid: deea7f60-5689-4ffb-a876-12886c000b82
+  spec:
+    clusterIP: 192.168.83.194
+    clusterIPs:
+    - 192.168.83.194
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: proxy-ws
+      port: 1234
+      protocol: TCP
+      targetPort: proxy-ws
+    - name: proxy-ws-1
+      port: 1233
+      protocol: TCP
+      targetPort: proxy-ws-1
+    - name: proxy-ws-2
+      port: 1232
+      protocol: TCP
+      targetPort: proxy-ws-2
+    - name: proxy-ws-3
+      port: 1231
+      protocol: TCP
+      targetPort: proxy-ws-3
+    - name: proxy-ws-4
+      port: 1230
+      protocol: TCP
+      targetPort: proxy-ws-4
+    selector:
+      app.kubernetes.io/instance: proxy
+      app.kubernetes.io/name: proxy
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      traefik.ingress.kubernetes.io/service.sticky.cookie: 'true'
+    creationTimestamp: '2023-02-07T07:55:21Z'
+    name: tooljet
+    namespace: shopee-operating
+    resourceVersion: '105978599'
+    uid: 6635827e-29e0-4b6e-9257-448f11a16fe3
+  spec:
+    clusterIP: 192.168.173.234
+    clusterIPs:
+    - 192.168.173.234
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: 3000
+    selector:
+      app.kubernetes.io/component: tooljet
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2026-03-26T06:25:41Z'
+    labels:
+      app.kubernetes.io/instance: spire-cls-94kdwxfj
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: agent
+      app.kubernetes.io/version: 1.12.2
+      helm.sh/chart: spire-agent-0.1.0
+    name: spire-cls-94kdwxfj-agent-pod-metric
+    namespace: spire
+    resourceVersion: '4820257139'
+    uid: 30f76676-5509-4c85-b6a1-94920e4e2e7c
+  spec:
+    clusterIP: None
+    clusterIPs:
+    - None
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: prom
+      port: 9989
+      protocol: TCP
+      targetPort: prom
+    selector:
+      app.kubernetes.io/instance: spire-cls-94kdwxfj
+      app.kubernetes.io/name: agent
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-11-21T08:24:21Z'
+    labels:
+      app.kubernetes.io/instance: insight-store-cls-94kdwxfj
+    name: insight-store-metrics-exporter-metrics-service
+    namespace: super-compute-system
+    resourceVersion: '478292934'
+    uid: a1eab95f-9d18-4cbd-b4b1-e2612ecfc771
+  spec:
+    clusterIP: 192.168.204.2
+    clusterIPs:
+    - 192.168.204.2
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: metrics
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    selector:
+      app: insight-store-metrics-exporter
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2022-10-18T07:35:31Z'
+    labels:
+      app: deep-vespa
+    name: deep-vespa
+    namespace: test
+    resourceVersion: '3393917'
+    uid: c407f2bf-dc66-40f2-b852-d99f1c68db0e
+  spec:
+    clusterIP: 192.168.135.102
+    clusterIPs:
+    - 192.168.135.102
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: container
+      port: 8080
+      protocol: TCP
+      targetPort: 8080
+    - name: configserver
+      port: 19071
+      protocol: TCP
+      targetPort: 19071
+    - name: qrs
+      port: 18080
+      protocol: TCP
+      targetPort: 18080
+    selector:
+      app: deep-vespa
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: adminer
+      meta.helm.sh/release-namespace: tidb-tenant
+    creationTimestamp: '2023-01-12T12:37:44Z'
+    labels:
+      app.kubernetes.io/instance: adminer
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: adminer
+      helm.sh/chart: adminer-0.2.1
+    name: adminer
+    namespace: tidb-tenant
+    resourceVersion: '66265616'
+    uid: 2a42a136-de91-4da7-b73a-65bb5a9d5066
+  spec:
+    clusterIP: 192.168.118.116
+    clusterIPs:
+    - 192.168.118.116
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: http
+      port: 80
+      protocol: TCP
+      targetPort: http
+    selector:
+      app.kubernetes.io/instance: adminer
+      app.kubernetes.io/name: adminer
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      meta.helm.sh/release-name: traefik
+      meta.helm.sh/release-namespace: traefik-labs
+    creationTimestamp: '2022-10-26T10:41:09Z'
+    labels:
+      app.kubernetes.io/instance: traefik-traefik-labs
+      app.kubernetes.io/managed-by: Helm
+      app.kubernetes.io/name: traefik
+      helm.sh/chart: traefik-18.0.0
+    name: traefik
+    namespace: traefik-labs
+    resourceVersion: '5577938498'
+    uid: 6191cd0e-f03a-4557-9cff-4ce92e81a4f2
+  spec:
+    clusterIP: 192.168.150.92
+    clusterIPs:
+    - 192.168.150.92
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: container
+      port: 8081
+      protocol: TCP
+      targetPort: container
+    - name: frps-tcp
+      port: 7000
+      protocol: TCP
+      targetPort: frps-tcp
+    - name: git-https
+      port: 443
+      protocol: TCP
+      targetPort: git-https
+    - name: git-ssh
+      port: 22
+      protocol: TCP
+      targetPort: git-ssh
+    - name: qrs
+      port: 18080
+      protocol: TCP
+      targetPort: qrs
+    - name: web
+      port: 80
+      protocol: TCP
+      targetPort: web
+    - name: dns
+      port: 53
+      protocol: UDP
+      targetPort: dns
+    selector:
+      app.kubernetes.io/instance: traefik-traefik-labs
+      app.kubernetes.io/name: traefik
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}
+kind: List
+metadata:
+  resourceVersion: ''
+  selfLink: ''

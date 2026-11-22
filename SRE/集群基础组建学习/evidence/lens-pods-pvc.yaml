@@ -1,0 +1,240 @@
+apiVersion: v1
+items:
+- apiVersion: v1
+  kind: Pod
+  metadata:
+    creationTimestamp: '2026-09-22T09:59:48Z'
+    generateName: prometheus-
+    labels:
+      controller-revision-hash: prometheus-7b6bdc9968
+      name: prometheus
+      statefulset.kubernetes.io/pod-name: prometheus-0
+    name: prometheus-0
+    namespace: lens-metrics
+    ownerReferences:
+    - apiVersion: apps/v1
+      blockOwnerDeletion: true
+      controller: true
+      kind: StatefulSet
+      name: prometheus
+      uid: 52621d2b-6bb1-42c5-a119-5d19d7626553
+    resourceVersion: '7347312185'
+    uid: 5efd003f-eefe-408f-9b88-639bc3156338
+  spec:
+    affinity:
+      nodeAffinity:
+        requiredDuringSchedulingIgnoredDuringExecution:
+          nodeSelectorTerms:
+          - matchExpressions:
+            - key: kubernetes.io/os
+              operator: In
+              values:
+              - linux
+    containers:
+    - args:
+      - --web.listen-address=0.0.0.0:9090
+      - --config.file=/etc/prometheus/prometheus.yaml
+      - --storage.tsdb.path=/var/lib/prometheus
+      - --storage.tsdb.retention.time=2d
+      - --storage.tsdb.retention.size=5GiB
+      - --storage.tsdb.min-block-duration=2h
+      - --storage.tsdb.max-block-duration=2h
+      image: harbor.shopeemobile.com/deep-vespa/3rdparty/quay.io/prometheus/prometheus:v2.27.1
+      imagePullPolicy: IfNotPresent
+      livenessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /-/healthy
+          port: 9090
+          scheme: HTTP
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 10
+      name: prometheus
+      ports:
+      - containerPort: 9090
+        name: web
+        protocol: TCP
+      readinessProbe:
+        failureThreshold: 3
+        httpGet:
+          path: /-/ready
+          port: 9090
+          scheme: HTTP
+        initialDelaySeconds: 10
+        periodSeconds: 10
+        successThreshold: 1
+        timeoutSeconds: 10
+      resources:
+        requests:
+          cpu: 100m
+          memory: 512Mi
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /etc/prometheus
+        name: config
+      - mountPath: /etc/prometheus/rules
+        name: rules
+      - mountPath: /var/lib/prometheus
+        name: data
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-hg86q
+        readOnly: true
+    dnsPolicy: ClusterFirst
+    enableServiceLinks: true
+    hostname: prometheus-0
+    initContainers:
+    - command:
+      - chown
+      - -R
+      - 65534:65534
+      - /var/lib/prometheus
+      image: harbor.shopeemobile.com/deep-vespa/3rdparty/docker.io/alpine:3.13
+      imagePullPolicy: IfNotPresent
+      name: chown
+      resources: {}
+      terminationMessagePath: /dev/termination-log
+      terminationMessagePolicy: File
+      volumeMounts:
+      - mountPath: /var/lib/prometheus
+        name: data
+      - mountPath: /var/run/secrets/kubernetes.io/serviceaccount
+        name: kube-api-access-hg86q
+        readOnly: true
+    nodeName: 10-188-64-75.cls-94kdwxfj.ecp.shopeemobile.com
+    nodeSelector:
+      node-role.k8slens.dev/lens-metrics: ''
+    preemptionPolicy: PreemptLowerPriority
+    priority: 0
+    restartPolicy: Always
+    schedulerName: default-scheduler
+    securityContext: {}
+    serviceAccount: prometheus
+    serviceAccountName: prometheus
+    subdomain: prometheus
+    terminationGracePeriodSeconds: 30
+    tolerations:
+    - effect: NoExecute
+      key: node.kubernetes.io/not-ready
+      operator: Exists
+      tolerationSeconds: 180
+    - effect: NoExecute
+      key: node.kubernetes.io/unreachable
+      operator: Exists
+      tolerationSeconds: 180
+    volumes:
+    - name: data
+      persistentVolumeClaim:
+        claimName: data-prometheus-0
+    - configMap:
+        defaultMode: 420
+        name: prometheus-config
+      name: config
+    - configMap:
+        defaultMode: 420
+        name: prometheus-rules
+      name: rules
+    - name: kube-api-access-hg86q
+      projected:
+        defaultMode: 420
+        sources:
+        - serviceAccountToken:
+            expirationSeconds: 3607
+            path: token
+        - configMap:
+            items:
+            - key: ca.crt
+              path: ca.crt
+            name: kube-root-ca.crt
+        - downwardAPI:
+            items:
+            - fieldRef:
+                apiVersion: v1
+                fieldPath: metadata.namespace
+              path: namespace
+  status:
+    conditions:
+    - lastProbeTime: null
+      lastTransitionTime: '2026-09-22T09:59:49Z'
+      message: 'containers with incomplete status: [chown]'
+      reason: ContainersNotInitialized
+      status: 'False'
+      type: Initialized
+    - lastProbeTime: null
+      lastTransitionTime: '2026-09-22T09:59:49Z'
+      message: 'containers with unready status: [prometheus]'
+      reason: ContainersNotReady
+      status: 'False'
+      type: Ready
+    - lastProbeTime: null
+      lastTransitionTime: '2026-09-22T09:59:49Z'
+      message: 'containers with unready status: [prometheus]'
+      reason: ContainersNotReady
+      status: 'False'
+      type: ContainersReady
+    - lastProbeTime: null
+      lastTransitionTime: '2026-09-22T09:59:49Z'
+      status: 'True'
+      type: PodScheduled
+    containerStatuses:
+    - image: harbor.shopeemobile.com/deep-vespa/3rdparty/quay.io/prometheus/prometheus:v2.27.1
+      imageID: ''
+      lastState: {}
+      name: prometheus
+      ready: false
+      restartCount: 0
+      started: false
+      state:
+        waiting:
+          reason: PodInitializing
+    hostIP: 10.188.64.75
+    initContainerStatuses:
+    - image: harbor.shopeemobile.com/deep-vespa/3rdparty/docker.io/alpine:3.13
+      imageID: ''
+      lastState: {}
+      name: chown
+      ready: false
+      restartCount: 0
+      state:
+        waiting:
+          reason: PodInitializing
+    phase: Pending
+    qosClass: Burstable
+    startTime: '2026-09-22T09:59:49Z'
+- apiVersion: v1
+  kind: PersistentVolumeClaim
+  metadata:
+    annotations:
+      pv.kubernetes.io/bind-completed: 'yes'
+      pv.kubernetes.io/bound-by-controller: 'yes'
+      volume.beta.kubernetes.io/storage-provisioner: driver.longhorn.io
+    creationTimestamp: '2023-01-04T09:15:39Z'
+    finalizers:
+    - kubernetes.io/pvc-protection
+    labels:
+      name: prometheus
+    name: data-prometheus-0
+    namespace: lens-metrics
+    resourceVersion: '55078137'
+    uid: 26a13e83-c5f5-40ed-82f1-8ff2284208a0
+  spec:
+    accessModes:
+    - ReadWriteOnce
+    resources:
+      requests:
+        storage: 100Gi
+    storageClassName: longhorn
+    volumeMode: Filesystem
+    volumeName: pvc-26a13e83-c5f5-40ed-82f1-8ff2284208a0
+  status:
+    accessModes:
+    - ReadWriteOnce
+    capacity:
+      storage: 100Gi
+    phase: Bound
+kind: List
+metadata:
+  resourceVersion: ''
+  selfLink: ''

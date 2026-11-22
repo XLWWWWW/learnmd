@@ -1,0 +1,782 @@
+apiVersion: v1
+items:
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: allow-node-drain-with-last-healthy-replica
+    namespace: longhorn-system
+    resourceVersion: '49423461'
+    uid: f10252db-2f77-4bcd-9f76-2499198d51ac
+  value: 'false'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: allow-recurring-job-while-volume-detached
+    namespace: longhorn-system
+    resourceVersion: '49423425'
+    uid: 21c68991-d1e1-4e60-b8f0-c06e61086270
+  value: 'false'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '55232364'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: allow-volume-creation-with-degraded-availability
+    namespace: longhorn-system
+    resourceVersion: '55232372'
+    uid: e5d5b90e-8bd0-4979-8cac-57a2f9de4716
+  value: 'false'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: auto-cleanup-system-generated-snapshot
+    namespace: longhorn-system
+    resourceVersion: '49423470'
+    uid: 04b89fd0-e139-458e-a4d1-6747bc324258
+  value: 'true'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: auto-delete-pod-when-volume-detached-unexpectedly
+    namespace: longhorn-system
+    resourceVersion: '49423451'
+    uid: f745e452-05cd-4228-a568-9f95f834f4c4
+  value: 'true'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: auto-salvage
+    namespace: longhorn-system
+    resourceVersion: '49423449'
+    uid: cb03e896-bae9-4380-a8c3-7e9929dd348a
+  value: 'true'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:14Z'
+    generation: 1
+    name: backing-image-cleanup-wait-interval
+    namespace: longhorn-system
+    resourceVersion: '49423472'
+    uid: 1bb38346-8f54-48c5-ba10-859adbb49ad0
+  value: '60'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:14Z'
+    generation: 1
+    name: backing-image-recovery-wait-interval
+    namespace: longhorn-system
+    resourceVersion: '49423474'
+    uid: f31e5021-d611-400f-b17e-1e2fe4347b33
+  value: '300'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '55232364'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: backup-target
+    namespace: longhorn-system
+    resourceVersion: '55232365'
+    uid: 11467da8-197d-4652-86f2-128c87f215d6
+  value: s3://longhorn@us-east-1/
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '55232364'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 2
+    name: backup-target-credential-secret
+    namespace: longhorn-system
+    resourceVersion: '58243722'
+    uid: 7f533ce4-cb7f-4330-aff9-5577e465a2a2
+  value: minio-secret
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: backupstore-poll-interval
+    namespace: longhorn-system
+    resourceVersion: '49423443'
+    uid: 0dc20570-7d41-4a11-9496-af6929245b66
+  value: '300'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: concurrent-automatic-engine-upgrade-per-node-limit
+    namespace: longhorn-system
+    resourceVersion: '49423471'
+    uid: dbcfd28a-9d29-4b54-a9e8-100ced9dc7f1
+  value: '0'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: concurrent-replica-rebuild-per-node-limit
+    namespace: longhorn-system
+    resourceVersion: '49423467'
+    uid: ed869314-77ee-4c30-8510-c2e7cdeba490
+  value: '5'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '59127346'
+    creationTimestamp: '2023-01-07T11:40:27Z'
+    generation: 1
+    name: concurrent-volume-backup-restore-per-node-limit
+    namespace: longhorn-system
+    resourceVersion: '59130556'
+    uid: e083af5e-30dc-45ce-a69b-6e68a733cf51
+  value: '5'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: crd-api-version
+    namespace: longhorn-system
+    resourceVersion: '49423401'
+    uid: bbbc49f8-8b4d-4ecc-9418-1a937ed29ab5
+  value: longhorn.io/v1beta2
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '55232364'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: create-default-disk-labeled-nodes
+    namespace: longhorn-system
+    resourceVersion: '55232368'
+    uid: 6a2aa459-3a6c-480a-8525-bd759b86e507
+  value: 'true'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 5
+    name: current-longhorn-version
+    namespace: longhorn-system
+    resourceVersion: '265338373'
+    uid: 9928001a-3890-40c1-a9d8-822ac95c7dd2
+  value: v1.4.2
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: ''
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 3
+    name: default-backing-image-manager-image
+    namespace: longhorn-system
+    resourceVersion: '265338474'
+    uid: a9690844-7123-4d99-8f71-7b1777d91c5f
+  value: longhornio/backing-image-manager:v1.4.2
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '55232364'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: default-data-locality
+    namespace: longhorn-system
+    resourceVersion: '55232370'
+    uid: 9eb3163b-8a7f-4a7f-8364-b7baeb3e0d2e
+  value: best-effort
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '55232364'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: default-data-path
+    namespace: longhorn-system
+    resourceVersion: '55232369'
+    uid: bd89ae21-50c3-407b-81fa-c84a1f2fdfab
+  value: /data/longhorn
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: ''
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 6
+    name: default-engine-image
+    namespace: longhorn-system
+    resourceVersion: '2623391066'
+    uid: fbc0a495-1e4b-4aba-857b-6acb3c374a8b
+  value: harbor.shopeemobile.com/deep-vespa/3rdparty/longhornio/longhorn-engine:v1.4.2
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: ''
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 6
+    name: default-instance-manager-image
+    namespace: longhorn-system
+    resourceVersion: '2623391083'
+    uid: 37f510f4-80e2-49e0-aafd-a7b01312bb59
+  value: harbor.shopeemobile.com/deep-vespa/3rdparty/longhornio/longhorn-instance-manager:v1.4.2
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: default-longhorn-static-storage-class
+    namespace: longhorn-system
+    resourceVersion: '49423441'
+    uid: acea25ff-54ac-477c-8e41-6cc298d1f461
+  value: longhorn-static
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: default-replica-count
+    namespace: longhorn-system
+    resourceVersion: '49423438'
+    uid: b60a3277-ac55-407c-bfb5-927123b87298
+  value: '3'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: ''
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 6
+    name: default-share-manager-image
+    namespace: longhorn-system
+    resourceVersion: '2623391084'
+    uid: 387abfdb-82ea-45e6-90ed-f05d3aca345a
+  value: harbor.shopeemobile.com/deep-vespa/3rdparty/longhornio/longhorn-share-manager:v1.4.2
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '59127346'
+    creationTimestamp: '2023-01-07T11:40:27Z'
+    generation: 1
+    name: deleting-confirmation-flag
+    namespace: longhorn-system
+    resourceVersion: '59130595'
+    uid: 0d6ee274-90a7-49ba-91f9-931e5139c214
+  value: 'false'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: disable-replica-rebuild
+    namespace: longhorn-system
+    resourceVersion: '49423465'
+    uid: 1b322e76-e3a9-4f0a-9bce-6da11a925e1d
+  value: 'false'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: disable-revision-counter
+    namespace: longhorn-system
+    resourceVersion: '49423464'
+    uid: 080b6e54-c0a0-46b0-9f41-d0d2c7b112d4
+  value: 'false'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: disable-scheduling-on-cordoned-node
+    namespace: longhorn-system
+    resourceVersion: '49423455'
+    uid: f901dfa3-b708-47ba-967b-c1fc8a5f7583
+  value: 'true'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '59127346'
+    creationTimestamp: '2023-01-07T11:40:27Z'
+    generation: 1
+    name: engine-replica-timeout
+    namespace: longhorn-system
+    resourceVersion: '59130596'
+    uid: a2020c5e-249c-4ac3-a82d-48dee25b68d0
+  value: '8'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:14Z'
+    generation: 1
+    name: failed-backup-ttl
+    namespace: longhorn-system
+    resourceVersion: '49423481'
+    uid: ee6e461f-23bd-4f3b-85a0-f988e1495f07
+  value: '1440'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '59127346'
+    creationTimestamp: '2023-01-07T11:40:27Z'
+    generation: 1
+    name: fast-replica-rebuild-enabled
+    namespace: longhorn-system
+    resourceVersion: '59130602'
+    uid: d46bbdc2-9cae-4a72-b0b4-e0c97ebf13c1
+  value: 'true'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: guaranteed-engine-cpu
+    namespace: longhorn-system
+    resourceVersion: '49423440'
+    uid: 1e6f8bbc-d513-45cc-8d3e-13596020d0b4
+  value: ''
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:14Z'
+    generation: 1
+    name: guaranteed-engine-manager-cpu
+    namespace: longhorn-system
+    resourceVersion: '49423475'
+    uid: dba3db8b-d1eb-428a-bf33-b64844e6ff95
+  value: '12'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:14Z'
+    generation: 1
+    name: guaranteed-replica-manager-cpu
+    namespace: longhorn-system
+    resourceVersion: '49423476'
+    uid: 362df5ee-8896-43c5-90d0-0d9235014752
+  value: '12'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:14Z'
+    generation: 1
+    name: kubernetes-cluster-autoscaler-enabled
+    namespace: longhorn-system
+    resourceVersion: '49423477'
+    uid: bd53c339-3ee6-4f7b-aa7b-2e5dc53e0aa0
+  value: 'false'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 18726
+    name: latest-longhorn-version
+    namespace: longhorn-system
+    resourceVersion: '6983495762'
+    uid: 56a77543-4bae-433c-884f-7857b4ed43a5
+  value: v1.12.1
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: mkfs-ext4-parameters
+    namespace: longhorn-system
+    resourceVersion: '49423462'
+    uid: 6dd09372-5e1a-4687-80e1-4b985e50d92b
+  value: ''
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '55232364'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: node-down-pod-deletion-policy
+    namespace: longhorn-system
+    resourceVersion: '55232371'
+    uid: ea9fca93-3b7d-492a-a975-1c327bb1c134
+  value: delete-both-statefulset-and-deployment-pod
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '265337709'
+    creationTimestamp: '2023-06-05T05:12:26Z'
+    generation: 1
+    name: node-drain-policy
+    namespace: longhorn-system
+    resourceVersion: '265341758'
+    uid: e24fefdd-182a-48b2-a2d4-8bfa761d5f77
+  value: block-if-contains-last-replica
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '55232364'
+    creationTimestamp: '2022-12-29T13:32:14Z'
+    generation: 1
+    name: orphan-auto-deletion
+    namespace: longhorn-system
+    resourceVersion: '55232373'
+    uid: 54d1ab87-d01a-4de9-8818-22d0bc5897b3
+  value: 'true'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: priority-class
+    namespace: longhorn-system
+    resourceVersion: '49423463'
+    uid: 45433647-2110-403e-80d4-e7ea30ee49cb
+  value: ''
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '59127346'
+    creationTimestamp: '2023-01-07T11:40:27Z'
+    generation: 1
+    name: recurring-failed-jobs-history-limit
+    namespace: longhorn-system
+    resourceVersion: '59130561'
+    uid: 312dbd2b-87f4-49c7-bdb4-412d72b78d73
+  value: '1'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '59127346'
+    creationTimestamp: '2023-01-07T11:40:27Z'
+    generation: 1
+    name: recurring-successful-jobs-history-limit
+    namespace: longhorn-system
+    resourceVersion: '59130559'
+    uid: aecd7bf5-22cc-4b38-be1e-fa3dc18ca8c8
+  value: '1'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: registry-secret
+    namespace: longhorn-system
+    resourceVersion: '49423453'
+    uid: 6f7e2256-db1a-4814-a0c9-ffb38a4e5bb0
+  value: ''
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '59127346'
+    creationTimestamp: '2023-01-07T11:40:27Z'
+    generation: 2
+    name: remove-snapshots-during-filesystem-trim
+    namespace: longhorn-system
+    resourceVersion: '59276125'
+    uid: dcb49196-f829-447e-91b7-b698485d862a
+  value: 'true'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: replica-auto-balance
+    namespace: longhorn-system
+    resourceVersion: '49423432'
+    uid: 68534232-e666-4e75-bfaf-c194bdaed2df
+  value: disabled
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '59127346'
+    creationTimestamp: '2023-01-07T11:40:27Z'
+    generation: 1
+    name: replica-file-sync-http-client-timeout
+    namespace: longhorn-system
+    resourceVersion: '59130607'
+    uid: 69d459a3-0af0-4cbe-8a8d-6c847bcd4eb3
+  value: '30'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: replica-replenishment-wait-interval
+    namespace: longhorn-system
+    resourceVersion: '49423466'
+    uid: b3596236-6659-4aba-8bfe-cd29f4b450b1
+  value: '600'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: replica-soft-anti-affinity
+    namespace: longhorn-system
+    resourceVersion: '49423430'
+    uid: ed85d3b6-28e0-4a69-84d2-b293193034bb
+  value: 'false'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: replica-zone-soft-anti-affinity
+    namespace: longhorn-system
+    resourceVersion: '49423457'
+    uid: 3e33b640-7a70-4c78-824c-3da3eb9b3772
+  value: 'true'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '59127346'
+    creationTimestamp: '2023-01-07T11:40:27Z'
+    generation: 1
+    name: restore-volume-recurring-jobs
+    namespace: longhorn-system
+    resourceVersion: '59130600'
+    uid: d5da74bf-77f6-433f-ac4e-ec61d5f8a1cc
+  value: 'false'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '59127346'
+    creationTimestamp: '2023-01-07T11:40:27Z'
+    generation: 1
+    name: snapshot-data-integrity
+    namespace: longhorn-system
+    resourceVersion: '59130597'
+    uid: f8b1d711-c966-47b6-b3e6-fd443b237056
+  value: fast-check
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '59127346'
+    creationTimestamp: '2023-01-07T11:40:27Z'
+    generation: 1
+    name: snapshot-data-integrity-cronjob
+    namespace: longhorn-system
+    resourceVersion: '59130598'
+    uid: 808964ec-8317-4c7f-91ac-793634044360
+  value: 0 0 */7 * *
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '59127346'
+    creationTimestamp: '2023-01-07T11:40:27Z'
+    generation: 1
+    name: snapshot-data-integrity-immediate-check-after-snapshot-creation
+    namespace: longhorn-system
+    resourceVersion: '59130599'
+    uid: d64bdf99-19c6-4f55-840f-bd83789ae3d0
+  value: 'false'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 26
+    name: stable-longhorn-versions
+    namespace: longhorn-system
+    resourceVersion: '6983495764'
+    uid: 6c3fce83-e004-4cfe-b35e-1205db648055
+  value: v1.10.2,v1.11.3,v1.12.1,v1.3.3,v1.4.4,v1.5.5,v1.6.4,v1.7.3,v1.8.2,v1.9.2
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: storage-minimal-available-percentage
+    namespace: longhorn-system
+    resourceVersion: '49423434'
+    uid: b308e9f2-dd04-4ac8-b3dc-e5f17c4ce731
+  value: '25'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:14Z'
+    generation: 1
+    name: storage-network
+    namespace: longhorn-system
+    resourceVersion: '49423480'
+    uid: 2e8d2bff-690a-4b97-9300-b9fc9fbd2124
+  value: ''
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: storage-over-provisioning-percentage
+    namespace: longhorn-system
+    resourceVersion: '49423433'
+    uid: 1a565c89-f001-4cae-a433-22dbfbac9069
+  value: '200'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '59127346'
+    creationTimestamp: '2023-01-07T11:40:27Z'
+    generation: 1
+    name: support-bundle-failed-history-limit
+    namespace: longhorn-system
+    resourceVersion: '59130594'
+    uid: 1d5e09ac-369e-41b9-9f79-c59503051897
+  value: '1'
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: ''
+    creationTimestamp: '2023-01-07T11:40:27Z'
+    generation: 2
+    name: support-bundle-manager-image
+    namespace: longhorn-system
+    resourceVersion: '265338478'
+    uid: 5390dace-ad85-4be1-b4ee-3235390899e2
+  value: longhornio/support-bundle-kit:v0.0.24
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: system-managed-components-node-selector
+    namespace: longhorn-system
+    resourceVersion: '49423447'
+    uid: 0a57ec6b-9a22-48df-b164-3b7eac6ecb18
+  value: ''
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: system-managed-pods-image-pull-policy
+    namespace: longhorn-system
+    resourceVersion: '49423468'
+    uid: bf57c363-8e08-4276-8521-390a2c4521b2
+  value: if-not-present
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 2
+    name: taint-toleration
+    namespace: longhorn-system
+    resourceVersion: '63362855'
+    uid: ca3dbbca-8238-41f6-b21d-5acb4c23b333
+  value: ''
+- apiVersion: longhorn.io/v1beta2
+  kind: Setting
+  metadata:
+    annotations:
+      longhorn.io/configmap-resource-version: '49422970'
+    creationTimestamp: '2022-12-29T13:32:13Z'
+    generation: 1
+    name: upgrade-checker
+    namespace: longhorn-system
+    resourceVersion: '49423435'
+    uid: 3f694128-aec1-490d-99b1-e07aaab103a3
+  value: 'true'
+kind: List
+metadata:
+  resourceVersion: ''
+  selfLink: ''
