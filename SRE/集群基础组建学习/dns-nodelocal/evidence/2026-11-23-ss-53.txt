@@ -1,0 +1,6 @@
+# command: ss -lntup | grep 192.168.0.10:53
+# node: 10.188.69.12
+# date: 2026-11-23
+# note: node-cache 以 hostNetwork 运行，所以在宿主机 netns 能看到这两个 socket
+udp   UNCONN 0      0            192.168.0.10:53        0.0.0.0:*    users:(("node-cache",pid=125665,fd=14))
+tcp   LISTEN 0      65535        192.168.0.10:53        0.0.0.0:*    users:(("node-cache",pid=125665,fd=13))

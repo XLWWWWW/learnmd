@@ -1,0 +1,36 @@
+# source: evidence/cm-kube-system.yaml
+# collected: 2026-10-19T15:07~15:15 +08:00 (cls-94kdwxfj, kubectl get)
+# note: metadata/status kept as captured; no secrets read
+
+- apiVersion: v1
+  data:
+    Corefile: |
+      .:53 {
+          errors
+          health {
+             lameduck 5s
+          }
+          ready
+          kubernetes cluster.local in-addr.arpa ip6.arpa {
+             pods insecure
+             fallthrough in-addr.arpa ip6.arpa
+             ttl 30
+          }
+          prometheus :9153
+          forward . /etc/resolv.conf {
+             max_concurrent 1000
+          }
+          cache 30
+          loop
+          reload
+          loadbalance
+      }
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: '2022-10-12T08:15:51Z'
+    labels:
+      app.kubernetes.io/instance: coredns-cls-94kdwxfj
+    name: coredns
+    namespace: kube-system
+    resourceVersion: '1553076053'
+    uid: b8e0f5a7-202f-4ad0-9639-453b6948ca17

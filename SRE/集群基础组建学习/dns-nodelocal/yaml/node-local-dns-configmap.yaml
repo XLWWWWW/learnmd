@@ -1,0 +1,68 @@
+# source: evidence/cm-kube-system.yaml
+# collected: 2026-10-19T15:07~15:15 +08:00 (cls-94kdwxfj, kubectl get)
+# note: metadata/status kept as captured; no secrets read
+
+- apiVersion: v1
+  data:
+    Corefile: |
+      cluster.local:53 {
+          errors
+          cache {
+                  success 9984 30
+                  denial 9984 5
+          }
+          reload
+          loop
+          bind 192.168.0.10 __PILLAR__DNS__SERVER__
+          forward . 192.168.0.11 {
+                  force_tcp
+          }
+          prometheus :9253
+          health 192.168.0.10:8080
+          }
+      in-addr.arpa:53 {
+          errors
+          cache 30
+          reload
+          loop
+          bind 192.168.0.10 __PILLAR__DNS__SERVER__
+          forward . 192.168.0.11 {
+                  force_tcp
+          }
+          prometheus :9253
+          }
+      ip6.arpa:53 {
+          errors
+          cache 30
+          reload
+          loop
+          bind 192.168.0.10 __PILLAR__DNS__SERVER__
+          forward . 192.168.0.11 {
+                  force_tcp
+          }
+          prometheus :9253
+          }
+      .:53 {
+          errors
+          cache 30
+          reload
+          loop
+          bind 192.168.0.10 __PILLAR__DNS__SERVER__
+          template IN A . {
+              match "^git\.garena\.com\.?$"
+              answer "{{ .Name }} 30 IN CNAME lqmv9umm.nlb.sgw.shopee.io."
+              fallthrough
+          }
+          forward . __PILLAR__UPSTREAM__SERVERS__
+          prometheus :9253
+          }
+  kind: ConfigMap
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-07T22:30:47Z'
+    labels:
+      addonmanager.kubernetes.io/mode: Reconcile
+    name: node-local-dns
+    namespace: kube-system
+    resourceVersion: '94967248'
+    uid: 370ee94c-2e19-4be5-bc7e-622cec206db3

@@ -1,0 +1,47 @@
+# source: evidence/services.yaml
+# collected: 2026-10-19T15:07~15:15 +08:00 (cls-94kdwxfj, kubectl get)
+# note: metadata/status kept as captured; no secrets read
+
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations:
+      prometheus.io/port: '9153'
+      prometheus.io/scrape: 'true'
+    creationTimestamp: '2023-01-07T22:34:54Z'
+    labels:
+      app.kubernetes.io/instance: coredns-cls-94kdwxfj
+      k8s-app: kube-dns
+      kubernetes.io/cluster-service: 'true'
+      kubernetes.io/name: KubeDNS
+    name: kube-dns
+    namespace: kube-system
+    resourceVersion: '1553076058'
+    uid: 3f766c20-f838-44cf-89d0-572419128bf3
+  spec:
+    clusterIP: 192.168.0.11
+    clusterIPs:
+    - 192.168.0.11
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: dns
+      port: 53
+      protocol: UDP
+      targetPort: 53
+    - name: dns-tcp
+      port: 53
+      protocol: TCP
+      targetPort: 53
+    - name: metrics
+      port: 9153
+      protocol: TCP
+      targetPort: 9153
+    selector:
+      k8s-app: kube-dns
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}

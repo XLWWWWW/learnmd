@@ -1,0 +1,6 @@
+# command: ip route get 192.168.0.10
+# node: 10.188.69.12
+# date: 2026-11-23
+# note: 类型 local 表示本机投递；dev lo 是本地路由的常见表现，不代表地址在 lo 上
+local 192.168.0.10 dev lo src 192.168.0.10 uid 0
+    cache <local>

@@ -1,0 +1,123 @@
+# source: evidence/workloads.yaml
+# collected: 2026-10-19T15:07~15:15 +08:00 (cls-94kdwxfj, kubectl get)
+# note: metadata/status kept as captured; no secrets read
+
+- apiVersion: apps/v1
+  kind: DaemonSet
+  metadata:
+    annotations:
+      deprecated.daemonset.template.generation: '3'
+    creationTimestamp: '2022-10-12T08:15:51Z'
+    generation: 4
+    labels:
+      k8s-app: kube-proxy
+    name: kube-proxy
+    namespace: kube-system
+    resourceVersion: '7509863353'
+    uid: a8023de0-4595-45ed-bc53-74a63304a593
+  spec:
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        k8s-app: kube-proxy
+    template:
+      metadata:
+        creationTimestamp: null
+        labels:
+          k8s-app: kube-proxy
+          webhook: ignore
+      spec:
+        affinity:
+          nodeAffinity:
+            requiredDuringSchedulingIgnoredDuringExecution:
+              nodeSelectorTerms:
+              - matchExpressions:
+                - key: liqo.io/type
+                  operator: NotIn
+                  values:
+                  - virtual-node
+        containers:
+        - command:
+          - /usr/local/bin/kube-proxy
+          - --config=/var/lib/kube-proxy/config.conf
+          - --hostname-override=$(NODE_NAME)
+          - --v=3
+          - --logtostderr=false
+          - --alsologtostderr=false
+          - --log-dir=/var/log/kube-proxy
+          env:
+          - name: NODE_NAME
+            valueFrom:
+              fieldRef:
+                apiVersion: v1
+                fieldPath: spec.nodeName
+          image: harbor.shopeemobile.com/ecp/kube-proxy-amd64:v1.22.13-ske.8
+          imagePullPolicy: IfNotPresent
+          name: kube-proxy
+          resources:
+            limits:
+              cpu: '1'
+              memory: 2Gi
+            requests:
+              cpu: '0'
+              memory: 500Mi
+          securityContext:
+            privileged: true
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /var/lib/kube-proxy
+            name: kube-proxy
+          - mountPath: /run/xtables.lock
+            name: xtables-lock
+          - mountPath: /lib/modules
+            name: lib-modules
+            readOnly: true
+          - mountPath: /var/log/kube-proxy
+            name: eks-kube-proxy-logs
+        dnsPolicy: ClusterFirst
+        hostNetwork: true
+        nodeSelector:
+          kubernetes.io/os: linux
+        priorityClassName: system-node-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: kube-proxy
+        serviceAccountName: kube-proxy
+        terminationGracePeriodSeconds: 30
+        tolerations:
+        - key: CriticalAddonsOnly
+          operator: Exists
+        - operator: Exists
+        volumes:
+        - configMap:
+            defaultMode: 420
+            name: kube-proxy
+          name: kube-proxy
+        - hostPath:
+            path: /run/xtables.lock
+            type: FileOrCreate
+          name: xtables-lock
+        - hostPath:
+            path: /lib/modules
+            type: ''
+          name: lib-modules
+        - hostPath:
+            path: /var/log/k8s/kube-proxy
+            type: DirectoryOrCreate
+          name: eks-kube-proxy-logs
+    updateStrategy:
+      rollingUpdate:
+        maxSurge: 0
+        maxUnavailable: 10%
+      type: RollingUpdate
+  status:
+    currentNumberScheduled: 247
+    desiredNumberScheduled: 247
+    numberAvailable: 245
+    numberMisscheduled: 0
+    numberReady: 245
+    numberUnavailable: 2
+    observedGeneration: 4
+    updatedNumberScheduled: 247

@@ -1,0 +1,129 @@
+# source: evidence/workloads.yaml
+# collected: 2026-10-19T15:07~15:15 +08:00 (cls-94kdwxfj, kubectl get)
+# note: metadata/status kept as captured; no secrets read
+
+- apiVersion: apps/v1
+  kind: DaemonSet
+  metadata:
+    annotations:
+      deprecated.daemonset.template.generation: '3'
+    creationTimestamp: '2023-01-07T22:30:47Z'
+    generation: 3
+    labels:
+      addonmanager.kubernetes.io/mode: Reconcile
+      k8s-app: node-local-dns
+      kubernetes.io/cluster-service: 'true'
+    name: node-local-dns
+    namespace: kube-system
+    resourceVersion: '7509863302'
+    uid: db2b6de0-709f-4ef3-b33c-9024a4171b45
+  spec:
+    revisionHistoryLimit: 10
+    selector:
+      matchLabels:
+        k8s-app: node-local-dns
+    template:
+      metadata:
+        annotations:
+          prometheus.io/port: '9253'
+          prometheus.io/scrape: 'true'
+        creationTimestamp: null
+        labels:
+          k8s-app: node-local-dns
+      spec:
+        containers:
+        - args:
+          - -localip
+          - 192.168.0.10
+          - -conf
+          - /etc/Corefile
+          - -upstreamsvc
+          - kube-dns-upstream
+          image: harbor.shopeemobile.com/deep-vespa/3rdparty/registry.k8s.io/dns/k8s-dns-node-cache:1.22.13
+          imagePullPolicy: Always
+          livenessProbe:
+            failureThreshold: 3
+            httpGet:
+              host: 192.168.0.10
+              path: /health
+              port: 8080
+              scheme: HTTP
+            initialDelaySeconds: 60
+            periodSeconds: 10
+            successThreshold: 1
+            timeoutSeconds: 5
+          name: node-cache
+          ports:
+          - containerPort: 53
+            hostPort: 53
+            name: dns
+            protocol: UDP
+          - containerPort: 53
+            hostPort: 53
+            name: dns-tcp
+            protocol: TCP
+          - containerPort: 9253
+            hostPort: 9253
+            name: metrics
+            protocol: TCP
+          resources:
+            requests:
+              cpu: 25m
+              memory: 5Mi
+          securityContext:
+            capabilities:
+              add:
+              - NET_ADMIN
+          terminationMessagePath: /dev/termination-log
+          terminationMessagePolicy: File
+          volumeMounts:
+          - mountPath: /run/xtables.lock
+            name: xtables-lock
+          - mountPath: /etc/coredns
+            name: config-volume
+          - mountPath: /etc/kube-dns
+            name: kube-dns-config
+        dnsPolicy: Default
+        hostNetwork: true
+        priorityClassName: system-node-critical
+        restartPolicy: Always
+        schedulerName: default-scheduler
+        securityContext: {}
+        serviceAccount: node-local-dns
+        serviceAccountName: node-local-dns
+        terminationGracePeriodSeconds: 30
+        tolerations:
+        - key: CriticalAddonsOnly
+          operator: Exists
+        - effect: NoExecute
+          operator: Exists
+        - effect: NoSchedule
+          operator: Exists
+        volumes:
+        - hostPath:
+            path: /run/xtables.lock
+            type: FileOrCreate
+          name: xtables-lock
+        - configMap:
+            defaultMode: 420
+            name: kube-dns
+            optional: true
+          name: kube-dns-config
+        - configMap:
+            defaultMode: 420
+            items:
+            - key: Corefile
+              path: Corefile.base
+            name: node-local-dns
+          name: config-volume
+    updateStrategy:
+      type: OnDelete
+  status:
+    currentNumberScheduled: 247
+    desiredNumberScheduled: 247
+    numberAvailable: 245
+    numberMisscheduled: 0
+    numberReady: 245
+    numberUnavailable: 2
+    observedGeneration: 3
+    updatedNumberScheduled: 19

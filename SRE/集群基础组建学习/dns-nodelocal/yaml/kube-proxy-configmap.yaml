@@ -1,0 +1,43 @@
+# source: evidence/cm-kube-system.yaml
+# collected: 2026-10-19T15:07~15:15 +08:00 (cls-94kdwxfj, kubectl get)
+# note: metadata/status kept as captured; no secrets read
+
+- apiVersion: v1
+  data:
+    config.conf: "apiVersion: kubeproxy.config.k8s.io/v1alpha1\nbindAddress: 0.0.0.0\nclientConnection:\n  acceptContentTypes:\
+      \ \"\"\n  burst: 10\n  contentType: application/vnd.kubernetes.protobuf\n  kubeconfig: /var/lib/kube-proxy/kubeconfig.conf\n\
+      \  qps: 5\n  clusterCIDR: 172.16.0.0/12 \n  configSyncPeriod: 15m0s\nconntrack:\n  maxPerCore: 32768\n  min:\
+      \ 131072\n  tcpCloseWaitTimeout: 1h0m0s\n  tcpEstablishedTimeout: 24h0m0s\nenableProfiling: false\nhealthzBindAddress:\
+      \ 0.0.0.0:10256\nhostnameOverride: \"\"\niptables:\n  masqueradeAll: false\n  masqueradeBit: 14\n  minSyncPeriod:\
+      \ 0s\n  syncPeriod: 30s\nipvs:\n  excludeCIDRs: null\n  minSyncPeriod: 0s\n  scheduler: sh\n  strictARP: false\n\
+      \  syncPeriod: 30s\nkind: KubeProxyConfiguration\nmetricsBindAddress: 0.0.0.0:10249\nmode: ipvs\nnodePortAddresses:\
+      \ null\noomScoreAdj: -999\nportRange: \"\"\nudpIdleTimeout: 250ms\nwinkernel:\n  enableDSR: false\n  networkName:\
+      \ \"\"\n  sourceVip: \"\""
+    kubeconfig.conf: |-
+      apiVersion: v1
+      kind: Config
+      clusters:
+      - cluster:
+          certificate-authority: /var/run/secrets/kubernetes.io/serviceaccount/ca.crt
+          server: https://127.0.0.1:16443
+        name: default
+      contexts:
+      - context:
+          cluster: default
+          namespace: default
+          user: default
+        name: default
+      current-context: default
+      users:
+      - name: default
+        user:
+          tokenFile: /var/run/secrets/kubernetes.io/serviceaccount/token
+  kind: ConfigMap
+  metadata:
+    creationTimestamp: '2022-10-12T08:15:51Z'
+    labels:
+      app: kube-proxy
+    name: kube-proxy
+    namespace: kube-system
+    resourceVersion: '3979348444'
+    uid: 392bc830-153b-438c-a12e-60cd47b07efa

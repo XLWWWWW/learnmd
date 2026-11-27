@@ -1,0 +1,29 @@
+# source: 另一集群的 /proc/net/ip_vs 片段（用户在对话中提供，摘录/重排）
+# note: 这份数据里 .10 是 ClusterIP；后端端口 53/9153 更像 CoreDNS。
+#       当前集群没有 .10:53 的 VS。
+TCP C0A8000A:23C1 sh
+  -> 0AF395DA:23C1 Masq 1 0 0
+  -> 0A956BC1:23C1 Masq 1 0 0
+  -> 0A95537B:23C1 Masq 1 0 0
+  -> 0ADB5ACE:23C1 Masq 1 0 0
+  -> 0A9560C8:23C1 Masq 1 0 0
+  -> 0ADB105F:23C1 Masq 1 0 0
+  -> 0A95FB55:23C1 Masq 1 0 0
+  -> 0AF3ADFF:23C1 Masq 1 0 0
+  -> 0ADB544A:23C1 Masq 1 0 0
+  -> 0A95413B:23C1 Masq 1 0 0
+TCP C0A8000A:0035 sh
+  -> 0AF395DA:0035 Masq 1 0 0
+  -> 0A956BC1:0035 Masq 1 0 0
+  -> 0A95537B:0035 Masq 1 0 0
+  -> 0ADB5ACE:0035 Masq 1 0 0
+  -> 0A9560C8:0035 Masq 1 0 0
+  -> 0ADB105F:0035 Masq 1 0 0
+  -> 0A95FB55:0035 Masq 1 0 0
+  -> 0AF3ADFF:0035 Masq 1 0 0
+  -> 0ADB544A:0035 Masq 1 0 0
+  -> 0A95413B:0035 Masq 1 0 0
+UDP C0A8000A:0035 sh
+  -> 0AF395DA:0035 Masq 1 0 13
+  -> 0A956BC1:0035 Masq 1 0 4
+  -> 0A95537B:0035 Masq 1 0 14

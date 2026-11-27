@@ -12,6 +12,7 @@
 > - **[待验证]**：配置能支撑推断，但本次没有读取运行结果（没有 `exec`、`dig`、`iptables-save`、`ipvsadm`）。
 >
 > 证据目录见 [`evidence/`](evidence/)，原始报告见 [`report.html`](report.html)。
+> 本集群 DNS / NodeLocal 的现状、YAML 与实测证据见 [`dns-nodelocal/README.md`](dns-nodelocal/README.md)。
 
 ---
 
@@ -633,7 +634,7 @@ upgrade-strategy.conf: |
 
 > **为什么 CNI 升级要这么小心**：CNI 是所有 Pod 网络的入口。如果新版本在某个内核上起不来，那一批节点上**所有新 Pod 都无法联网**，而且已有的 Pod 在网络中断时也会受影响。这比升级一个业务 Deployment 危险得多。
 
-顺带一个证据：`anchor-minion` 这个 DaemonSet 自己也用了 `updateStrategy: OnDelete`（[证据]），当前 `updatedNumberScheduled: 247`——说明这轮 247 个节点都是按当前模板更新的。**同样是 `OnDelete`，全量更新需要有人（operator 或人）逐批删 Pod**，这和 9.7 节 NodeLocal 的「19/247」形成对照。
+顺带一个证据：`anchor-minion` 这个 DaemonSet 自己也用了 `updateStrategy: OnDelete`（[证据]），当前 `updatedNumberScheduled: 247`——说明这轮 247 个节点都是按当前模板更新的。**同样是 `OnDelete`，全量更新需要有人（operator 或人）逐批删 Pod**，这和 9.7 节 NodeLocal 的「19/247」形成对照（后者是外部镜像迁移的有意渐进状态）。
 
 ### 3.7 `anchor-ipam-shim`：IPAM 的「适配层」
 
@@ -1439,6 +1440,34 @@ sudo ipvsadm -Lnc                 # 当前连接（谁 → 哪个 VIP → 哪个
 
 > 如果 `ip addr` 里能看到 VIP，但 `ipvsadm -Ln` 里没有对应的 virtual service：要么规则还没同步（`syncPeriod: 30s`），要么这个 IP 只是 `externalIPs` / LB 入口，需要看 kube-proxy 日志。
 
+> **节点上没有 `ipvsadm` 怎么办**（很常见，kube-proxy 是直接走 netlink 的，不依赖它）：
+>
+> ```bash
+> sudo /usr/sbin/ipvsadm -Ln      # 先确认是不是 PATH 问题（非 root 的 PATH 常缺少 sbin）
+> cat /proc/net/ip_vs             # 格式与 ipvsadm -Ln 基本一致，含 VIP:port 与 real server
+> cat /proc/net/ip_vs_conn        # 当前连接
+> ```
+>
+> 注意 `/proc/net/ip_vs` 是**按 netns** 的，必须在宿主机 netns 里读；在普通 Pod 里读只会看到空的。
+
+> `/proc/net/ip_vs` 里的地址和端口都是**十六进制**：8 位十六进制 = IPv4（每 2 位一段），4 位 = 端口。例如 `C0A88F3A:1F90` = `192.168.143.58:8080`（`C0`=192、`A8`=168、`8F`=143、`3A`=58；`1F90`=8080）。批量解码：
+>
+> ```bash
+> python3 - <<'PY'
+> import re
+> def ip4(h): return ".".join(str(int(h[i:i+2], 16)) for i in (0, 2, 4, 6))
+> for line in open("/proc/net/ip_vs"):
+>     line = line.strip()
+>     m = re.match(r"^(TCP|UDP)\s+([0-9A-Fa-f]{8}):([0-9A-Fa-f]{4})\s+(\S+)", line)
+>     if m:
+>         print(f"{m.group(1)} {ip4(m.group(2))}:{int(m.group(3), 16)}")
+>         continue
+>     m = re.match(r"^->\s+([0-9A-Fa-f]{8}):([0-9A-Fa-f]{4})\s+(\S+)\s+(\d+)\s+(\d+)\s+(\d+)", line)
+>     if m:
+>         print(f"   -> {ip4(m.group(1))}:{int(m.group(2), 16)} active={m.group(5)} inactive={m.group(6)}")
+> PY
+> ```
+
 ### 6.4 iptables 模式 vs IPVS 模式
 
 | 维度 | iptables | IPVS |
@@ -1453,6 +1482,107 @@ sudo ipvsadm -Lnc                 # 当前连接（谁 → 哪个 VIP → 哪个
 | 本集群 | — | **使用中** |
 
 > **共同点**：两者都**没有真正的健康检查**。它们只相信 Endpoints 里的地址。所以「Pod 挂了但 kubelet 还没来得及标记 NotReady」的几秒到几十秒里，流量仍可能打到坏 Pod。这就是为什么业务要有重试。
+
+#### 如果换成 iptables 模式：同一件事长什么样（注解版）
+
+> 本集群是 IPVS，下面这段是**假设**切到 `mode: iptables` 的样子。规则文本随 kube-proxy 版本略有差异，但链路一致。
+
+**第一眼的变化**：`ip addr` 里**没有 `kube-ipvs0`**，VIP 不出现在任何网卡上；`/proc/net/ip_vs` 是空的；转发规则全在 `nat` 表。
+
+##### 规则链骨架
+
+```text
+PREROUTING ─┐
+OUTPUT ─────┴─► KUBE-SERVICES ─┬─► KUBE-SVC-xxxx ─► KUBE-SEP-a/b/c ─► DNAT
+                               └─► KUBE-NODEPORTS
+KUBE-SEP-* ─► KUBE-MARK-MASQ ─► KUBE-POSTROUTING ─► MASQUERADE
+```
+
+##### 注解版规则
+
+```bash
+# 1) 入口：Pod 的包走 PREROUTING，本机进程的包走 OUTPUT
+-A PREROUTING -m comment --comment "kubernetes service portals" -j KUBE-SERVICES
+-A OUTPUT     -m comment --comment "kubernetes service portals" -j KUBE-SERVICES
+
+# 2) 命中某个 Service：VIP:port → 进入该 Service 专属的链
+-A KUBE-SERVICES -d 192.168.0.11/32 -p tcp    -m comment --comment "kube-system/kube-dns:dns-tcp cluster IP"    -m tcp --dport 53 -j KUBE-SVC-XXXX
+
+# 3) 在 Service 链里按概率挑后端（3 个后端：1/3、剩下的一半、最后全收）
+-A KUBE-SVC-XXXX -m statistic --mode random --probability 0.33333333349 -j KUBE-SEP-AAAA
+-A KUBE-SVC-XXXX -m statistic --mode random --probability 0.50000000000 -j KUBE-SEP-BBBB
+-A KUBE-SVC-XXXX -j KUBE-SEP-CCCC
+
+# 4) 每个后端：先给“需要 SNAT 的流量”打 mark，再真正改写目的地址
+-A KUBE-SEP-AAAA -s 10.104.41.223/32 -p tcp -m tcp --dport 53 -j KUBE-MARK-MASQ
+-A KUBE-SEP-AAAA -p tcp -m tcp -j DNAT --to-destination 10.104.41.223:53
+
+# 5) 打了 mark 的包，在 POSTROUTING 做 SNAT
+-A KUBE-MARK-MASQ -j MARK --set-xmark 0x4000/0x4000
+-A KUBE-POSTROUTING -m mark --mark 0x4000/0x4000 -j MASQUERADE
+
+# 6) NodePort：目标是本机地址时进入 NodePort 链
+-A KUBE-SERVICES -m addrtype --dst-type LOCAL -j KUBE-NODEPORTS
+-A KUBE-NODEPORTS -p tcp -m tcp --dport 30080 -j KUBE-SVC-YYYY
+```
+
+（`KUBE-SVC-XXXX` / `KUBE-SEP-AAAA` 是 kube-proxy 按规则内容算出的哈希名，不是固定值。）
+
+**为什么概率是 1/3、1/2、1**：iptables 没有调度算法，只能用**条件概率**模拟均匀——
+
+- 第 1 条：1/3 概率命中 A；
+- 没命中的 2/3 继续往下；
+- 第 2 条：在剩下的 2/3 里以 1/2 概率命中 B（实际 1/3）；
+- 最后一条无条件，剩下 1/3 去 C。
+
+所以三个后端各 1/3。**增删后端时，kube-proxy 会重算这些概率。**
+
+##### 一个包怎么走
+
+```text
+Pod（节点 A）访问 192.168.0.11:53
+   │
+   ▼
+节点 A 的 PREROUTING（nat）
+   └─ KUBE-SERVICES 命中 -d 192.168.0.11 --dport 53
+        └─ KUBE-SVC-XXXX 按概率选 SEP
+             └─ KUBE-SEP-AAAA：DNAT → 10.104.41.223:53
+   │
+   ▼
+路由：目标已变成 10.104.41.223（可能在别的节点）
+   │  同节点 → veth；跨节点 → 路由 / 隧道
+   ▼
+目标 Pod 收到包（源地址可能是 Pod A，也可能被 MASQUERADE 成节点 IP）
+   │
+   ▼
+回包：conntrack 反向转换（把 10.104.41.223:53 还原成 192.168.0.11:53）
+```
+
+##### 和 IPVS 的观察方式对照
+
+| 想看的 | IPVS 模式 | iptables 模式 |
+| --- | --- | --- |
+| 表在哪 | `ipvsadm -Ln` / `/proc/net/ip_vs` | `iptables-save -t nat` |
+| VIP 在哪 | `kube-ipvs0` 上 | 不在任何网卡上 |
+| 选后端 | `sh` 等算法 | `statistic` 概率 |
+| 无后端时 | VS 无 RS → 丢包 → **超时** | 规则 `REJECT` → **connection refused** |
+| 每后端计数 | `ipvsadm -Ln` 的 ActiveConn | `iptables -t nat -L KUBE-SVC-xxxx -n -v` 的 pkts/bytes |
+| 连接跟踪 | conntrack | conntrack |
+| 规模 | 哈希查找，接近 O(1) | 链式匹配，服务多时变长 |
+
+> 在**本集群**（IPVS 模式）里 `iptables-save -t nat | grep 192.168.0.11` 是**看不到 DNAT 规则**的——只有 masquerade / NodePort 的辅助规则。别拿它当 IPVS 的替代。
+
+##### 怎么验证（若真是 iptables 模式）
+
+```bash
+iptables-save -t nat | grep -n 'kube-dns'             # 规则里带 Service 名注释
+iptables-save -t nat | grep -A6 'KUBE-SVC-'           # 某个 Service 的整条链
+iptables -t nat -L KUBE-SERVICES -n -v --line-numbers # 每条规则的命中计数
+iptables -t nat -L KUBE-SVC-xxxx -n -v                # 后端分布
+conntrack -L | grep 192.168.0.11                      # DNAT 后的连接
+```
+
+> 如果是 nft 后端（Ubuntu 24.04 常见），`iptables-save` 通常仍可用（走 iptables-nft 兼容层）；也可以 `nft list ruleset` 看同一批规则。
 
 ### 6.5 `sh` 调度器意味着什么
 
@@ -1669,7 +1799,34 @@ redis                                # 只在同一个命名空间内有效：1 
 
 ### 7.5 Pod 里的 `/etc/resolv.conf` 从哪来
 
-由 kubelet 根据 `dnsPolicy` 生成（或者由 CRI 直接挂载节点文件）。完整的规则、`hostNetwork` 的退化、以及本集群各组件的实际结果，见 **4.4 节**。这里只记结论：
+由 kubelet 根据 `dnsPolicy` 生成（或者由 CRI 直接挂载节点文件）。完整的规则、`hostNetwork` 的退化、以及本集群各组件的实际结果，见 **4.4 节**。
+
+先解释一个容易含糊的值：**`--cluster-dns` 是 kubelet 的启动参数**（配置文件里叫 `clusterDNS`），值是**一个或多个 IP**，不是域名。它决定 `ClusterFirst` Pod 的 `nameserver` 写什么：
+
+- **没装 NodeLocal**：写 `kube-dns` Service 的 **ClusterIP（VIP）**；
+- **装了 NodeLocal**：写 **NodeLocal 的本地监听 IP**（社区常用 `169.254.20.10`；本集群证据里是 `192.168.0.10`），它**不是** Service VIP。
+
+配合 `--cluster-domain`（默认 `cluster.local`），两者一起构成 Pod 的 `search` 后缀。所以 `<kubelet --cluster-dns>` 更准确的说法是「**kubelet 配置的集群 DNS 入口地址**」——可能是 Service VIP，也可能是本地缓存 IP。
+
+```bash
+# 节点上确认 kubelet 配了什么
+ps -ef | grep kubelet | grep -o -- '--cluster-dns=[^ ]*'
+cat /var/lib/kubelet/config.yaml | grep -A2 clusterDNS
+cat /var/lib/kubelet/kubeadm-flags.env 2>/dev/null | tr ' ' '\n' | grep cluster-dns
+
+# 和 Service VIP 对比
+kubectl get svc -n kube-system kube-dns -o jsonpath='{.spec.clusterIP}{"\n"}'
+```
+
+> 注意：`--cluster-dns` 是**每节点**的配置，不同节点组可能不同（比如迁移期间一部分节点还指向旧 VIP）。这种“节点间配置不一致”会造成“同样的 Pod 在不同节点解析行为不一样”，排障时要先对齐。
+
+它是 kubelet **启动时读取的静态配置**（flag 或配置文件里的 `clusterDNS`），**不热更新**：
+
+- 改完要重启 kubelet 才生效；
+- 而且**只影响之后新建的 Pod**——已运行 Pod 的 `/etc/resolv.conf` 是在创建 sandbox 时写好的，不会因为 kubelet 重启而自动改，要等 Pod 重建（或重建 sandbox）；
+- 托管节点（如 EKS 托管节点组）通常不让你直接改 kubelet 配置，要通过 bootstrap 模板 / NodeLocal DNS add-on 来调整。
+
+这里只记结论：
 
 - 普通 Pod + `ClusterFirst` → `nameserver <kubelet --cluster-dns>`、`search <ns>.svc.<domain> svc.<domain> <domain>`、`options ndots:5`；
 - `hostNetwork: true` + `ClusterFirst` → **实际按 `Default`**，用节点文件；
@@ -1862,6 +2019,50 @@ Pod 查 DNS → 192.168.0.10:53（本机 hostNetwork 监听）
 2. 监听在 kubelet 配置的那个 IP 上（本集群是 `192.168.0.10`）；
 3. 未命中时自己再转发给 `kube-dns`（`192.168.0.11`）。
 
+#### 它怎么让 `.10` 变成“本机地址”
+
+`ip addr` 里那行是关键：
+
+```text
+inet 192.168.0.10/32 scope global nodelocaldns
+```
+
+NodeLocal 启动时会创建一张 **dummy 网卡 `nodelocaldns`**，把 `-localip` 以 `/32` 挂上去。于是内核的本地路由表里出现：
+
+```text
+local 192.168.0.10 dev nodelocaldns table local
+```
+
+这带来两个效果：
+
+1. **任何去 `.10` 的包都会被「本地投递」**，而不是按默认路由发到网关；
+2. 而本机唯一监听 `.10:53` 的，就是 hostNetwork 的 NodeLocal。
+
+所以“强制走 NodeLocal”靠的不是 iptables DNAT，而是**地址归属**：节点“拥有”这个 IP，包自然进本机协议栈；NodeLocal 只是占住了这个 IP 的 53 端口。
+
+```text
+Pod（resolv.conf: nameserver 192.168.0.10）
+  → 192.168.0.10:53
+  → 节点路由：local（nodelocaldns）
+  → LOCAL_IN（.10:53 没有 IPVS VS）
+  → NodeLocal 的 socket
+```
+
+验证：
+
+```bash
+ip addr show nodelocaldns
+ip route get 192.168.0.10         # local 192.168.0.10 ...（dev 可能是 lo，也可能是 nodelocaldns）
+ss -lntup | grep 192.168.0.10:53  # node-cache 进程
+ipvsadm -Ln -t 192.168.0.10:53    # 应该没有 VS
+```
+
+> dummy 网卡显示 `state DOWN` / `qdisc noop` 是正常的——它没有真实链路，不需要 up，地址照样进本地路由表。`ip route get` 里 `dev lo` 也不影响：类型是 `local` 就代表本地投递。
+>
+> 这需要 `NET_ADMIN`（创建 dummy + 加地址），正是 DS 里 `capabilities: add: [NET_ADMIN]` 的用途。`kube-ipvs0` 是同一个套路的另一个例子——都是「dummy 网卡 + /32 地址」，只是一个给 IPVS VIP 用，一个给本地 DNS 用。
+>
+> 风险：如果以后有人创建了 `192.168.0.10:53` 的 Service，IPVS 的 VS 会在包到达 NodeLocal 的 socket 之前先接走——所以这个地址要“专属”。
+
 > **`nameserver` 只是一个「入口 IP」，不一定是 CoreDNS 本身。** 本集群的链条是：
 >
 > ```text
@@ -1873,6 +2074,37 @@ Pod 查 DNS → 192.168.0.10:53（本机 hostNetwork 监听）
 > 所以在 Pod 里看到 `nameserver 192.168.0.10`，不代表「DNS 就是 CoreDNS」——第一跳是缓存，第二跳才是 Service。节点上或 hostNetwork Pod 里则是节点 DNS，连 `cluster.local` 都不认识（见 4.4）。
 >
 > **[待验证] 最关键的一跳**：`kubelet --cluster-dns` 到底是不是 `192.168.0.10`？本次没有读取 kubelet 配置，也没有读 Pod 的实际 `/etc/resolv.conf`。报告的「第一跳还需 Pod 的实际 DNS 配置才能完全闭环」说的就是这个。
+
+**要完整证明这条链，至少要凑齐 5 组证据**（缺一组就只能算“配置推断”）：
+
+| # | 证据 | 证明什么 |
+| --- | --- | --- |
+| 1 | 节点 kubelet 的 `clusterDNS`（或一个 Pod 的 `/etc/resolv.conf`） | 第一跳确实是 `.10` |
+| 2 | NodeLocal 容器内**最终**的 `/etc/Corefile` | 占位符替换后 `bind` 与 `forward` 的真实值 |
+| 3 | `kube-dns` 与 `node-local-dns` 两个 Service 的 YAML + Endpoints | 谁有 VIP、VIP 是谁、后端是 Pod IP 还是节点 IP |
+| 4 | Service 的 `metadata.creationTimestamp`，或 apiserver 审计日志 | 证明“VIP 从 .10 迁到 .11”的先后顺序 |
+| 5 | 实测：`dig @.10`、`dig @.11`、`dig @.10 <外部域名>` + NodeLocal 9253 指标 | 证明缓存/转发真的按设计工作 |
+
+> **一个关键事实**：`Service.spec.clusterIP` 是**不可变**的，所以“把 VIP 从 .10 改成 .11”在 Kubernetes 里只能是**删除后重建**。因此 `creationTimestamp` 会变，审计日志里能看到 `DELETE` + `CREATE`——这是证明迁移过程最直接的证据，比任何配置文本都硬。
+
+**同址判断**：如果 `.10` 同时出现在 `kube-ipvs0` 和 NodeLocal 的 bind 上，先判断它属于哪一类：
+
+```bash
+ip addr show | grep 192.168.0.10      # 地址挂在 kube-ipvs0 上，还是 lo/dummy 上？
+ip route get 192.168.0.10             # 结果是 local，还是走网关？
+ipvsadm -Ln -t 192.168.0.10:53        # 有没有 virtual service
+kubectl get svc -A -o wide | grep -w 192.168.0.10
+```
+
+- **挂在 `kube-ipvs0` + 有 VS** → 它是 Service VIP，包会在 `LOCAL_IN` 被 IPVS 接走；
+- **只在 `lo`/dummy 上、没有 VS** → 它只是本地地址，包直接进 NodeLocal 的 socket。
+
+> **2026-11-23 实测（节点 `10.188.69.12` 的 `/proc/net/ip_vs`，已解码）**：
+>
+> - `192.168.0.11:53`（TCP/UDP）→ 5 个 CoreDNS Pod；`192.168.0.11:9153` → 同一组；
+> - `192.168.162.44:53` → 同一组 5 个（`kube-dns-upstream`）；
+> - **没有 `192.168.0.10:53` 的 VS**；`.10` 只出现在 NodePort（`30080`/`32073`/`32141`）→ 说明 `.10` 是本地地址、没有 Service 抢 53，查询直接进本机 NodeLocal；
+> - 另外还有 `192.168.170.105:53 → 2 个 Pod:5353`、`192.168.230.47:53 → 2 个 Pod:53`、`192.168.150.92:53 → 7 个节点 IP:5353`——**53 端口不等于 kube-dns**，集群里可能还有别的 DNS 服务，别一看到 53 就当成 CoreDNS。
 
 ### 9.3 本集群的配置逐项读
 
@@ -1972,6 +2204,10 @@ ip6.arpa:53     { ... }                  # IPv6 反查
 >
 > 这正好是一个教学点：**ConfigMap 里的文本 ≠ 运行时生效的配置**。DNS 排障最后一定要 `exec` 进去看最终文件。
 
+按上游语义，`__PILLAR__DNS__SERVER__` 会替换成 **kube-dns Service IP**，所以最终 `bind` 很可能是 `192.168.0.10 192.168.0.11`（本地 IP + CoreDNS VIP 都监听）；`__PILLAR__UPSTREAM__SERVERS__` 在 `-upstreamsvc` 模式下替换成 `kube-dns-upstream` 的 ClusterIP（本集群是 `192.168.162.44`）。也就是说，**集群域走 `.11`（TCP），外部域走 `.162.44`（UDP）**，两条上游分开。
+
+还有一层容易忽略的漂移：DS 把 ConfigMap 挂成 **`/etc/coredns/Corefile.base`**，node-cache **启动时**才生成 `/etc/Corefile`。改 ConfigMap 只会更新 `Corefile.base`，**不会重新生成** `/etc/Corefile`；要让新规则生效，必须重建 Pod。加上 `updateStrategy: OnDelete`，不同节点上的 NodeLocal 可能正跑着不同版本的转发目标——排障时要挑几个节点分别 `exec cat /etc/Corefile` 对比。
+
 ### 9.5 为什么还要一个 `kube-dns-upstream`
 
 `kube-dns`（192.168.0.11）和 `kube-dns-upstream`（192.168.162.44）**选的是同一组 5 个 CoreDNS Pod**（[证据]：两个 Endpoints 的后端地址完全一致），区别只是 VIP 不同。
@@ -2014,19 +2250,33 @@ updateStrategy:
   type: OnDelete
 ```
 
-`OnDelete` 意味着：**改了 DaemonSet 模板，不会自动重建 Pod**，必须手动删。所以：
+**这个 19/247 是“有意为之”，不是意外漂移。** 背景（维护者说明）：
 
-- 19 个 Pod 用了新配置，**228 个还在用旧配置**；
-- 如果这次改动是 DNS 相关的（比如换上游、改缓存），**大部分节点其实没生效**；
-- 这也是一个通用教训：**「我改过 ConfigMap 了」≠「所有节点都生效了」**。
+- 早期 NodeLocal 用的是外部镜像；平台要求把外部镜像下载、补签名、上传内部 harbor；
+- 为了不在同一时刻重启 247 个节点的 DNS 缓存（会造成大面积解析抖动），采用“渐进替换”：
+  - 改 DS 模板的 `image` 为内部 harbor；
+  - `imagePullPolicy: Always`：每次 Pod 重建都重新拉取，确保拿到内部镜像；
+  - `updateStrategy: OnDelete`：不自动滚动，只有 Pod 被删除/重建时才用新模板。
 
-排查时要同时看：
+于是“老 Pod 继续跑，意外死掉的 Pod 重建时换新镜像”，19/247 就是迁移中途的状态。
+
+**但有三个边界必须注意**：
+
+1. **容器崩溃重启 ≠ Pod 重建。** 同一个 Pod 里的容器挂了，kubelet 只是在**原 Pod** 里重启容器，Pod spec 不变，用的还是旧镜像（可能还是旧 registry）。只有 Pod 被删除/驱逐/节点重启后由 DS 重建，才会用新模板。
+2. **旧 Pod 可能还指向外部 registry。** 如果旧 Pod 的 `imagePullPolicy` 是 `Always`，而外部 registry 已经不可达，容器崩溃后重启会 `ImagePullBackOff`——这个节点的 DNS 缓存就起不来了。迁移完成前要保证旧 registry 可达，或者主动把旧 Pod 删掉。
+3. **`updatedNumberScheduled` 只说明模板匹配，不说明镜像 digest。** 要确认迁移是否完成，得看每个 Pod 的 `image` / `imageID`：
 
 ```bash
-kubectl get ds -n kube-system node-local-dns -o wide
-kubectl get pods -n kube-system -l k8s-app=node-local-dns -o wide | head
-# 对比 Pod 的 creationTimestamp 和 DS 的模板更新时间
+kubectl -n kube-system get pods -l k8s-app=node-local-dns \
+  -o jsonpath='{range .items[*]}{.status.containerStatuses[0].image}{"\n"}{end}' | sort | uniq -c
+
+kubectl -n kube-system get pods -l k8s-app=node-local-dns \
+  -o jsonpath='{range .items[*]}{.spec.nodeName}{"\t"}{.status.containerStatuses[0].imageID}{"\n"}{end}' | sort | head
 ```
+
+**另外**：`OnDelete` 只影响“镜像/模板”的推进；如果同时改过 ConfigMap（Corefile），Pod 重建时也会重新生成 `/etc/Corefile`。所以“意外死掉”的 Pod 可能**同时**换镜像和换转发目标——变更时要意识到这一点。
+
+**建议**：给这次迁移设一个完成标准（例如 2 周内全部使用内部镜像；或按 10%/50%/100% 主动分批删 Pod），不要停在 19/247 不动；同时保留旧镜像/旧 registry 直到全部完成，并准备回滚（改回 image + 删 Pod）。
 
 ### 9.8 NodeLocal 这层的故障画像
 
@@ -2219,9 +2469,9 @@ nsenter --net=/run/netns/<ns> ip route
 | # | 观察 | 影响 | 怎么验证 |
 | --- | --- | --- | --- |
 | 1 | `kube-proxy` / `node-local-dns` / `anchor-minion` 都是 **245/247** | 2 个节点上节点级网络组件未 Ready | `kubectl get nodes` 找 NotReady；`kubectl get pod -A -o wide \| grep <node>` |
-| 2 | `node-local-dns` **updatedNumberScheduled 19/247**，策略 `OnDelete` | 228 个节点的 DNS 配置可能是旧的，改配置不会自动全量生效 | 对比 Pod 创建时间与 DS 模板时间 |
+| 2 | `node-local-dns` **updatedNumberScheduled 19/247**，策略 `OnDelete` | 这是外部镜像迁移的**有意渐进**状态；若长期不推进，部分节点仍跑旧镜像/旧 registry，容器崩溃重启有拉取失败风险 | 统计 Pod 的 `image`/`imageID`；对比 creationTimestamp |
 | 3 | CoreDNS **1.7.0** | 不支持 EndpointSlice（1.8.0 起）；老版本，升级前要评估 | `kubectl get deploy -n kube-system coredns -o jsonpath='{.spec.template.spec.containers[0].image}'` |
-| 4 | NodeLocal IP `192.168.0.10` **落在 Service CIDR `192.168.0.0/16` 内**（上游惯例用 link-local `169.254.20.10`，正是为了避开这类冲突） | 若 apiserver 把该地址分配给某个 Service，会冲突 | `kubectl get svc -A -o wide \| grep 192.168.0.10`（本次 51 个 ClusterIP 中未见） |
+| 4 | NodeLocal IP `192.168.0.10` **落在 Service CIDR `192.168.0.0/16` 内**（上游惯例用 link-local `169.254.20.10`，正是为了避开这类冲突） | 若分配给一个**暴露 53 端口的 Service**，IPVS 会抢在 NodeLocal 前，导致 DNS 故障；其他端口也会造成地址双占 | `kubectl get svc -A -o wide \| grep 192.168.0.10`（本次 51 个 ClusterIP 中未见） |
 | 5 | `kube-dns-upstream`(192.168.162.44) 与 NodeLocal Corefile 里的 `192.168.0.11` 不一致 | 文档/配置漂移，链路图不能只凭参数名画 | 进 NodeLocal 容器 `cat /etc/Corefile` |
 | 6 | NodeLocal Corefile 里 `__PILLAR__DNS__SERVER__` **未解析** | 最终 bind 的地址取决于运行时替换 | 同上 |
 | 7 | kube-proxy 的 `clusterCIDR: 172.16.0.0/12` 位于 `clientConnection` 下 | 不能据此推断 Pod CIDR；字段是否被忽略需看启动日志 | kube-proxy 日志（本次未读） |
@@ -2229,6 +2479,12 @@ nsenter --net=/run/netns/<ns> ip route
 | 9 | IPVS 全局 `sh` 调度 | 负载可能不均；扩缩容会重映射 | 看 `ipvsadm -Ln` 的 ActiveConn 分布 |
 | 10 | 没有 DNS 实测、没有 resolv.conf、没有 iptables/IPVS 规则 | 所有「解析链路」结论都有边界 | 按第 10 节逐跳验证 |
 | 11 | `anchor-ipam-shim` 只有 2 副本，且假设走 ClusterIP + `sh` 调度 | 若在 Pod 创建关键路径上，负载可能偏斜、抖动会影响新建 Pod | 看 shim 的指标/日志与 Endpoints |
+
+> **第 4 条的补充**：真正触发 DNS 故障的是“新 Service 拿到 `.10` **并且暴露 53 端口**”；只占其他端口时 DNS 不受影响，但仍是地址双占（kube-proxy 想把 `.10` 加到 `kube-ipvs0` 时会和 `nodelocaldns` 上的地址冲突）。防护优先级：
+>
+> 1. **最佳**：把 NodeLocal 的 `-localip` 移到 Service CIDR 之外（上游用 `169.254.20.10`），同时改 kubelet `--cluster-dns`、Corefile 的 `bind`，重建 Pod；
+> 2. **次优**：用一个显式 `clusterIP: 192.168.0.10` 的占位 Service 把它“占住”（端口别用 53），代价是多一个 VS 要维护；
+> 3. **兜底**：定时检查 `kubectl get svc -A -o wide | grep -w 192.168.0.10`，一旦出现就告警。
 
 ---
 

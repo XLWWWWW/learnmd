@@ -1,0 +1,11 @@
+# command: cat /proc/net/ip_vs | grep C0A8000A
+# node: 10.188.69.12
+# date: 2026-11-23
+# decoded: C0A8000A = 192.168.0.10
+#   7D49 = 32073 (NodePort, 0 RS)
+#   7580 = 30080 (NodePort, 1 RS -> 10.212.25.53:8080)
+#   7D8D = 32141 (NodePort, 0 RS)
+# 关键：没有 0035 (53) —— 没有 Service 抢占 .10:53
+TCP C0A8000A:7D49 sh
+TCP C0A8000A:7580 sh
+TCP C0A8000A:7D8D sh

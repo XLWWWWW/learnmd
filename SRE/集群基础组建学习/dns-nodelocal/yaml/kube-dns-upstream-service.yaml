@@ -1,0 +1,41 @@
+# source: evidence/services.yaml
+# collected: 2026-10-19T15:07~15:15 +08:00 (cls-94kdwxfj, kubectl get)
+# note: metadata/status kept as captured; no secrets read
+
+- apiVersion: v1
+  kind: Service
+  metadata:
+    annotations: {}
+    creationTimestamp: '2023-01-07T22:30:47Z'
+    labels:
+      addonmanager.kubernetes.io/mode: Reconcile
+      k8s-app: kube-dns
+      kubernetes.io/cluster-service: 'true'
+      kubernetes.io/name: KubeDNSUpstream
+    name: kube-dns-upstream
+    namespace: kube-system
+    resourceVersion: '59782036'
+    uid: df7df2fd-7e51-411f-8a52-070144bfb458
+  spec:
+    clusterIP: 192.168.162.44
+    clusterIPs:
+    - 192.168.162.44
+    internalTrafficPolicy: Cluster
+    ipFamilies:
+    - IPv4
+    ipFamilyPolicy: SingleStack
+    ports:
+    - name: dns
+      port: 53
+      protocol: UDP
+      targetPort: 53
+    - name: dns-tcp
+      port: 53
+      protocol: TCP
+      targetPort: 53
+    selector:
+      k8s-app: kube-dns
+    sessionAffinity: None
+    type: ClusterIP
+  status:
+    loadBalancer: {}

@@ -1,0 +1,71 @@
+# source: evidence/dns-endpoints.yaml
+# collected: 2026-10-19T15:07~15:15 +08:00 (cls-94kdwxfj, kubectl get)
+# note: metadata/status kept as captured; no secrets read
+
+- apiVersion: v1
+  kind: Endpoints
+  metadata:
+    annotations:
+      endpoints.kubernetes.io/last-change-trigger-time: '2026-09-22T09:54:36Z'
+    creationTimestamp: '2023-01-07T22:34:54Z'
+    labels:
+      app.kubernetes.io/instance: coredns-cls-94kdwxfj
+      k8s-app: kube-dns
+      kubernetes.io/cluster-service: 'true'
+      kubernetes.io/name: KubeDNS
+    name: kube-dns
+    namespace: kube-system
+    resourceVersion: '7347286406'
+    uid: aa52437f-b582-469b-836c-a55e18522dfa
+  subsets:
+  - addresses:
+    - ip: 10.104.41.223
+      nodeName: 10-188-34-219.cls-94kdwxfj.ecp.shopeemobile.com
+      targetRef:
+        kind: Pod
+        name: coredns-96f555fc4-9sv44
+        namespace: kube-system
+        resourceVersion: '7347264613'
+        uid: 5b6f3faf-6ead-4b62-aaa2-e5da640ec262
+    - ip: 10.104.74.170
+      nodeName: 10-188-25-155.cls-94kdwxfj.ecp.shopeemobile.com
+      targetRef:
+        kind: Pod
+        name: coredns-96f555fc4-4n5vw
+        namespace: kube-system
+        resourceVersion: '7347256733'
+        uid: 6e65089e-30af-47c6-9c40-a788174852f3
+    - ip: 10.193.181.174
+      nodeName: 10-188-106-129.cls-94kdwxfj.ecp.shopeemobile.com
+      targetRef:
+        kind: Pod
+        name: coredns-96f555fc4-nrp6m
+        namespace: kube-system
+        resourceVersion: '7347286405'
+        uid: e4db23ed-97a5-4c9a-a096-2bc7ca41d78b
+    - ip: 10.212.142.101
+      nodeName: 10-188-113-69.cls-94kdwxfj.ecp.shopeemobile.com
+      targetRef:
+        kind: Pod
+        name: coredns-96f555fc4-tvpp7
+        namespace: kube-system
+        resourceVersion: '3993522437'
+        uid: 54a5d13e-f881-4623-8c38-1d90b6698d89
+    - ip: 10.212.25.222
+      nodeName: 10-188-36-210.cls-94kdwxfj.ecp.shopeemobile.com
+      targetRef:
+        kind: Pod
+        name: coredns-96f555fc4-qsmb7
+        namespace: kube-system
+        resourceVersion: '3990934879'
+        uid: 789d997e-61dc-49f2-a79c-674fcf48106c
+    ports:
+    - name: dns-tcp
+      port: 53
+      protocol: TCP
+    - name: dns
+      port: 53
+      protocol: UDP
+    - name: metrics
+      port: 9153
+      protocol: TCP

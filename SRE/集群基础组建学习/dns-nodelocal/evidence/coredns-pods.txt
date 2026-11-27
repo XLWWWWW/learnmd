@@ -1,0 +1,10 @@
+# coredns pods (snapshot)
+# source: evidence/pods-summary.txt (2026-10-19)
+# columns: NAMESPACE NAME NODE OWNER STATUS READY RESTARTS IMAGE
+# count: 5
+
+kube-system                 coredns-96f555fc4-4n5vw                                      10-188-25-155.cls-94kdwxfj.ecp.shopeemobile.com    ReplicaSet        Running     true             <none>   harbor.shopeemobile.com/devops-sz/k8s.gcr.io/coredns:1.7.0
+kube-system                 coredns-96f555fc4-9sv44                                      10-188-34-219.cls-94kdwxfj.ecp.shopeemobile.com    ReplicaSet        Running     true             <none>   harbor.shopeemobile.com/devops-sz/k8s.gcr.io/coredns:1.7.0
+kube-system                 coredns-96f555fc4-nrp6m                                      10-188-106-129.cls-94kdwxfj.ecp.shopeemobile.com   ReplicaSet        Running     true             <none>   harbor.shopeemobile.com/devops-sz/k8s.gcr.io/coredns:1.7.0
+kube-system                 coredns-96f555fc4-qsmb7                                      10-188-36-210.cls-94kdwxfj.ecp.shopeemobile.com    ReplicaSet        Running     true             <none>   harbor.shopeemobile.com/devops-sz/k8s.gcr.io/coredns:1.7.0
+kube-system                 coredns-96f555fc4-tvpp7                                      10-188-113-69.cls-94kdwxfj.ecp.shopeemobile.com    ReplicaSet        Running     true             <none>   harbor.shopeemobile.com/devops-sz/k8s.gcr.io/coredns:1.7.0

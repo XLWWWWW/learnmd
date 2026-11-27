@@ -1,0 +1,1057 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>cls-94kdwxfj 集群 DNS / NodeLocal 现状说明</title>
+<style>
+:root{--ink:#183047;--muted:#597083;--line:#d9e4ed;--blue:#16658d;--pale:#edf7fc;--bg:#f4f7fa}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:18px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.85 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft Yahei",sans-serif}
+main{max-width:1180px;margin:0 auto;padding:28px 22px 80px}
+h1{font-size:30px;line-height:1.35;margin:8px 0 14px}
+h2{font-size:24px;line-height:1.45;margin:42px 0 14px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+h3{font-size:19px;margin:30px 0 10px}
+h4{font-size:17px;margin:22px 0 8px}
+p{margin:12px 0}
+ul,ol{margin:10px 0 10px 24px;padding:0}
+li{margin:5px 0}
+a{color:var(--blue);text-decoration:none}
+a:hover{text-decoration:underline}
+code{font:13px/1.7 ui-monospace,SFMono-Regular,Menlo,monospace;background:#e9f1f6;padding:2px 5px;border-radius:4px;overflow-wrap:anywhere}
+pre{background:#102b3e;color:#e1eef5;border-radius:10px;padding:16px;overflow:auto;line-height:1.65}
+pre code{background:none;color:inherit;padding:0;font-size:12.5px}
+table{border-collapse:collapse;width:100%;font-size:14px;margin:16px 0;background:#fff}
+th{background:#edf4f8;text-align:left;font-size:13px}
+th,td{padding:10px 12px;border:1px solid var(--line);vertical-align:top}
+td:first-child{font-weight:600}
+blockquote{margin:16px 0;padding:10px 16px;border-left:4px solid #4d97b5;background:#f0f7fb;border-radius:0 8px 8px 0;color:#294b61}
+blockquote p{margin:6px 0}
+hr{border:0;border-top:1px solid var(--line);margin:30px 0}
+.toc{background:#fff;border:1px solid var(--line);border-radius:12px;padding:16px 20px;margin:18px 0 26px}
+.toc b{display:block;margin-bottom:8px}
+.toc a{display:block;padding:3px 0;color:var(--muted)}
+.toc a.lvl3{padding-left:18px;font-size:14px}
+.note{background:#fff6e8;border:1px solid #f0d3a8;border-radius:10px;padding:14px 18px;margin:16px 0}
+.meta{color:var(--muted);font-size:13px}
+</style>
+</head>
+<body>
+<main>
+<div class="note">
+本页由 <a href="README.md">README.md</a> 生成（源码为准）。
+如果当前预览器里相对链接不可点，请用浏览器直接打开本文件，或在 VS Code / Typora / GitHub 中打开 README.md。
+原始材料：<a href="sources/README.md">sources/</a>；整理后的证据：<a href="evidence/README.md">evidence/</a>；YAML：<a href="yaml/README.md">yaml/</a>。
+</div>
+<nav class="toc"><b>目录</b>
+<a class="lvl2" href="#0-30-秒结论">0. 30 秒结论</a>
+<a class="lvl2" href="#1-架构与数据流">1. 架构与数据流</a>
+<a class="lvl2" href="#2-组件清单">2. 组件清单</a>
+<a class="lvl2" href="#3-地址与端口">3. 地址与端口</a>
+<a class="lvl2" href="#4-关键机制-为什么这套能工作">4. 关键机制：为什么这套能工作</a>
+<a class="lvl3" href="#4-1-客户端-kubelet-cluster-dns">4.1 客户端：kubelet --cluster-dns</a>
+<a class="lvl3" href="#4-2-服务端-dummy-网卡-nodelocaldns">4.2 服务端：dummy 网卡 nodelocaldns</a>
+<a class="lvl3" href="#4-3-corefile-的四个-zone">4.3 Corefile 的四个 zone</a>
+<a class="lvl3" href="#4-4-占位符-模板-运行时">4.4 占位符：模板 ≠ 运行时</a>
+<a class="lvl3" href="#4-5-为什么外部域名用-kube-dns-upstream">4.5 为什么外部域名用 kube-dns-upstream</a>
+<a class="lvl3" href="#4-6-为什么-10-53-没有-ipvs-vs">4.6 为什么 .10:53 没有 IPVS VS</a>
+<a class="lvl2" href="#5-配置逐项">5. 配置逐项</a>
+<a class="lvl3" href="#5-1-node-local-dns-daemonset">5.1 node-local-dns DaemonSet</a>
+<a class="lvl3" href="#5-2-kube-dns-service-与-endpoints">5.2 kube-dns Service 与 Endpoints</a>
+<a class="lvl3" href="#5-3-kube-dns-upstream-service">5.3 kube-dns-upstream Service</a>
+<a class="lvl3" href="#5-4-node-local-dns-service">5.4 node-local-dns Service</a>
+<a class="lvl3" href="#5-5-coredns-deployment">5.5 CoreDNS Deployment</a>
+<a class="lvl3" href="#5-6-kube-proxy-与-dns-相关的部分">5.6 kube-proxy（与 DNS 相关的部分）</a>
+<a class="lvl3" href="#5-7-为什么是-ondelete-imagepullpolicy-always">5.7 为什么是 OnDelete + imagePullPolicy: Always</a>
+<a class="lvl2" href="#6-迁移时间线-从-10-到-11">6. 迁移时间线：从 .10 到 .11</a>
+<a class="lvl3" href="#6-1-维护者描述-确认">6.1 维护者描述（[确认]）</a>
+<a class="lvl3" href="#6-2-快照里能对上的时间线-快照">6.2 快照里能对上的时间线（[快照]）</a>
+<a class="lvl3" href="#6-3-证据边界">6.3 证据边界</a>
+<a class="lvl2" href="#7-实测记录-2026-11-23-节点-10-188-69-12">7. 实测记录（2026-11-23，节点 10.188.69.12）</a>
+<a class="lvl3" href="#7-1-本地地址与监听">7.1 本地地址与监听</a>
+<a class="lvl3" href="#7-2-dns-相关的-vs">7.2 DNS 相关的 VS</a>
+<a class="lvl3" href="#7-3-10-在-ipvs-里的项">7.3 .10 在 IPVS 里的项</a>
+<a class="lvl3" href="#7-4-其他值得注意的项">7.4 其他值得注意的项</a>
+<a class="lvl2" href="#8-风险与边界">8. 风险与边界</a>
+<a class="lvl3" href="#8-1-10-落在-service-cidr-内-最高优先级">8.1 .10 落在 Service CIDR 内（最高优先级）</a>
+<a class="lvl3" href="#8-2-configmap-与运行时-corefile-漂移">8.2 ConfigMap 与运行时 Corefile 漂移</a>
+<a class="lvl3" href="#8-3-占位符未解析">8.3 占位符未解析</a>
+<a class="lvl3" href="#8-4-第一跳未验证">8.4 第一跳未验证</a>
+<a class="lvl3" href="#8-5-53-端口-kube-dns">8.5 53 端口 ≠ kube-dns</a>
+<a class="lvl3" href="#8-6-缓存效果未测量">8.6 缓存效果未测量</a>
+<a class="lvl2" href="#9-运维手册">9. 运维手册</a>
+<a class="lvl3" href="#9-1-验证解析链">9.1 验证解析链</a>
+<a class="lvl3" href="#9-2-判断-10-的身份">9.2 判断 .10 的身份</a>
+<a class="lvl3" href="#9-3-看-ipvs-没有-ipvsadm-时">9.3 看 IPVS（没有 ipvsadm 时）</a>
+<a class="lvl3" href="#9-4-修改-localip-upstream-高风险">9.4 修改 localip / upstream（高风险）</a>
+<a class="lvl3" href="#9-5-coredns-升级注意">9.5 CoreDNS 升级注意</a>
+<a class="lvl3" href="#9-6-回滚思路">9.6 回滚思路</a>
+<a class="lvl2" href="#10-待验证-待办">10. 待验证 / 待办</a>
+<a class="lvl2" href="#11-文件索引">11. 文件索引</a>
+<a class="lvl3" href="#原始材料-sources">原始材料（sources/）</a>
+<a class="lvl3" href="#yaml-从-10-19-快照抽取">YAML（从 10-19 快照抽取）</a>
+<a class="lvl3" href="#证据-11-23-实测">证据（11-23 实测）</a>
+<a class="lvl3" href="#工具">工具</a>
+<a class="lvl3" href="#相关文档">相关文档</a>
+<a class="lvl2" href="#12-术语">12. 术语</a>
+<a class="lvl2" href="#附-同步到-git-前的检查">附：同步到 git 前的检查</a>
+</nav>
+<h1>cls-94kdwxfj 集群 DNS / NodeLocal 现状说明</h1>
+<blockquote>
+<p><strong>版本</strong>：2026-11-23
+<strong>范围</strong>：<code>kube-system</code> 里的 CoreDNS、NodeLocal DNS、<code>kube-dns</code> / <code>kube-dns-upstream</code> / <code>node-local-dns</code> 三个 Service，以及 kubelet 的 <code>clusterDNS</code> 配置。
+<strong>数据来源</strong>：</p>
+<ul>
+<li><strong>10-19 快照</strong>（<code>[快照]</code>）：<code>../evidence/</code> 里的 <code>kubectl get</code> YAML，采集于 2026-10-19；</li>
+<li><strong>11-23 实测</strong>（<code>[实测]</code>）：节点 <code>10.188.69.12</code> 的 <code>ip addr</code>、<code>ip route get</code>、<code>ss</code>、<code>/proc/net/ip_vs</code>；</li>
+<li><strong>对话确认</strong>（<code>[确认]</code>）：集群维护者提供的迁移背景与 Service 排查结果。</li>
+</ul>
+<p><strong>标记约定</strong>：<code>[快照]</code> 是 10-19 的配置事实；<code>[实测]</code> 是 11-23 的运行状态；<code>[推断]</code> 是配置/原理推导；<code>[待验证]</code> 是还没采到的证据。</p>
+<p>相关文档：<a href="../%E7%BD%91%E7%BB%9C%E4%B8%8EDNS.md" target="_blank" rel="noopener">网络与DNS.md</a>（通用原理与排障）、<a href="../report.html" target="_blank" rel="noopener">report.html</a>（10-19 全量快照）。</p>
+<p><strong>阅读方式</strong>：如果当前预览器里相对链接点不动，请用浏览器打开 <a href="index.html" target="_blank" rel="noopener"><code>index.html</code></a>，或在 VS Code / Typora / GitHub 中打开本文件；原始粘贴在 <a href="sources/README.md" target="_blank" rel="noopener"><code>sources/</code></a>，整理后的证据在 <a href="evidence/README.md" target="_blank" rel="noopener"><code>evidence/</code></a>，YAML 在 <a href="yaml/README.md" target="_blank" rel="noopener"><code>yaml/</code></a>。</p>
+</blockquote>
+<hr />
+<h2 id="0-30-秒结论">0. 30 秒结论</h2>
+<ol>
+<li>Pod 的 <code>nameserver</code> 是 <strong><code>192.168.0.10</code></strong>（<code>[确认]</code> + <code>[推断]</code>，kubelet <code>--cluster-dns</code> 指向它；<code>[待验证]</code> 未读 Pod 的 <code>resolv.conf</code>）。</li>
+<li><code>192.168.0.10</code> <strong>不是 ClusterIP</strong>：它挂在每节点的 dummy 网卡 <strong><code>nodelocaldns</code></strong> 上（<code>/32</code>），由 node-cache 创建并监听 <code>:53</code>（dummy/地址/监听是 <code>[实测]</code>；“由 node-cache 创建”是 <code>[推断]</code>，接口名与 <code>NET_ADMIN</code> 权限都吻合）。</li>
+<li>因为 <code>.10</code> 是本机地址，<strong>去 <code>.10:53</code> 的包直接本地投递</strong>，没有 IPVS VS、没有 kube-proxy DNAT（<code>[实测]</code>：<code>/proc/net/ip_vs</code> 里只有 <code>.10</code> 的 NodePort，没有 <code>:0035</code>）。</li>
+<li>未命中时：<ul>
+<li><code>cluster.local</code> / <code>in-addr.arpa</code> / <code>ip6.arpa</code> → <strong><code>192.168.0.11:53</code></strong>（<code>kube-dns</code> Service，5 个 CoreDNS），<code>force_tcp</code>；</li>
+<li>其他域名 → <strong><code>192.168.162.44:53</code></strong>（<code>kube-dns-upstream</code> Service，同一组 5 个 CoreDNS），UDP。</li>
+</ul>
+</li>
+<li>CoreDNS：<strong>5 副本</strong>，required <code>podAntiAffinity</code>（不同节点），<code>priorityClassName: system-cluster-critical</code>，<code>dnsPolicy: Default</code>（<code>[快照]</code>）。</li>
+<li>迁移故事：原 <code>kube-dns</code> 是 <code>.10</code>；引入 NodeLocal 后把它改成 <code>.11</code>，<code>.10</code> 留给 NodeLocal 本地监听（<code>[确认]</code>）；<code>ClusterIP</code> 不可变，所以必然是删除重建（<code>[推断]</code>，时间线见第 6 节）。</li>
+<li><strong>最大风险</strong>：<code>.10</code> 落在 Service CIDR <code>192.168.0.0/16</code> 内。若将来某个新 Service 拿到 <code>.10</code> 且 <code>servicePort</code> 为 53（对应协议），IPVS 会抢在 node-cache 前面，造成<strong>全集群 DNS 故障</strong>。防护见第 8.1 节。</li>
+</ol>
+<hr />
+<h2 id="1-架构与数据流">1. 架构与数据流</h2>
+<pre><code class="language-text">业务 Pod
+  /etc/resolv.conf: nameserver 192.168.0.10
+        │  UDP/TCP 53
+        ▼
+节点本地地址 192.168.0.10（dummy 网卡 nodelocaldns，/32）
+        │  路由类型 local；没有 IPVS VS
+        ▼
+node-cache（hostNetwork，监听 192.168.0.10:53）
+        │
+        ├─ 缓存命中 ──────────────► 直接返回（不出节点）
+        │
+        ├─ cluster.local / in-addr.arpa / ip6.arpa
+        │     force_tcp → 192.168.0.11:53（kube-dns Service VIP）
+        │        → kube-proxy IPVS（sh）→ 5 个 CoreDNS 之一
+        │
+        └─ 其他域名
+              UDP → 192.168.162.44:53（kube-dns-upstream VIP）
+                 → kube-proxy IPVS → 同一组 5 个 CoreDNS
+                    → CoreDNS `forward . /etc/resolv.conf` → 节点 DNS
+</code></pre>
+<p>两条“上游”是分开的：<code>.11</code> 用于集群域，<code>.162.44</code> 用于外部域。为什么分开见 4.5 节。</p>
+<hr />
+<h2 id="2-组件清单">2. 组件清单</h2>
+<table>
+<thead>
+<tr>
+  <th>组件</th>
+  <th>类型</th>
+  <th>副本 / 状态</th>
+  <th>关键配置</th>
+  <th>YAML</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>kubelet</td>
+  <td>节点进程</td>
+  <td>每节点</td>
+  <td><code>--cluster-dns=192.168.0.10</code>（<code>[待验证]</code> 未读配置）</td>
+  <td>—</td>
+</tr>
+<tr>
+  <td><code>node-local-dns</code></td>
+  <td>DaemonSet</td>
+  <td>245/247（<code>[快照]</code>）</td>
+  <td><code>hostNetwork</code>、<code>NET_ADMIN</code>、<code>-localip 192.168.0.10</code>、<code>-upstreamsvc kube-dns-upstream</code>、<code>updateStrategy: OnDelete</code></td>
+  <td><a href="yaml/node-local-dns-daemonset.yaml" target="_blank" rel="noopener">yaml</a></td>
+</tr>
+<tr>
+  <td><code>node-local-dns</code></td>
+  <td>Service</td>
+  <td>Headless（<code>clusterIP: None</code>，<code>[快照]</code>）</td>
+  <td>只暴露 metrics <code>9253</code>；<strong>不是</strong> <code>.10</code> 那个 VIP</td>
+  <td><a href="yaml/node-local-dns-service.yaml" target="_blank" rel="noopener">yaml</a></td>
+</tr>
+<tr>
+  <td><code>kube-dns</code></td>
+  <td>Service</td>
+  <td>ClusterIP <code>192.168.0.11</code></td>
+  <td>53/UDP、53/TCP、9153/TCP；selector <code>k8s-app: kube-dns</code></td>
+  <td><a href="yaml/kube-dns-service.yaml" target="_blank" rel="noopener">yaml</a></td>
+</tr>
+<tr>
+  <td><code>kube-dns-upstream</code></td>
+  <td>Service</td>
+  <td>ClusterIP <code>192.168.162.44</code></td>
+  <td>53/UDP、53/TCP；同一组后端</td>
+  <td><a href="yaml/kube-dns-upstream-service.yaml" target="_blank" rel="noopener">yaml</a></td>
+</tr>
+<tr>
+  <td><code>coredns</code></td>
+  <td>Deployment</td>
+  <td>5/5（<code>[快照]</code>）</td>
+  <td>1.7.0；required 反亲和；<code>system-cluster-critical</code>；<code>dnsPolicy: Default</code></td>
+  <td><a href="yaml/coredns-deployment.yaml" target="_blank" rel="noopener">yaml</a></td>
+</tr>
+<tr>
+  <td><code>kube-proxy</code></td>
+  <td>DaemonSet</td>
+  <td>245/247（<code>[快照]</code>）</td>
+  <td>IPVS；<code>scheduler: sh</code>；<code>syncPeriod: 30s</code></td>
+  <td><a href="yaml/kube-proxy-daemonset.yaml" target="_blank" rel="noopener">yaml</a></td>
+</tr>
+</tbody>
+</table>
+<p>配置原文：</p>
+<ul>
+<li>NodeLocal Corefile：<a href="yaml/node-local-dns-configmap.yaml" target="_blank" rel="noopener">yaml/node-local-dns-configmap.yaml</a>、<a href="evidence/2026-11-23-corefile-node-local-dns.txt" target="_blank" rel="noopener">evidence/2026-11-23-corefile-node-local-dns.txt</a></li>
+<li>CoreDNS Corefile：<a href="yaml/coredns-configmap.yaml" target="_blank" rel="noopener">yaml/coredns-configmap.yaml</a></li>
+<li>kube-proxy 配置：<a href="yaml/kube-proxy-configmap.yaml" target="_blank" rel="noopener">yaml/kube-proxy-configmap.yaml</a></li>
+<li>Endpoints：<a href="yaml/kube-dns-endpoints.yaml" target="_blank" rel="noopener">kube-dns</a>、<a href="yaml/kube-dns-upstream-endpoints.yaml" target="_blank" rel="noopener">kube-dns-upstream</a></li>
+<li>CoreDNS Pod 样本：<a href="yaml/coredns-pod-sample.yaml" target="_blank" rel="noopener">yaml/coredns-pod-sample.yaml</a></li>
+</ul>
+<hr />
+<h2 id="3-地址与端口">3. 地址与端口</h2>
+<table>
+<thead>
+<tr>
+  <th>地址 / 端口</th>
+  <th>是什么</th>
+  <th>谁维护</th>
+  <th>证据</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>192.168.0.10/32</code></td>
+  <td>NodeLocal 的本地地址，挂在 dummy 网卡 <code>nodelocaldns</code> 上</td>
+  <td>node-cache 启动时创建</td>
+  <td><code>[实测]</code> <a href="evidence/2026-11-23-ip-addr-nodelocaldns.txt" target="_blank" rel="noopener">ip addr</a></td>
+</tr>
+<tr>
+  <td><code>192.168.0.11</code></td>
+  <td><code>kube-dns</code> 的 ClusterIP（CoreDNS 的稳定入口）</td>
+  <td>kube-apiserver 分配 + kube-proxy</td>
+  <td><code>[快照]</code> <a href="yaml/kube-dns-service.yaml" target="_blank" rel="noopener">Service</a></td>
+</tr>
+<tr>
+  <td><code>192.168.162.44</code></td>
+  <td><code>kube-dns-upstream</code> 的 ClusterIP（外部域名的上游）</td>
+  <td>同上</td>
+  <td><code>[快照]</code> <a href="yaml/kube-dns-upstream-service.yaml" target="_blank" rel="noopener">Service</a></td>
+</tr>
+<tr>
+  <td><code>:53</code></td>
+  <td>DNS 服务端口（UDP + TCP）</td>
+  <td>node-cache / CoreDNS</td>
+  <td><code>[实测]</code> <a href="evidence/2026-11-23-ss-53.txt" target="_blank" rel="noopener">ss</a></td>
+</tr>
+<tr>
+  <td><code>:9153</code></td>
+  <td>CoreDNS 的 Prometheus metrics</td>
+  <td>CoreDNS</td>
+  <td><code>[快照]</code></td>
+</tr>
+<tr>
+  <td><code>:9253</code></td>
+  <td>NodeLocal 的 Prometheus metrics</td>
+  <td>node-cache</td>
+  <td><code>[快照]</code></td>
+</tr>
+<tr>
+  <td><code>192.168.0.10:30080</code> 等</td>
+  <td>NodePort（不是 DNS）</td>
+  <td>kube-proxy</td>
+  <td><code>[实测]</code> <a href="evidence/2026-11-23-ipvs-grep-10.txt" target="_blank" rel="noopener">ipvs grep</a></td>
+</tr>
+<tr>
+  <td>节点 IP <code>10.188.x</code></td>
+  <td>247 个节点的 InternalIP（全是 <code>10.188.0.0/16</code>）</td>
+  <td>基础设施</td>
+  <td><code>[快照]</code> <code>nodes-summary.json</code></td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p>关键：<code>.10</code> 在 <code>ip addr</code> 里属于 <code>nodelocaldns</code>，<strong>不属于 <code>kube-ipvs0</code></strong>；它没有对应的 ClusterIP Service。</p>
+</blockquote>
+<hr />
+<h2 id="4-关键机制-为什么这套能工作">4. 关键机制：为什么这套能工作</h2>
+<h3 id="4-1-客户端-kubelet-cluster-dns">4.1 客户端：kubelet <code>--cluster-dns</code></h3>
+<p>kubelet 的静态配置（flag 或 <code>KubeletConfiguration.clusterDNS</code>）决定每个 <code>ClusterFirst</code> Pod 的 <code>nameserver</code>：</p>
+<pre><code class="language-text">kubelet --cluster-dns=192.168.0.10
+        → 每个新 Pod 的 /etc/resolv.conf: nameserver 192.168.0.10
+</code></pre>
+<ul>
+<li>每个节点一份，改完要重启 kubelet；</li>
+<li>只影响<strong>之后新建</strong>的 Pod（已有 Pod 的 resolv.conf 不会重写）；</li>
+<li>不会自动发现 <code>kube-dns</code> 的 VIP。</li>
+</ul>
+<h3 id="4-2-服务端-dummy-网卡-nodelocaldns">4.2 服务端：dummy 网卡 <code>nodelocaldns</code></h3>
+<p><code>node-cache</code> 需要 <code>bind 192.168.0.10:53</code>，但节点自己的 IP 是 <code>10.188.x</code>。它通过一张 dummy 网卡把 <code>.10</code> 变成本机地址（网卡/地址是 <code>[实测]</code>；“由 node-cache 创建”是 <code>[推断]</code>——接口名 <code>nodelocaldns</code> 与 <code>NET_ADMIN</code> 权限都吻合）：</p>
+<pre><code class="language-text">11: nodelocaldns: &lt;BROADCAST,NOARP&gt; mtu 1500 qdisc noop state DOWN
+    inet 192.168.0.10/32 scope global nodelocaldns
+</code></pre>
+<p>效果：</p>
+<ol>
+<li>本地路由表里出现 <code>local 192.168.0.10</code>；</li>
+<li>任何去 <code>.10</code> 的包都被<strong>本地投递</strong>，不会走网关；</li>
+<li>本机唯一监听 <code>.10:53</code> 的是 hostNetwork 的 <code>node-cache</code>。</li>
+</ol>
+<pre><code class="language-text">$ ip route get 192.168.0.10
+local 192.168.0.10 dev lo src 192.168.0.10 uid 0
+    cache &lt;local&gt;
+</code></pre>
+<blockquote>
+<p><code>dev lo</code> 是本地路由的常见表现，不代表地址在 <code>lo</code> 上；类型是 <code>local</code> 才是关键。dummy 显示 <code>state DOWN</code> / <code>qdisc noop</code> 也正常，它没有真实链路。</p>
+</blockquote>
+<p>创建 dummy、加地址、绑 53 需要 <code>NET_ADMIN</code>——正是 NodeLocal DS 的 <code>capabilities: add: [NET_ADMIN]</code>（不是 <code>privileged</code>）。</p>
+<h3 id="4-3-corefile-的四个-zone">4.3 Corefile 的四个 zone</h3>
+<p>见 <a href="evidence/2026-11-23-corefile-node-local-dns.txt" target="_blank" rel="noopener">Corefile 原文</a>：</p>
+<table>
+<thead>
+<tr>
+  <th>zone</th>
+  <th>处理什么</th>
+  <th>关键指令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>cluster.local:53</code></td>
+  <td><code>*.svc.cluster.local</code></td>
+  <td><code>cache { success 9984 30; denial 9984 5 }</code>；<code>bind 192.168.0.10 __PILLAR__DNS__SERVER__</code>；<code>forward . 192.168.0.11 { force_tcp }</code>；<code>prometheus :9253</code>；<code>health 192.168.0.10:8080</code></td>
+</tr>
+<tr>
+  <td><code>in-addr.arpa:53</code></td>
+  <td>IPv4 反查</td>
+  <td><code>cache 30</code>；转发 <code>.11</code>，<code>force_tcp</code></td>
+</tr>
+<tr>
+  <td><code>ip6.arpa:53</code></td>
+  <td>IPv6 反查</td>
+  <td>同上</td>
+</tr>
+<tr>
+  <td><code>.:53</code></td>
+  <td>其他所有域名</td>
+  <td><code>cache 30</code>；<code>template</code> 把 <code>git.garena.com</code> 固定成 CNAME；<code>forward . __PILLAR__UPSTREAM__SERVERS__</code>（UDP）</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><code>force_tcp</code> 只用于集群域</strong>：避开 UDP conntrack / 截断问题；</li>
+<li><strong><code>cache</code></strong>：成功 30s、否定 5s，容量 9984；</li>
+<li><strong><code>template</code></strong>：<code>git.garena.com</code> 固定解析到 <code>lqmv9umm.nlb.sgw.shopee.io.</code>，不匹配则 <code>fallthrough</code>；</li>
+<li><strong><code>loop</code></strong>：检测转发环；<strong><code>reload</code></strong>：Corefile 变化热加载。</li>
+</ul>
+<h3 id="4-4-占位符-模板-运行时">4.4 占位符：模板 ≠ 运行时</h3>
+<p>Corefile 里还有两个占位符：</p>
+<table>
+<thead>
+<tr>
+  <th>占位符</th>
+  <th>上游语义</th>
+  <th>本集群很可能</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>__PILLAR__DNS__SERVER__</code></td>
+  <td>kube-dns Service IP</td>
+  <td><code>192.168.0.11</code></td>
+</tr>
+<tr>
+  <td><code>__PILLAR__UPSTREAM__SERVERS__</code></td>
+  <td>外部域名的上游（<code>-upstreamsvc</code> 时是该 Service 的 ClusterIP）</td>
+  <td><code>192.168.162.44</code></td>
+</tr>
+</tbody>
+</table>
+<p>因此最终 <code>bind</code> 很可能是 <strong><code>192.168.0.10 192.168.0.11</code></strong>（本地 IP + kube-dns VIP），最终 <code>forward</code> 是 <code>.11</code>（集群域）和 <code>.162.44</code>（外部域）。</p>
+<blockquote>
+<p><strong>待验证</strong>：容器内最终 <code>/etc/Corefile</code> 还没采集。DS 把 ConfigMap 挂成 <code>/etc/coredns/Corefile.base</code>，<strong>node-cache 启动时才生成</strong> <code>/etc/Corefile</code>；改 ConfigMap 不会重新生成，必须重建 Pod。加上 <code>OnDelete</code> 和 <code>updatedNumberScheduled=19/247</code>（<code>[快照]</code>）——后者是外部镜像迁移的<strong>有意渐进状态</strong>（见 5.7），但也意味着不同节点可能跑着不同版本的镜像/Corefile。</p>
+</blockquote>
+<h3 id="4-5-为什么外部域名用-kube-dns-upstream">4.5 为什么外部域名用 <code>kube-dns-upstream</code></h3>
+<p>如果 NodeLocal 同时 bind 了 <code>.11</code>（kube-dns VIP），外部域名再转发到 <code>.11</code> 就可能绕回自己。<code>kube-dns-upstream</code> 用<strong>另一个 VIP</strong>（<code>.162.44</code>）指向<strong>同一组</strong> CoreDNS，从而避免回环。</p>
+<p><code>[实测]</code> 也验证了：<code>.11:53</code> 和 <code>.162.44:53</code> 的后端是同一组 5 个 Pod（第 7 节）。</p>
+<h3 id="4-6-为什么-10-53-没有-ipvs-vs">4.6 为什么 <code>.10:53</code> 没有 IPVS VS</h3>
+<p><code>[实测]</code> <code>/proc/net/ip_vs</code> 里：</p>
+<ul>
+<li><code>.11:53</code>、<code>.162.44:53</code> 有 VS（因为它们是 Service ClusterIP）；</li>
+<li><code>.10</code> 只有 NodePort（<code>30080</code>/<code>32073</code>/<code>32141</code>），<strong>没有 <code>:0035</code></strong>。</li>
+</ul>
+<p>所以 Pod 查 <code>.10:53</code> 时：</p>
+<pre><code class="language-text">PREROUTING（无 DNAT）
+  → 路由判定 .10 是本机地址（local）
+  → LOCAL_IN（没有 VS 匹配）
+  → node-cache 的 socket
+</code></pre>
+<p>这就是“强制走 NodeLocal”的真正机制：<strong>地址归属 + 唯一监听</strong>，不是 iptables 劫持。</p>
+<hr />
+<h2 id="5-配置逐项">5. 配置逐项</h2>
+<h3 id="5-1-node-local-dns-daemonset">5.1 node-local-dns DaemonSet</h3>
+<p>见 <a href="yaml/node-local-dns-daemonset.yaml" target="_blank" rel="noopener">yaml</a>。关键字段：</p>
+<table>
+<thead>
+<tr>
+  <th>字段</th>
+  <th>值</th>
+  <th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>hostNetwork</code></td>
+  <td><code>true</code></td>
+  <td>在节点 netns 里监听 <code>:53</code></td>
+</tr>
+<tr>
+  <td><code>dnsPolicy</code></td>
+  <td><code>Default</code></td>
+  <td>用节点 DNS，避免自环</td>
+</tr>
+<tr>
+  <td><code>args</code></td>
+  <td><code>-localip 192.168.0.10</code>、<code>-conf /etc/Corefile</code>、<code>-upstreamsvc kube-dns-upstream</code></td>
+  <td>本地地址、最终配置、外部上游</td>
+</tr>
+<tr>
+  <td><code>ports</code></td>
+  <td><code>53/UDP</code>、<code>53/TCP</code>（hostPort）、<code>9253/TCP</code></td>
+  <td>DNS + metrics</td>
+</tr>
+<tr>
+  <td><code>securityContext.capabilities</code></td>
+  <td><code>add: [NET_ADMIN]</code></td>
+  <td>创建 dummy、加地址、改网络</td>
+</tr>
+<tr>
+  <td><code>livenessProbe</code></td>
+  <td><code>192.168.0.10:8080/health</code></td>
+  <td>健康检查</td>
+</tr>
+<tr>
+  <td><code>priorityClassName</code></td>
+  <td><code>system-node-critical</code></td>
+  <td>节点级关键组件</td>
+</tr>
+<tr>
+  <td><code>updateStrategy</code></td>
+  <td><code>OnDelete</code></td>
+  <td>不会自动滚动</td>
+</tr>
+</tbody>
+</table>
+<h3 id="5-2-kube-dns-service-与-endpoints">5.2 <code>kube-dns</code> Service 与 Endpoints</h3>
+<p>见 <a href="yaml/kube-dns-service.yaml" target="_blank" rel="noopener">Service</a>、<a href="yaml/kube-dns-endpoints.yaml" target="_blank" rel="noopener">Endpoints</a>：</p>
+<ul>
+<li>ClusterIP <code>192.168.0.11</code>，端口 53/UDP、53/TCP、9153/TCP；</li>
+<li>selector <code>k8s-app: kube-dns</code>，后端是 CoreDNS Pod；</li>
+<li><code>[快照]</code> 的 5 个后端：<code>10.104.41.223</code>、<code>10.104.74.170</code>、<code>10.193.181.174</code>、<code>10.212.142.101</code>、<code>10.212.25.222</code>；</li>
+<li><code>[实测]</code>（11-23）的 5 个后端：<code>10.104.41.223</code>、<code>10.104.74.170</code>、<code>10.193.24.237</code>、<code>10.193.181.174</code>、<code>10.212.142.101</code>——其中一个 Pod 被重建过。</li>
+</ul>
+<h3 id="5-3-kube-dns-upstream-service">5.3 <code>kube-dns-upstream</code> Service</h3>
+<p>见 <a href="yaml/kube-dns-upstream-service.yaml" target="_blank" rel="noopener">yaml</a>、<a href="yaml/kube-dns-upstream-endpoints.yaml" target="_blank" rel="noopener">Endpoints</a>：</p>
+<ul>
+<li>ClusterIP <code>192.168.162.44</code>，端口 53/UDP、53/TCP；</li>
+<li>与 <code>kube-dns</code> <strong>同一组后端</strong>；</li>
+<li>只用于 NodeLocal 的外部域名转发，不是给业务 Pod 直接用的。</li>
+</ul>
+<h3 id="5-4-node-local-dns-service">5.4 <code>node-local-dns</code> Service</h3>
+<p>见 <a href="yaml/node-local-dns-service.yaml" target="_blank" rel="noopener">yaml</a>：</p>
+<ul>
+<li><strong>Headless</strong>（<code>clusterIP: None</code>），只暴露 metrics <code>9253</code>；</li>
+<li>它不是 <code>.10</code> 的来源；<code>.10</code> 是 node-cache 的本地地址。</li>
+</ul>
+<h3 id="5-5-coredns-deployment">5.5 CoreDNS Deployment</h3>
+<p>见 <a href="yaml/coredns-deployment.yaml" target="_blank" rel="noopener">yaml</a>、<a href="yaml/coredns-pod-sample.yaml" target="_blank" rel="noopener">Pod 样本</a>：</p>
+<ul>
+<li>5 副本，<code>requiredDuringSchedulingIgnoredDuringExecution</code> 反亲和，<code>topologyKey: kubernetes.io/hostname</code>；</li>
+<li><code>priorityClassName: system-cluster-critical</code>；</li>
+<li><code>dnsPolicy: Default</code>（<code>forward . /etc/resolv.conf</code> 必须指向节点 DNS，不能指向自己）；</li>
+<li>镜像 <code>coredns:1.7.0</code>；</li>
+<li>端口 53/UDP、53/TCP、9153/TCP；liveness <code>/health:8080</code>、readiness <code>/ready:8181</code>；</li>
+<li>资源 request = limit = 2 CPU / 4Gi（Guaranteed）。</li>
+</ul>
+<h3 id="5-6-kube-proxy-与-dns-相关的部分">5.6 kube-proxy（与 DNS 相关的部分）</h3>
+<p>见 <a href="yaml/kube-proxy-daemonset.yaml" target="_blank" rel="noopener">yaml</a>、<a href="yaml/kube-proxy-configmap.yaml" target="_blank" rel="noopener">配置</a>：</p>
+<ul>
+<li><code>mode: ipvs</code>、<code>ipvs.scheduler: sh</code>、<code>syncPeriod: 30s</code>；</li>
+<li><code>.11:53</code> / <code>.162.44:53</code> 的 VS 由它维护；</li>
+<li><code>.10</code> 上没有 53 的 VS（只有 NodePort）。</li>
+</ul>
+<h3 id="5-7-为什么是-ondelete-imagepullpolicy-always">5.7 为什么是 <code>OnDelete</code> + <code>imagePullPolicy: Always</code></h3>
+<p>背景（维护者说明，<code>[确认]</code>）：</p>
+<ul>
+<li>早期 NodeLocal 用的是<strong>外部镜像</strong>；平台要求把外部镜像下载、补签名、上传内部 harbor；</li>
+<li>为了不在同一时刻重启 247 个节点的 DNS 缓存（会造成大面积解析抖动），采用“渐进替换”：<ul>
+<li>DS 模板的 <code>image</code> 改成内部 harbor；</li>
+<li><code>imagePullPolicy: Always</code>：Pod 重建时重新拉取，确保拿到内部镜像；</li>
+<li><code>updateStrategy: OnDelete</code>：不自动滚动，只有 Pod 被删除/重建时才用新模板。</li>
+</ul>
+</li>
+</ul>
+<p>效果：<strong>老 Pod 继续跑，Pod 重建时换新镜像</strong>。<code>updatedNumberScheduled=19/247</code>（<code>[快照]</code>）是迁移中途状态，不是意外的配置漂移。</p>
+<p>三个必须注意的边界：</p>
+<ol>
+<li><strong>容器崩溃重启 ≠ Pod 重建。</strong> 同一个 Pod 里的容器挂了，kubelet 只在<strong>原 Pod</strong>里重启容器，Pod spec 不变，用的还是旧镜像（可能仍是旧 registry）。只有 Pod 被删除/驱逐/节点重启后由 DS 重建，才会用新模板。</li>
+<li><strong>旧 Pod 可能还指向外部 registry。</strong> 如果旧 Pod 的 <code>imagePullPolicy</code> 是 <code>Always</code>，而外部 registry 已不可达，容器崩溃后重启会 <code>ImagePullBackOff</code>——这个节点的 DNS 缓存起不来。迁移完成前要保留旧 registry 可达，或主动删掉旧 Pod。</li>
+<li><strong><code>updatedNumberScheduled</code> 只说明模板匹配，不说明镜像已统一。</strong> 要统计每个 Pod 的 <code>image</code> / <code>imageID</code>：</li>
+</ol>
+<pre><code class="language-bash">kubectl -n kube-system get pods -l k8s-app=node-local-dns \
+  -o jsonpath='{range .items[*]}{.status.containerStatuses[0].image}{&quot;\n&quot;}{end}' | sort | uniq -c
+</code></pre>
+<p>补充两点：</p>
+<ul>
+<li><strong>签名 ≠ 运行时校验。</strong> containerd 默认不验证镜像签名；要有 cosign policy-controller / Kyverno <code>verifyImages</code> 之类的准入策略，才算“强制”。而且准入只在<strong>新建 Pod</strong>时发生，容器重启不会重新走准入。</li>
+<li><strong>tag 可变 + <code>Always</code> 有风险。</strong> 如果同一个 tag 被重新推送，Pod 重建时拉到的内容可能和当初准入时不同；验证通过后建议 <strong>pin digest</strong>（<code>image: repo@sha256:...</code>），让“签名 + 拉起”真正可复现。</li>
+</ul>
+<p>建议：给迁移设完成标准（例如 2 周内全部使用内部镜像，或按 10%/50%/100% 主动分批删 Pod），不要停在 19/247 不动；保留旧镜像/旧 registry 直到全部完成，并准备回滚（改回 image + 删 Pod）。</p>
+<hr />
+<h2 id="6-迁移时间线-从-10-到-11">6. 迁移时间线：从 <code>.10</code> 到 <code>.11</code></h2>
+<blockquote>
+<p>本节讲的是 <strong>Service VIP</strong> 的迁移（<code>.10</code> → <code>.11</code>）；<strong>镜像</strong>从外部 registry 迁到内部 harbor 的渐进替换见 5.7，两者不是同一件事。</p>
+</blockquote>
+<h3 id="6-1-维护者描述-确认">6.1 维护者描述（<code>[确认]</code>）</h3>
+<ol>
+<li>最早 <code>kube-dns</code> 的 ClusterIP 是 <code>192.168.0.10</code>；</li>
+<li>后来部署 NodeLocal DNS DaemonSet，把 <code>.10</code> 让给 NodeLocal 做本地监听；</li>
+<li><code>kube-dns</code> 重建为 <code>192.168.0.11</code>；</li>
+<li>外部域名通过 <code>kube-dns-upstream</code>（<code>.162.44</code>）转发，避免回环。</li>
+</ol>
+<h3 id="6-2-快照里能对上的时间线-快照">6.2 快照里能对上的时间线（<code>[快照]</code>）</h3>
+<table>
+<thead>
+<tr>
+  <th>对象</th>
+  <th>creationTimestamp</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>node-local-dns</code> DaemonSet</td>
+  <td><code>2023-01-07T22:30:47Z</code></td>
+</tr>
+<tr>
+  <td><code>node-local-dns</code> Service（Headless）</td>
+  <td><code>2023-01-07T22:30:48Z</code></td>
+</tr>
+<tr>
+  <td><code>kube-dns-upstream</code> Service</td>
+  <td><code>2023-01-07T22:30:47Z</code></td>
+</tr>
+<tr>
+  <td><code>kube-dns</code> Service（<code>.11</code>）</td>
+  <td><code>2023-01-07T22:34:54Z</code></td>
+</tr>
+</tbody>
+</table>
+<p>顺序很吻合：<strong>先建 NodeLocal 这一套（22:30），4 分钟后再重建 kube-dns（22:34）</strong>。</p>
+<h3 id="6-3-证据边界">6.3 证据边界</h3>
+<ul>
+<li><code>Service.spec.clusterIP</code> <strong>不可变</strong>，所以“把 <code>.10</code> 改成 <code>.11</code>”只能是<strong>删除后重建</strong>；</li>
+<li>当前 YAML <strong>不能</strong>直接证明“旧 kube-dns 是 <code>.10</code>”——这需要 apiserver 审计日志（<code>DELETE</code> + <code>CREATE</code>）或发布系统历史；</li>
+<li><code>creationTimestamp</code> 只能提供<strong>间接</strong>时间线。</li>
+</ul>
+<hr />
+<h2 id="7-实测记录-2026-11-23-节点-10-188-69-12">7. 实测记录（2026-11-23，节点 <code>10.188.69.12</code>）</h2>
+<h3 id="7-1-本地地址与监听">7.1 本地地址与监听</h3>
+<table>
+<thead>
+<tr>
+  <th>检查</th>
+  <th>结果</th>
+  <th>文件</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>dummy 网卡</td>
+  <td><code>nodelocaldns</code> 持有 <code>192.168.0.10/32</code></td>
+  <td><a href="evidence/2026-11-23-ip-addr-nodelocaldns.txt" target="_blank" rel="noopener">ip addr</a></td>
+</tr>
+<tr>
+  <td>本地路由</td>
+  <td><code>local 192.168.0.10</code></td>
+  <td><a href="evidence/2026-11-23-ip-route-get.txt" target="_blank" rel="noopener">ip route get</a></td>
+</tr>
+<tr>
+  <td>监听</td>
+  <td><code>node-cache</code> 监听 <code>.10:53</code> UDP/TCP</td>
+  <td><a href="evidence/2026-11-23-ss-53.txt" target="_blank" rel="noopener">ss</a></td>
+</tr>
+<tr>
+  <td><code>.10</code> 的 IPVS</td>
+  <td>只有 NodePort，没有 <code>:53</code></td>
+  <td><a href="evidence/2026-11-23-ipvs-grep-10.txt" target="_blank" rel="noopener">ipvs grep</a></td>
+</tr>
+</tbody>
+</table>
+<h3 id="7-2-dns-相关的-vs">7.2 DNS 相关的 VS</h3>
+<p>完整数据：<a href="evidence/ipvs-node-10.188.69.12.decoded.txt" target="_blank" rel="noopener">decoded（85 VS / 854 RS）</a>、<a href="evidence/ipvs-node-10.188.69.12.summary.md" target="_blank" rel="noopener">summary</a>。</p>
+<table>
+<thead>
+<tr>
+  <th>VS</th>
+  <th>后端</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>192.168.0.11:53</code> TCP/UDP</td>
+  <td>5 个 Pod：<code>10.104.41.223</code>、<code>10.104.74.170</code>、<code>10.193.24.237</code>、<code>10.193.181.174</code>、<code>10.212.142.101</code></td>
+  <td>kube-dns</td>
+</tr>
+<tr>
+  <td><code>192.168.162.44:53</code> TCP/UDP</td>
+  <td>同一组 5 个</td>
+  <td>kube-dns-upstream</td>
+</tr>
+<tr>
+  <td><code>192.168.0.11:9153</code></td>
+  <td>同一组 5 个</td>
+  <td>CoreDNS metrics</td>
+</tr>
+<tr>
+  <td><code>192.168.0.10:53</code></td>
+  <td><strong>不存在</strong></td>
+  <td>NodeLocal 本地路径</td>
+</tr>
+</tbody>
+</table>
+<h3 id="7-3-10-在-ipvs-里的项">7.3 <code>.10</code> 在 IPVS 里的项</h3>
+<table>
+<thead>
+<tr>
+  <th>VS</th>
+  <th>后端</th>
+  <th>说明</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><code>192.168.0.10:30080</code></td>
+  <td><code>10.212.25.53:8080</code></td>
+  <td>NodePort（1 个后端）</td>
+</tr>
+<tr>
+  <td><code>192.168.0.10:32073</code></td>
+  <td>0 个</td>
+  <td>NodePort（无本地后端）</td>
+</tr>
+<tr>
+  <td><code>192.168.0.10:32141</code></td>
+  <td>0 个</td>
+  <td>同上</td>
+</tr>
+</tbody>
+</table>
+<p>这些是 NodePort，不是 DNS。它们说明 kube-proxy 把 <code>.10</code> 当作本机地址，会在它上面绑 NodePort。</p>
+<h3 id="7-4-其他值得注意的项">7.4 其他值得注意的项</h3>
+<ul>
+<li><code>192.168.0.1:443</code> → 5 个节点 IP:6443（<code>10.188.25.155/158/161</code>、<code>10.188.34.200/219</code>），即 5 个 apiserver；</li>
+<li>另外还有几组“53 端口”的服务，<strong>不要误认为 kube-dns</strong>：<ul>
+<li><code>192.168.170.105:53</code> → 2 个 Pod:5353；</li>
+<li><code>192.168.230.47:53</code> → 2 个 Pod:53；</li>
+<li><code>192.168.150.92:53</code> → 7 个节点 IP:5353（hostNetwork 服务）。</li>
+</ul>
+</li>
+<li>大服务（与 DNS 无关）：<ul>
+<li><code>192.168.93.71:9500</code>：215 个后端，<code>persistent 2700000</code>（45 分钟会话保持）；</li>
+<li><code>192.168.2.189:9443</code>、<code>192.168.23.50:9189</code>：各 220 个节点 IP 后端。</li>
+</ul>
+</li>
+</ul>
+<hr />
+<h2 id="8-风险与边界">8. 风险与边界</h2>
+<h3 id="8-1-10-落在-service-cidr-内-最高优先级">8.1 <code>.10</code> 落在 Service CIDR 内（最高优先级）</h3>
+<ul>
+<li><code>.10</code> ∈ <code>192.168.0.0/16</code>，而 Service IP 分配器<strong>不知道</strong>它被 NodeLocal 占用；</li>
+<li><code>.10</code> 目前空闲（正是旧 kube-dns 释放的），新 Service 可能拿到它；</li>
+<li><strong>触发 DNS 故障的条件</strong>：该 Service 的 <code>spec.ports[].port</code> 是 <strong>53</strong>（TCP 或 UDP 中与查询匹配的协议），kube-proxy 会建 <code>.10:53</code> 的 VS，抢在 node-cache 前；<ul>
+<li>有 endpoints 但不是 DNS → 错答 / refused；</li>
+<li>无 endpoints → VS 无 real server → 丢包 → <strong>全集群 Pod DNS 超时</strong>；</li>
+<li>如果只是别的端口（如 80），DNS 不受影响，但仍是地址双占（kube-proxy 加 <code>.10</code> 到 <code>kube-ipvs0</code> 时可能冲突）。</li>
+</ul>
+</li>
+</ul>
+<p><strong>防护（按优先级）</strong>：</p>
+<ol>
+<li><strong>最佳</strong>：把 NodeLocal 的 <code>-localip</code> 移到 Service CIDR 之外（上游用 <code>169.254.20.10</code>），同时改 Corefile 的 <code>bind</code> 和 kubelet 的 <code>--cluster-dns</code>，重建 NodeLocal Pod 和新 Pod；</li>
+<li><strong>次优</strong>：用一个显式 <code>clusterIP: 192.168.0.10</code> 的占位 Service 把地址“占住”（端口别用 53），代价是多一个 VS 要维护；</li>
+<li><strong>兜底</strong>：定时任务/告警检查 <code>kubectl get svc -A -o wide | grep -w 192.168.0.10</code>，出现就处理。</li>
+</ol>
+<blockquote>
+<p>准入 Webhook 拦不住动态分配：Service 创建时 <code>clusterIP</code> 为空，IP 是准入之后由 apiserver 分配的。</p>
+</blockquote>
+<h3 id="8-2-configmap-与运行时-corefile-漂移">8.2 ConfigMap 与运行时 Corefile 漂移</h3>
+<ul>
+<li>DS 挂载 <code>Corefile.base</code>，node-cache <strong>启动时</strong>生成 <code>/etc/Corefile</code>；</li>
+<li>改 ConfigMap 不会重新生成；必须重建 Pod；</li>
+<li><code>updateStrategy: OnDelete</code> + <code>updatedNumberScheduled=19/247</code>（<code>[快照]</code>）→ 这是外部镜像迁移的有意渐进状态（见 5.7），但也意味着不同节点可能跑不同版本的镜像/Corefile；</li>
+<li>排查时要挑多个节点 <code>exec cat /etc/Corefile</code>。</li>
+</ul>
+<h3 id="8-3-占位符未解析">8.3 占位符未解析</h3>
+<p><code>__PILLAR__DNS__SERVER__</code>、<code>__PILLAR__UPSTREAM__SERVERS__</code> 的最终值取决于启动时的替换逻辑；最终 <code>bind</code> 列表、上游 VIP 都还没实测。</p>
+<h3 id="8-4-第一跳未验证">8.4 第一跳未验证</h3>
+<p>kubelet <code>--cluster-dns</code> 和 Pod 的 <code>/etc/resolv.conf</code> 还没采集；目前是“配置 + 维护者确认”的推断。</p>
+<h3 id="8-5-53-端口-kube-dns">8.5 53 端口 ≠ kube-dns</h3>
+<p>集群里还有别的 DNS 服务（见 7.4），排障时先确认 VS 对应的 Service。</p>
+<h3 id="8-6-缓存效果未测量">8.6 缓存效果未测量</h3>
+<p>NodeLocal <code>:9253</code> 的 cache hit / forward 指标还没采集；目前只能说“机制上会缓存”，不能说“命中率多少”。</p>
+<hr />
+<h2 id="9-运维手册">9. 运维手册</h2>
+<h3 id="9-1-验证解析链">9.1 验证解析链</h3>
+<pre><code class="language-bash"># Pod 侧
+kubectl exec -n default &lt;pod&gt; -- cat /etc/resolv.conf
+kubectl exec -n default &lt;pod&gt; -- nslookup kubernetes.default
+kubectl exec -n default &lt;pod&gt; -- nslookup kube-dns.kube-system.svc.cluster.local
+
+# NodeLocal 侧
+kubectl -n kube-system exec &lt;node-local-dns-pod&gt; -- cat /etc/Corefile
+kubectl -n kube-system exec &lt;node-local-dns-pod&gt; -- ss -lntup | grep ':53'
+
+# Service 侧
+kubectl -n kube-system get svc,endpoints kube-dns kube-dns-upstream node-local-dns
+</code></pre>
+<h3 id="9-2-判断-10-的身份">9.2 判断 <code>.10</code> 的身份</h3>
+<pre><code class="language-bash">ip addr show | grep 192.168.0.10
+ip route get 192.168.0.10
+ipvsadm -Ln -t 192.168.0.10:53     # 或 grep /proc/net/ip_vs
+kubectl get svc -A -o wide | grep -w 192.168.0.10
+</code></pre>
+<ul>
+<li>在 <code>kube-ipvs0</code> + 有 VS → Service VIP；</li>
+<li>在 <code>nodelocaldns</code> + 无 53 VS → 纯本地地址（当前状态）。</li>
+</ul>
+<h3 id="9-3-看-ipvs-没有-ipvsadm-时">9.3 看 IPVS（没有 ipvsadm 时）</h3>
+<pre><code class="language-bash">cat /proc/net/ip_vs
+# 十六进制：8 位 = IPv4，4 位 = 端口；C0A8000B = 192.168.0.11, 0035 = 53
+</code></pre>
+<p>批量解码脚本见 <a href="../%E7%BD%91%E7%BB%9C%E4%B8%8EDNS.md" target="_blank" rel="noopener">../网络与DNS.md 6.3 节</a>。</p>
+<h3 id="9-4-修改-localip-upstream-高风险">9.4 修改 localip / upstream（高风险）</h3>
+<p>大致步骤（<strong>需要变更窗口</strong>）：</p>
+<ol>
+<li>确认目标：比如把 <code>-localip</code> 改为 <code>169.254.20.10</code>；</li>
+<li>改 NodeLocal DS 的 args + Corefile 的 <code>bind</code>/<code>forward</code>；</li>
+<li>改每个节点 kubelet 的 <code>clusterDNS</code>（配置文件或 flag），重启 kubelet；</li>
+<li>删除 NodeLocal Pod 让新配置生效（<code>OnDelete</code> 不会自动滚）；</li>
+<li>新建 Pod 验证 <code>resolv.conf</code>；旧 Pod 需要重建才会更新；</li>
+<li>回滚：恢复 args/Corefile/kubelet 配置，重建 Pod。</li>
+</ol>
+<blockquote>
+<p>不要直接改 <code>.11</code>/<code>.162.44</code> 的 Service ClusterIP——不可变，只能删除重建，且会影响所有引用。</p>
+</blockquote>
+<h3 id="9-5-coredns-升级注意">9.5 CoreDNS 升级注意</h3>
+<ul>
+<li>当前是 <strong>1.7.0</strong>；1.8.0 起才支持 EndpointSlice；</li>
+<li>升级前确认 RBAC（EndpointSlice 的 list/watch 权限）；</li>
+<li>CoreDNS 的 <code>dnsPolicy</code> 必须保持 <code>Default</code>，否则会转发给自己；</li>
+<li>改完用 <code>dig @.11</code> / <code>dig @.162.44</code> 验证。</li>
+</ul>
+<h3 id="9-6-回滚思路">9.6 回滚思路</h3>
+<ul>
+<li>NodeLocal 出问题：把 kubelet <code>clusterDNS</code> 指回 <code>.11</code>，重启 kubelet，重建 Pod；NodeLocal 可以暂时保留但不接流量；</li>
+<li>但注意 <code>.11</code> 是 Service VIP，<code>[快照]</code> 里没有 <code>.10:53</code> 的冲突；回滚是安全的。</li>
+</ul>
+<hr />
+<h2 id="10-待验证-待办">10. 待验证 / 待办</h2>
+<table>
+<thead>
+<tr>
+  <th>#</th>
+  <th>事项</th>
+  <th>为什么重要</th>
+  <th>建议命令</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>1</td>
+  <td>kubelet <code>clusterDNS</code> / Pod <code>resolv.conf</code></td>
+  <td>第一跳闭环</td>
+  <td><code>cat /etc/resolv.conf</code></td>
+</tr>
+<tr>
+  <td>2</td>
+  <td>容器内最终 <code>/etc/Corefile</code></td>
+  <td>占位符最终值、bind/forward</td>
+  <td><code>exec cat /etc/Corefile</code></td>
+</tr>
+<tr>
+  <td>3</td>
+  <td>多节点 Corefile / 镜像对比</td>
+  <td>确认渐进迁移是否完成、Corefile 是否一致</td>
+  <td>抽 3~5 个 Pod；统计 <code>image</code>/<code>imageID</code></td>
+</tr>
+<tr>
+  <td>4</td>
+  <td>NodeLocal <code>:9253</code> 指标</td>
+  <td>缓存是否真的生效</td>
+  <td><code>curl :9253/metrics</code></td>
+</tr>
+<tr>
+  <td>5</td>
+  <td><code>.10</code> 是否被 Service 占用</td>
+  <td>最高风险</td>
+  <td><code>kubectl get svc -A \| grep .10</code>（定时）</td>
+</tr>
+<tr>
+  <td>6</td>
+  <td>审计日志/迁移历史</td>
+  <td>证明旧 <code>.10</code></td>
+  <td>apiserver audit</td>
+</tr>
+<tr>
+  <td>7</td>
+  <td>CoreDNS 1.7.0 升级评估</td>
+  <td>EndpointSlice 支持</td>
+  <td>计划</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="11-文件索引">11. 文件索引</h2>
+<h3 id="原始材料-sources">原始材料（<code>sources/</code>）</h3>
+<table>
+<thead>
+<tr>
+  <th>文件</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="sources/README.md" target="_blank" rel="noopener">sources/README.md</a></td>
+  <td>原始材料索引与说明</td>
+</tr>
+<tr>
+  <td><a href="sources/2026-11-23-ip-addr-grep.raw.txt" target="_blank" rel="noopener">ip addr grep</a></td>
+  <td>原始粘贴：<code>ip addr \| grep 192.168.0.10</code></td>
+</tr>
+<tr>
+  <td><a href="sources/2026-11-23-verification-4parts.raw.txt" target="_blank" rel="noopener">四项验证</a></td>
+  <td>原始粘贴：dummy / 路由 / ss / ipvs</td>
+</tr>
+<tr>
+  <td><a href="sources/2026-11-23-corefile.raw.txt" target="_blank" rel="noopener">Corefile</a></td>
+  <td>原始粘贴：未格式化的 Corefile</td>
+</tr>
+<tr>
+  <td><a href="sources/2026-11-23-ondelete-rationale.raw.txt" target="_blank" rel="noopener">OnDelete 背景</a></td>
+  <td>原始粘贴：镜像迁移说明</td>
+</tr>
+<tr>
+  <td><a href="sources/338898100.log" target="_blank" rel="noopener">338898100.log</a></td>
+  <td>原始 Job 日志（未脱敏）</td>
+</tr>
+<tr>
+  <td><a href="sources/other-cluster/" target="_blank" rel="noopener">other-cluster</a></td>
+  <td>另一集群的原始粘贴</td>
+</tr>
+</tbody>
+</table>
+<h3 id="yaml-从-10-19-快照抽取">YAML（从 10-19 快照抽取）</h3>
+<table>
+<thead>
+<tr>
+  <th>文件</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="yaml/node-local-dns-daemonset.yaml" target="_blank" rel="noopener">node-local-dns-daemonset.yaml</a></td>
+  <td>NodeLocal DaemonSet</td>
+</tr>
+<tr>
+  <td><a href="yaml/node-local-dns-configmap.yaml" target="_blank" rel="noopener">node-local-dns-configmap.yaml</a></td>
+  <td>NodeLocal Corefile 模板</td>
+</tr>
+<tr>
+  <td><a href="yaml/node-local-dns-service.yaml" target="_blank" rel="noopener">node-local-dns-service.yaml</a></td>
+  <td>NodeLocal metrics Service（Headless）</td>
+</tr>
+<tr>
+  <td><a href="yaml/kube-dns-service.yaml" target="_blank" rel="noopener">kube-dns-service.yaml</a></td>
+  <td>kube-dns Service（<code>.11</code>）</td>
+</tr>
+<tr>
+  <td><a href="yaml/kube-dns-endpoints.yaml" target="_blank" rel="noopener">kube-dns-endpoints.yaml</a></td>
+  <td>kube-dns Endpoints</td>
+</tr>
+<tr>
+  <td><a href="yaml/kube-dns-upstream-service.yaml" target="_blank" rel="noopener">kube-dns-upstream-service.yaml</a></td>
+  <td>upstream Service（<code>.162.44</code>）</td>
+</tr>
+<tr>
+  <td><a href="yaml/kube-dns-upstream-endpoints.yaml" target="_blank" rel="noopener">kube-dns-upstream-endpoints.yaml</a></td>
+  <td>upstream Endpoints</td>
+</tr>
+<tr>
+  <td><a href="yaml/coredns-deployment.yaml" target="_blank" rel="noopener">coredns-deployment.yaml</a></td>
+  <td>CoreDNS Deployment</td>
+</tr>
+<tr>
+  <td><a href="yaml/coredns-configmap.yaml" target="_blank" rel="noopener">coredns-configmap.yaml</a></td>
+  <td>CoreDNS Corefile</td>
+</tr>
+<tr>
+  <td><a href="yaml/coredns-pod-sample.yaml" target="_blank" rel="noopener">coredns-pod-sample.yaml</a></td>
+  <td>CoreDNS Pod 样本</td>
+</tr>
+<tr>
+  <td><a href="yaml/kube-proxy-daemonset.yaml" target="_blank" rel="noopener">kube-proxy-daemonset.yaml</a></td>
+  <td>kube-proxy DaemonSet</td>
+</tr>
+<tr>
+  <td><a href="yaml/kube-proxy-configmap.yaml" target="_blank" rel="noopener">kube-proxy-configmap.yaml</a></td>
+  <td>kube-proxy 配置</td>
+</tr>
+</tbody>
+</table>
+<h3 id="证据-11-23-实测">证据（11-23 实测）</h3>
+<table>
+<thead>
+<tr>
+  <th>文件</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="evidence/2026-11-23-corefile-node-local-dns.txt" target="_blank" rel="noopener">corefile 模板</a></td>
+  <td>用户提供的 Corefile</td>
+</tr>
+<tr>
+  <td><a href="evidence/2026-11-23-ip-addr-nodelocaldns.txt" target="_blank" rel="noopener">ip addr</a></td>
+  <td>dummy 网卡与 <code>.10/32</code></td>
+</tr>
+<tr>
+  <td><a href="evidence/2026-11-23-ip-route-get.txt" target="_blank" rel="noopener">ip route get</a></td>
+  <td><code>local</code> 路由</td>
+</tr>
+<tr>
+  <td><a href="evidence/2026-11-23-ss-53.txt" target="_blank" rel="noopener">ss</a></td>
+  <td>node-cache 监听 <code>.10:53</code></td>
+</tr>
+<tr>
+  <td><a href="evidence/2026-11-23-ipvs-grep-10.txt" target="_blank" rel="noopener">ipvs grep</a></td>
+  <td><code>.10</code> 只有 NodePort</td>
+</tr>
+<tr>
+  <td><a href="evidence/ipvs-node-10.188.69.12.decoded.txt" target="_blank" rel="noopener">IPVS decoded</a></td>
+  <td>85 VS / 854 RS</td>
+</tr>
+<tr>
+  <td><a href="evidence/ipvs-node-10.188.69.12.summary.md" target="_blank" rel="noopener">IPVS summary</a></td>
+  <td>VS 汇总</td>
+</tr>
+<tr>
+  <td><a href="evidence/node-local-dns-pods.txt" target="_blank" rel="noopener">NodeLocal Pods</a></td>
+  <td>10-19 的 247 个 NodeLocal Pod 列表</td>
+</tr>
+<tr>
+  <td><a href="evidence/coredns-pods.txt" target="_blank" rel="noopener">CoreDNS Pods</a></td>
+  <td>10-19 的 5 个 CoreDNS Pod 列表</td>
+</tr>
+<tr>
+  <td><a href="evidence/raw/ipvs-job-338898100.sanitized.log" target="_blank" rel="noopener">raw log</a></td>
+  <td>原始附件（已脱敏）</td>
+</tr>
+<tr>
+  <td><a href="evidence/other-cluster/README.md" target="_blank" rel="noopener">other-cluster</a></td>
+  <td>另一集群对照，勿混用</td>
+</tr>
+</tbody>
+</table>
+<h3 id="工具">工具</h3>
+<table>
+<thead>
+<tr>
+  <th>文件</th>
+  <th>内容</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td><a href="index.html" target="_blank" rel="noopener">index.html</a></td>
+  <td>由 README.md 生成的浏览器版（相对链接可直接点）</td>
+</tr>
+<tr>
+  <td><a href="tools/build_html.py" target="_blank" rel="noopener">tools/build_html.py</a></td>
+  <td>重新生成 index.html（需要 mistune）</td>
+</tr>
+</tbody>
+</table>
+<h3 id="相关文档">相关文档</h3>
+<ul>
+<li><a href="../%E7%BD%91%E7%BB%9C%E4%B8%8EDNS.md" target="_blank" rel="noopener">../网络与DNS.md</a>：Linux 网络、CNI、Service、kube-proxy、DNS 原理与排障；</li>
+<li><a href="../report.html" target="_blank" rel="noopener">../report.html</a>：10-19 全量组件快照；</li>
+<li><a href="../READ_ME.txt" target="_blank" rel="noopener">../READ_ME.txt</a>：证据目录说明。</li>
+</ul>
+<hr />
+<h2 id="12-术语">12. 术语</h2>
+<table>
+<thead>
+<tr>
+  <th>术语</th>
+  <th>一句话</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+  <td>NodeLocal DNS</td>
+  <td>每节点一个 DNS 缓存/转发器（本集群是 node-cache）</td>
+</tr>
+<tr>
+  <td>dummy 网卡</td>
+  <td>没有真实链路的网卡，用来“持有”地址，让内核把它当本地地址</td>
+</tr>
+<tr>
+  <td>ClusterIP</td>
+  <td>Service 的虚拟 IP，由 kube-proxy 规则实现</td>
+</tr>
+<tr>
+  <td>IPVS VS / RS</td>
+  <td>虚拟服务 / 真实后端</td>
+</tr>
+<tr>
+  <td><code>force_tcp</code></td>
+  <td>DNS 转发强制走 TCP</td>
+</tr>
+<tr>
+  <td><code>__PILLAR__</code></td>
+  <td>node-cache 的配置占位符，启动时替换</td>
+</tr>
+<tr>
+  <td>Headless Service</td>
+  <td><code>clusterIP: None</code>，DNS 直接返回 Pod IP</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2 id="附-同步到-git-前的检查">附：同步到 git 前的检查</h2>
+<ul>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>本目录只包含配置/证据，不含 Secret 明文；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/><code>evidence/raw/</code> 的日志已脱敏 job runner / task id；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>内部 IP/域名属于可入库范围（与现有 <code>evidence/</code> 口径一致）；</li>
+<li class="task-list-item"><input class="task-list-item-checkbox" type="checkbox" disabled/>若集群状态变化（如 <code>.10</code> 被占用），更新第 7、8 节并注明日期。</li>
+</ul>
+
+</main>
+</body>
+</html>

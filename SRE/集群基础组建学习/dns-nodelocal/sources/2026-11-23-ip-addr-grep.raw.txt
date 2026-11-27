@@ -1,0 +1,4 @@
+# 原始粘贴（用户提供，2026-11-23）：ip addr | grep 192.168.0.10 的结果
+那就是还有一个疑问  这里nodelocaldns是怎么做到的 他能够强制当前节点上对于 192.106.0.10 的查询都走自己的pod的呢
+inet 192.168.0.10/32 scope global nodelocaldns 
+这是  ip addr | grep 192.168.0.10 的结果

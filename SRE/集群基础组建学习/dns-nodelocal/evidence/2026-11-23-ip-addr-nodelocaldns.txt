@@ -1,0 +1,8 @@
+# command: ip addr show nodelocaldns
+# node: 10.188.69.12 (cls-94kdwxfj)
+# date: 2026-11-23
+# note: state DOWN / qdisc noop / NOARP 对 dummy 网卡是正常现象
+11: nodelocaldns: <BROADCAST,NOARP> mtu 1500 qdisc noop state DOWN group default
+    link/ether 4e:de:78:91:8e:50 brd ff:ff:ff:ff:ff:ff
+    inet 192.168.0.10/32 scope global nodelocaldns
+       valid_lft forever preferred_lft forever

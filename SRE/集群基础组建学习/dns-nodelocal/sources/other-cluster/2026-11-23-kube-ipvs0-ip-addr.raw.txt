@@ -1,0 +1,4 @@
+# 原始粘贴（用户提供）：另一集群的 ip addr（kube-ipvs0）
+7: kube-ipvs0: <BROADCAST,NOARP> mtu 1500 qdisc noop state DOWN group default inet 192.168.0.10/32 scope global kube-ipvs0 inet 192.168.37.87/32 scope global kube-ipvs0 inet 192.168.139.141/32 scope global kube-ipvs0 inet 192.168.200.20/32 scope global kube-ipvs0 inet 192.168.217.113/32 scope global kube-ipvs0 inet 192.168.143.58/32 scope global kube-ipvs0 inet 192.168.183.173/32 scope global kube-ipvs0 inet 192.168.253.137/32 scope global kube-ipvs0 inet 192.168.19.163/32 scope global kube-ipvs0 inet 192.168.91.159/32 scope global kube-ipvs0 inet 192.168.76.154/32 scope global kube-ipvs0 inet 192.168.8.148/32 scope global kube-ipvs0 inet 192.168.0.1/32 scope global kube-ipvs0
+
+这是一个 ip addr 的例子  这里相关的port该在哪里看一下呢
