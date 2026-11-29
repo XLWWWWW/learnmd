@@ -1,0 +1,43 @@
+# source: evidence/certificates.yaml (2026-10-19 快照)
+# object: Certificate shopee-operating/proxy
+# note: status 为快照当时状态，可能已过期。
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  annotations: {}
+  creationTimestamp: '2024-09-14T11:16:51Z'
+  generation: 1
+  name: proxy
+  namespace: shopee-operating
+  resourceVersion: '7356704218'
+  uid: 355d506e-363b-420c-be16-2a5f7b105606
+spec:
+  dnsNames:
+  - p.dv.shopee.io
+  - "*.p.dv.shopee.io"
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt
+  secretName: proxy-tls
+status:
+  conditions:
+  - lastTransitionTime: '2025-10-22T02:13:47Z'
+    message: Certificate expired on Thu, 09 Oct 2025 05:47:59 UTC
+    observedGeneration: 1
+    reason: Expired
+    status: 'False'
+    type: Ready
+  - lastTransitionTime: '2026-09-23T17:50:08Z'
+    message: Renewing certificate as renewal was scheduled at 2025-09-09 05:47:59
+      +0000 UTC
+    observedGeneration: 1
+    reason: Renewing
+    status: 'True'
+    type: Issuing
+  failedIssuanceAttempts: 15
+  lastFailureTime: '2026-09-22T09:50:08Z'
+  nextPrivateKeySecretName: proxy-6sd24
+  notAfter: '2025-10-09T05:47:59Z'
+  notBefore: '2025-07-11T05:48:00Z'
+  renewalTime: '2025-09-09T05:47:59Z'
+  revision: 6

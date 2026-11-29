@@ -1,0 +1,42 @@
+# source: evidence/certificates.yaml (2026-10-19 快照)
+# object: Certificate crdb-tenant/ui-crdb
+# note: status 为快照当时状态，可能已过期。
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  annotations: {}
+  creationTimestamp: '2023-01-22T13:28:57Z'
+  generation: 2
+  name: ui-crdb
+  namespace: crdb-tenant
+  resourceVersion: '7356704223'
+  uid: e50db646-d14c-4d1a-b65c-9ecfe5469124
+spec:
+  dnsNames:
+  - 1.ui.crdb.dv.shopee.io
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt
+  secretName: ui-crdb-tls
+status:
+  conditions:
+  - lastTransitionTime: '2025-10-22T01:54:49Z'
+    message: Certificate expired on Thu, 09 Oct 2025 21:06:41 UTC
+    observedGeneration: 2
+    reason: Expired
+    status: 'False'
+    type: Ready
+  - lastTransitionTime: '2026-09-23T17:50:08Z'
+    message: Renewing certificate as renewal was scheduled at 2025-09-09 21:06:41
+      +0000 UTC
+    observedGeneration: 2
+    reason: Renewing
+    status: 'True'
+    type: Issuing
+  failedIssuanceAttempts: 17
+  lastFailureTime: '2026-09-22T09:50:08Z'
+  nextPrivateKeySecretName: ui-crdb-v5zlf
+  notAfter: '2025-10-09T21:06:41Z'
+  notBefore: '2025-07-11T21:06:42Z'
+  renewalTime: '2025-09-09T21:06:41Z'
+  revision: 17

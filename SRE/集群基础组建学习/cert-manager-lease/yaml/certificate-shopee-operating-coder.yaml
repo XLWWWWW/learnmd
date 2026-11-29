@@ -1,0 +1,43 @@
+# source: evidence/certificates.yaml (2026-10-19 快照)
+# object: Certificate shopee-operating/coder
+# note: status 为快照当时状态，可能已过期。
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  annotations: {}
+  creationTimestamp: '2023-01-30T10:11:29Z'
+  generation: 1
+  name: coder
+  namespace: shopee-operating
+  resourceVersion: '7356704084'
+  uid: 4def7cec-b39a-45c3-ad9e-aa815e079579
+spec:
+  dnsNames:
+  - coder.dv.shopee.io
+  - "*.coder.dv.shopee.io"
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt
+  secretName: coder-tls
+status:
+  conditions:
+  - lastTransitionTime: '2025-10-22T01:54:58Z'
+    message: Certificate expired on Wed, 15 Oct 2025 20:04:23 UTC
+    observedGeneration: 1
+    reason: Expired
+    status: 'False'
+    type: Ready
+  - lastTransitionTime: '2026-09-23T17:50:07Z'
+    message: Renewing certificate as renewal was scheduled at 2025-09-15 20:04:23
+      +0000 UTC
+    observedGeneration: 1
+    reason: Renewing
+    status: 'True'
+    type: Issuing
+  failedIssuanceAttempts: 16
+  lastFailureTime: '2026-09-22T09:50:07Z'
+  nextPrivateKeySecretName: coder-z77mn
+  notAfter: '2025-10-15T20:04:23Z'
+  notBefore: '2025-07-17T20:04:24Z'
+  renewalTime: '2025-09-15T20:04:23Z'
+  revision: 16

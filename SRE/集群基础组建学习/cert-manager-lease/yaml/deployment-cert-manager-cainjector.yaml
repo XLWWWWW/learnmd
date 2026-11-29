@@ -1,0 +1,103 @@
+# source: evidence/workloads.yaml (kubectl get -o yaml 快照，采集于 2026-10-19)
+# object: Deployment cert-manager/cert-manager-cainjector
+# note: 保留 snapshot 时的 status；managedFields 已去除；未做其他裁剪。
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: '2'
+    meta.helm.sh/release-name: cert-manager
+    meta.helm.sh/release-namespace: cert-manager
+  creationTimestamp: '2023-01-21T11:24:53Z'
+  generation: 2
+  labels:
+    app: cainjector
+    app.kubernetes.io/component: cainjector
+    app.kubernetes.io/instance: cert-manager
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: cainjector
+    app.kubernetes.io/version: v1.10.2
+    helm.sh/chart: cert-manager-v1.10.2
+  name: cert-manager-cainjector
+  namespace: cert-manager
+  resourceVersion: '7347257279'
+  uid: ae207ab0-183a-4f56-809c-fcef76cd1f54
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 1
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/component: cainjector
+      app.kubernetes.io/instance: cert-manager
+      app.kubernetes.io/name: cainjector
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 25%
+    type: RollingUpdate
+  template:
+    metadata:
+      creationTimestamp: 
+      labels:
+        app: cainjector
+        app.kubernetes.io/component: cainjector
+        app.kubernetes.io/instance: cert-manager
+        app.kubernetes.io/managed-by: Helm
+        app.kubernetes.io/name: cainjector
+        app.kubernetes.io/version: v1.10.2
+        helm.sh/chart: cert-manager-v1.10.2
+    spec:
+      containers:
+      - args:
+        - "--v=2"
+        - "--leader-election-namespace=cert-manager"
+        env:
+        - name: POD_NAMESPACE
+          valueFrom:
+            fieldRef:
+              apiVersion: v1
+              fieldPath: metadata.namespace
+        image: harbor.shopeemobile.com/deep-vespa/3rdparty/quay.io/jetstack/cert-manager-cainjector:v1.10.2
+        imagePullPolicy: Always
+        name: cert-manager-cainjector
+        resources: {}
+        securityContext:
+          allowPrivilegeEscalation: false
+          capabilities:
+            drop:
+            - ALL
+        terminationMessagePath: "/dev/termination-log"
+        terminationMessagePolicy: File
+      dnsPolicy: ClusterFirst
+      nodeSelector:
+        kubernetes.io/os: linux
+        node-role.shopee.io/operating: ''
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
+      serviceAccount: cert-manager-cainjector
+      serviceAccountName: cert-manager-cainjector
+      terminationGracePeriodSeconds: 30
+status:
+  availableReplicas: 1
+  conditions:
+  - lastTransitionTime: '2023-01-21T11:24:53Z'
+    lastUpdateTime: '2025-10-13T03:29:45Z'
+    message: ReplicaSet "cert-manager-cainjector-6749c4cd64" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: 'True'
+    type: Progressing
+  - lastTransitionTime: '2026-09-22T09:49:55Z'
+    lastUpdateTime: '2026-09-22T09:49:55Z'
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: 'True'
+    type: Available
+  observedGeneration: 2
+  readyReplicas: 1
+  replicas: 1
+  updatedReplicas: 1

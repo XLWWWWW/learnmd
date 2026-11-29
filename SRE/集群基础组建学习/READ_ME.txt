@@ -2,3 +2,6 @@
 已检查 YAML 可解析、页面锚点与内部文件链接、组件数量和敏感值脱敏。自动浏览器限制 file://，没有完成渲染预览。详细结果见 validation.json。
 补充：第 03 章「网络与 DNS」的详细展开见 网络与DNS.md（原理 → 本集群证据 → 端到端链路 → 排障手册 → 自测）。
 补充：本集群 DNS / NodeLocal 的现状说明（含 2026-11-23 实测、YAML 抽取、风险与变更手册）见 dns-nodelocal/README.md。
+补充：kube-proxy iptables 模式的对照、规则链与切换实验见 kube-proxy-iptables/README.md。
+补充：指标采集链路（node-exporter / cAdvisor / kube-state-metrics，含 RBAC 授权链与「权限≠指标」）见 metrics-exporters/README.md。
+补充：cert-manager 证书续期链路（Certificate / ClusterIssuer / acme-dns / 公网 DNS-01）的逐层解释、现状诊断与补证清单见 cert-manager-lease/README.md。

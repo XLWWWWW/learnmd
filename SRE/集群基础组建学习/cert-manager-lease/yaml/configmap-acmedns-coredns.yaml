@@ -1,0 +1,54 @@
+# source: evidence/cm-cert-manager.yaml (kubectl get -o yaml 快照，采集于 2026-10-19)
+# object: ConfigMap cert-manager/acmedns-coredns
+# note: 保留 snapshot 时的 status；managedFields 已去除；未做其他裁剪。
+apiVersion: v1
+data:
+  Corefile: |-
+    dv.shopee.io:53 {
+        errors
+        health {
+            lameduck 5s
+        }
+        ready
+        prometheus 0.0.0.0:9153
+        template IN NS . {
+            match "^(.+\.)?dv\.shopee\.io\.?$"
+            answer "{{ .Name }} 30 IN NS a2un3e1e.nlb.sgw.shopeemobile.com."
+            fallthrough
+        }
+        template IN SOA . {
+            match "^(.+\.)?dv\.shopee\.io\.?$"
+            answer "{{ .Name }} 30 IN SOA a2un3e1e.nlb.sgw.shopeemobile.com. hostmaster.shopee.io. 1 7200 900 1209600 86400"
+            fallthrough
+        }
+        template IN TXT . {
+            match "^_acme-challenge\.(.+\.)?dv\.shopee\.io\.?$"
+            answer "{{ .Name }} 30 IN CNAME 5b5cad94-a317-4747-bf7f-10ff05c23466.auth.dv.shopee.io."
+            fallthrough
+        }
+        forward . 192.168.170.105 {
+            force_tcp
+        }
+        cache 30
+        loop
+        reload
+        loadbalance
+    }
+kind: ConfigMap
+metadata:
+  annotations:
+    meta.helm.sh/release-name: acmedns
+    meta.helm.sh/release-namespace: cert-manager
+  creationTimestamp: '2023-01-22T11:41:06Z'
+  labels:
+    app.kubernetes.io/instance: acmedns
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: coredns
+    helm.sh/chart: coredns-1.19.7
+    k8s-app: coredns
+    kubernetes.io/cluster-service: 'true'
+    kubernetes.io/name: CoreDNS
+  name: acmedns-coredns
+  namespace: cert-manager
+  resourceVersion: '82847676'
+  uid: fb554505-a455-441d-a132-f70edc7e8bb0

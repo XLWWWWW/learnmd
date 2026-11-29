@@ -1,0 +1,20 @@
+# source: evidence/traefik-routes.yaml (kubectl get -o yaml 快照，采集于 2026-10-19)
+# object: IngressRouteUDP cert-manager/acmedns
+# note: 保留 snapshot 时的 status；managedFields 已去除；未做其他裁剪。
+apiVersion: traefik.containo.us/v1alpha1
+kind: IngressRouteUDP
+metadata:
+  annotations: {}
+  creationTimestamp: '2023-01-21T09:34:59Z'
+  generation: 4
+  name: acmedns
+  namespace: cert-manager
+  resourceVersion: '82848728'
+  uid: fc0c5ca9-3553-41fd-ab57-710bc8c3318b
+spec:
+  entryPoints:
+  - dns
+  routes:
+  - services:
+    - name: acmedns-coredns
+      port: 53

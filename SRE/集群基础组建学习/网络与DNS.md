@@ -1089,6 +1089,47 @@ spec:
 - **ICMP（ping）没有对应规则**，所以 ping ClusterIP 通常**不通**；
 - 但在 **IPVS 模式**下，kube-proxy 会把所有 ClusterIP 绑到 `kube-ipvs0` 这个 dummy 网卡上，于是本机可能直接回 ICMP —— **所以 ping 通不通根本不能用来判断 Service 是否可用**。
 
+#### 为什么 `ping` 和 `curl` 的结果不一样
+
+把 ClusterIP 想成「公司总机」：
+
+- ClusterIP = 总机号码；
+- Service 的 `port` = 分机号；
+- kube-proxy = 总机的转接规则：「拨 8080 转给某个 Pod」；
+- `curl VIP:8080` = 拨总机 + 分机，规则生效；
+- `ping VIP` = 只拨总机、不说话（ICMP 没有端口），没有分机规则，总机不会转。
+
+ClusterIP 本质上不是一台主机，而是一组**按「协议 + 端口」匹配的 NAT 规则**：
+
+| 你的包 | 有端口吗 | 会命中 Service 规则吗 | 结果 |
+| --- | --- | --- | --- |
+| ICMP echo（`ping`） | 没有 | 不会 | 不被转发 |
+| TCP/UDP 到 `servicePort` | 有 | 会 | DNAT 到 PodIP |
+
+两种模式下 `ping` 的表现不同：
+
+**iptables 模式**（VIP 不在任何网卡上）：
+
+```text
+ping VIP      → 普通路由 → VIP 不是本机地址 → 走默认网关 → 没人回 → 超时
+curl VIP:port → PREROUTING/OUTPUT → KUBE-SERVICES 命中 → DNAT → 通
+```
+
+**IPVS 模式**（VIP 绑在 `kube-ipvs0` 上）：
+
+```text
+ping VIP      → VIP 是本机地址 → 内核直接回 ICMP（回包来自节点，不是后端）
+curl VIP:port → IPVS VS 命中 → DNAT 到 PodIP → 通
+```
+
+所以在 IPVS 集群里，`ping <ClusterIP>` **可能反而是通的**——但那是节点自己回的，和后端、Endpoints 都没有关系。
+
+**结论**：`ping` 不能作为 Service 的健康检查：
+
+- iptables 模式：ping 永远不通，即使服务正常；
+- IPVS 模式：ping 可能永远通，即使后端全挂；
+- 正确做法：`curl`/`nc` 测端口 + `kubectl get endpoints` 看后端。
+
 **正确验证方式**：
 
 ```bash
@@ -1584,6 +1625,8 @@ conntrack -L | grep 192.168.0.11                      # DNAT 后的连接
 
 > 如果是 nft 后端（Ubuntu 24.04 常见），`iptables-save` 通常仍可用（走 iptables-nft 兼容层）；也可以 `nft list ruleset` 看同一批规则。
 
+更完整的对照、逐条注释、包路径、排障命令和“切换到 iptables”的实验步骤，见 **[kube-proxy-iptables/README.md](kube-proxy-iptables/README.md)**。
+
 ### 6.5 `sh` 调度器意味着什么
 
 `sh` = source hashing：**同一个源 IP 的请求，固定落到同一个后端**（除非后端集合变化导致哈希重算）。
@@ -1665,6 +1708,46 @@ libc: getaddrinfo()
 顺序是：**nsswitch → /etc/hosts → resolv.conf → DNS 服务器**。resolv.conf 只负责第 3 步之后「怎么问」。
 
 > 除了 `systemd-resolved`、`nscd` 这类可选的本地缓存，Linux 上没有一个常驻的「DNS 服务」在读它。每次解析，libc 都按它去发查询（NodeLocal 这类缓存是另外加的组件，见第 9 节）。
+
+#### `nsswitch.conf`：先问谁，再问谁
+
+`/etc/resolv.conf` 只管「怎么问 DNS」；**要不要问 DNS、在 `/etc/hosts` 之前还是之后问，由 `/etc/nsswitch.conf` 决定**。
+
+```text
+# /etc/nsswitch.conf
+hosts: files dns
+        ↑     ↑
+   /etc/hosts  DNS（读 /etc/resolv.conf）
+```
+
+| 来源 | 含义 |
+| --- | --- |
+| `files` | 查 `/etc/hosts` |
+| `dns` | 走 DNS（nameserver 来自 resolv.conf） |
+| `mdns4_minimal` | mDNS（`.local` 域名） |
+| `resolve` | systemd-resolved |
+| `myhostname` | 本机主机名 |
+
+常见写法（Ubuntu 系）：
+
+```text
+hosts: files mdns4_minimal [NOTFOUND=return] dns
+```
+
+`[NOTFOUND=return]` 的意思是：如果 mDNS 返回“不存在”，就**停止**，不再问后面的 DNS。这类“动作”还有 `[UNAVAIL=continue]`、`[SUCCESS=return]` 等。
+
+三个和排障直接相关的点：
+
+1. **`/etc/hosts` 命中时，DNS 根本不会被问**——这是“改了 DNS 但解析还是旧 IP”的常见原因（也可能是 `hostAliases` 写进去的）；
+2. **`getent hosts` 走 NSS（files → dns），`dig` 直接发 DNS（绕过 hosts 和 nsswitch）**——两者结果不同时，先看这一层；
+3. **容器里不一定有 `/etc/nsswitch.conf`**：glibc 缺省是 `files dns`；musl（Alpine）不读它，固定 hosts → DNS；scratch/distroless 取决于基础镜像。
+
+```bash
+cat /etc/nsswitch.conf
+getent hosts <name>
+getent -s files hosts <name>   # 只查 /etc/hosts
+getent -s dns hosts <name>     # 只走 DNS
+```
 
 #### 四个指令
 
@@ -2311,6 +2394,12 @@ kubectl -n kube-system get pods -l k8s-app=node-local-dns \
 | 8 | 包经 veth / 网桥 / 节点路由（或隧道）到节点 B，进入目标 Pod | Anchor 数据面 | 路由/MTU/NetworkPolicy → 超时或 reset |
 | 9 | 回包按 conntrack 反向转换，连接建立成功 | 内核 | conntrack 异常 → 单向通 |
 
+> **第 4 步怎么理解**：`.11:53` 是 `kube-dns` 的 ClusterIP；kube-proxy 为它建了一个 IPVS virtual service，real server 就是 5 个 CoreDNS Pod 的 `PodIP:53`。正常情况下，包会被 DNAT 到其中任意一个。
+>
+> “无 Endpoints → 连接失败”说的是**失败列**：Endpoints 是 Service 的 **Ready 后端列表**（`kubectl get endpoints kube-dns`），不是 DNS 记录。如果 5 个 CoreDNS 全部 NotReady（比如 `/ready` 失败）或者 selector 不匹配，IPVS 的 VS 就没有 real server；NodeLocal 的 `force_tcp` 连不上 `.11:53`，客户端表现为 DNS 超时 / SERVFAIL。
+>
+> IPVS 模式下没有 real server 是**丢包**（表现为超时）；iptables 模式下 kube-proxy 会插一条 `REJECT`（表现为 connection refused）。
+
 ### 10.2 每一步的观察点
 
 | 步 | 命令（只读） | 正常应该看到 |
@@ -2585,5 +2674,4 @@ nsenter --net=/run/netns/<ns> ip route
 > 1. **Pod 网络解决「能不能到」，Service 解决「找谁」，DNS 解决「叫什么」。**
 > 2. **排障永远先分层：DNS → Service → Pod 网络 → 应用。**
 > 3. **配置能读到，不等于行为已验证。**
-
 

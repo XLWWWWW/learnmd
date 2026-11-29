@@ -1,0 +1,43 @@
+# source: evidence/services.yaml (kubectl get -o yaml 快照，采集于 2026-10-19)
+# object: Service cert-manager/cert-manager-webhook
+# note: 保留 snapshot 时的 status；managedFields 已去除；未做其他裁剪。
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    meta.helm.sh/release-name: cert-manager
+    meta.helm.sh/release-namespace: cert-manager
+  creationTimestamp: '2023-01-21T11:24:52Z'
+  labels:
+    app: webhook
+    app.kubernetes.io/component: webhook
+    app.kubernetes.io/instance: cert-manager
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: webhook
+    app.kubernetes.io/version: v1.10.2
+    helm.sh/chart: cert-manager-v1.10.2
+  name: cert-manager-webhook
+  namespace: cert-manager
+  resourceVersion: '81039764'
+  uid: 2ff9293d-b7a7-492a-bedb-5c793630f326
+spec:
+  clusterIP: 192.168.222.41
+  clusterIPs:
+  - 192.168.222.41
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: https
+    port: 443
+    protocol: TCP
+    targetPort: https
+  selector:
+    app.kubernetes.io/component: webhook
+    app.kubernetes.io/instance: cert-manager
+    app.kubernetes.io/name: webhook
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

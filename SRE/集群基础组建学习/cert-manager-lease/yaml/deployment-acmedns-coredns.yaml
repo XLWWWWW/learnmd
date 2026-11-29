@@ -1,0 +1,147 @@
+# source: evidence/workloads.yaml (kubectl get -o yaml 快照，采集于 2026-10-19)
+# object: Deployment cert-manager/acmedns-coredns
+# note: 保留 snapshot 时的 status；managedFields 已去除；未做其他裁剪。
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  annotations:
+    deployment.kubernetes.io/revision: '1'
+    meta.helm.sh/release-name: acmedns
+    meta.helm.sh/release-namespace: cert-manager
+  creationTimestamp: '2023-01-22T11:41:07Z'
+  generation: 2
+  labels:
+    app.kubernetes.io/instance: acmedns
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: coredns
+    app.kubernetes.io/version: 1.9.4
+    helm.sh/chart: coredns-1.19.7
+    k8s-app: coredns
+    kubernetes.io/cluster-service: 'true'
+    kubernetes.io/name: CoreDNS
+  name: acmedns-coredns
+  namespace: cert-manager
+  resourceVersion: '7347262104'
+  uid: 6f758329-0a6d-4736-8d70-7cdb602a8943
+spec:
+  progressDeadlineSeconds: 600
+  replicas: 2
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      app.kubernetes.io/instance: acmedns
+      app.kubernetes.io/name: coredns
+      k8s-app: coredns
+  strategy:
+    rollingUpdate:
+      maxSurge: 25%
+      maxUnavailable: 1
+    type: RollingUpdate
+  template:
+    metadata:
+      annotations:
+        checksum/config: fca5129c5ab1feeea604b8302f80b8e22f25266093b6d97b48361d9789a2a2d9
+        scheduler.alpha.kubernetes.io/critical-pod: ''
+        scheduler.alpha.kubernetes.io/tolerations: '[{"key":"CriticalAddonsOnly",
+          "operator":"Exists"}]'
+      creationTimestamp: 
+      labels:
+        app.kubernetes.io/instance: acmedns
+        app.kubernetes.io/name: coredns
+        k8s-app: coredns
+    spec:
+      affinity:
+        podAntiAffinity:
+          requiredDuringSchedulingIgnoredDuringExecution:
+          - labelSelector:
+              matchExpressions:
+              - key: kubernetes.io/name
+                operator: In
+                values:
+                - CoreDNS
+            topologyKey: kubernetes.io/hostname
+      containers:
+      - args:
+        - "-conf"
+        - "/etc/coredns/Corefile"
+        image: harbor.shopeemobile.com/deep-vespa/coredns:1.10.0
+        imagePullPolicy: IfNotPresent
+        livenessProbe:
+          failureThreshold: 5
+          httpGet:
+            path: "/health"
+            port: 8080
+            scheme: HTTP
+          initialDelaySeconds: 60
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        name: coredns
+        ports:
+        - containerPort: 53
+          name: udp-53
+          protocol: UDP
+        - containerPort: 53
+          name: tcp-53
+          protocol: TCP
+        - containerPort: 9153
+          name: tcp-9153
+          protocol: TCP
+        readinessProbe:
+          failureThreshold: 5
+          httpGet:
+            path: "/ready"
+            port: 8181
+            scheme: HTTP
+          initialDelaySeconds: 30
+          periodSeconds: 10
+          successThreshold: 1
+          timeoutSeconds: 5
+        resources:
+          limits:
+            cpu: 100m
+            memory: 128Mi
+          requests:
+            cpu: 100m
+            memory: 128Mi
+        terminationMessagePath: "/dev/termination-log"
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: "/etc/coredns"
+          name: config-volume
+      dnsPolicy: Default
+      nodeSelector:
+        node-role.shopee.io/operating: ''
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      serviceAccount: default
+      serviceAccountName: default
+      terminationGracePeriodSeconds: 30
+      volumes:
+      - configMap:
+          defaultMode: 420
+          items:
+          - key: Corefile
+            path: Corefile
+          name: acmedns-coredns
+        name: config-volume
+status:
+  availableReplicas: 2
+  conditions:
+  - lastTransitionTime: '2023-01-22T11:41:07Z'
+    lastUpdateTime: '2023-01-22T11:41:44Z'
+    message: ReplicaSet "acmedns-coredns-744f7f4d75" has successfully progressed.
+    reason: NewReplicaSetAvailable
+    status: 'True'
+    type: Progressing
+  - lastTransitionTime: '2026-01-26T06:27:20Z'
+    lastUpdateTime: '2026-01-26T06:27:20Z'
+    message: Deployment has minimum availability.
+    reason: MinimumReplicasAvailable
+    status: 'True'
+    type: Available
+  observedGeneration: 2
+  readyReplicas: 2
+  replicas: 2
+  updatedReplicas: 2

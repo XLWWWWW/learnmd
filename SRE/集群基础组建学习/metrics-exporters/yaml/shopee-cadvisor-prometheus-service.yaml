@@ -1,0 +1,30 @@
+# source: ../evidence/services.yaml（10-19 快照里的 Service monitoring/shopee-cadvisor-prometheus，只保留对象本身）
+# collected: 2026-10-19
+# note: status 字段是快照时的值，不代表当前状态
+apiVersion: v1
+kind: Service
+metadata:
+  creationTimestamp: '2022-10-12T08:15:51Z'
+  name: shopee-cadvisor-prometheus
+  namespace: monitoring
+  resourceVersion: '218'
+  uid: ad276462-7843-4d50-abfb-1ccc8ae21791
+spec:
+  clusterIP: 192.168.23.50
+  clusterIPs:
+  - 192.168.23.50
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: http-metrics
+    port: 9189
+    protocol: TCP
+    targetPort: 9189
+  selector:
+    name: shopee-cadvisor
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

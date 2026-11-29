@@ -1,0 +1,39 @@
+# source: evidence/services.yaml (kubectl get -o yaml 快照，采集于 2026-10-19)
+# object: Service cert-manager/acmedns
+# note: 保留 snapshot 时的 status；managedFields 已去除；未做其他裁剪。
+apiVersion: v1
+kind: Service
+metadata:
+  annotations: {}
+  creationTimestamp: '2023-01-21T09:29:24Z'
+  name: acmedns
+  namespace: cert-manager
+  resourceVersion: '80897527'
+  uid: e63bf2dc-b226-45c8-b9e3-3e6dbb26c50b
+spec:
+  clusterIP: 192.168.170.105
+  clusterIPs:
+  - 192.168.170.105
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: dns
+    port: 53
+    protocol: UDP
+    targetPort: 5353
+  - name: dns-tcp
+    port: 53
+    protocol: TCP
+    targetPort: 5353
+  - name: http
+    port: 80
+    protocol: TCP
+    targetPort: 8080
+  selector:
+    app: acmedns
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

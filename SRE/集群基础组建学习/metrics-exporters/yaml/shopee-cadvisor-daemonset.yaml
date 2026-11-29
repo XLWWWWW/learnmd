@@ -1,0 +1,139 @@
+# source: ../evidence/workloads.yaml（10-19 快照里的 DaemonSet monitoring/shopee-cadvisor，只保留对象本身）
+# collected: 2026-10-19
+# note: status 字段是快照时的值，不代表当前状态
+apiVersion: apps/v1
+kind: DaemonSet
+metadata:
+  annotations:
+    deprecated.daemonset.template.generation: '2'
+  creationTimestamp: '2022-10-12T08:15:51Z'
+  generation: 2
+  labels:
+    monitors.addons.ecp.shopee.io/version: 0.0.2
+  name: shopee-cadvisor
+  namespace: monitoring
+  resourceVersion: '7509863401'
+  uid: 13fbc25e-ea92-4ec5-b61d-61bdee79b6c0
+spec:
+  revisionHistoryLimit: 10
+  selector:
+    matchLabels:
+      name: shopee-cadvisor
+  template:
+    metadata:
+      creationTimestamp: null
+      labels:
+        name: shopee-cadvisor
+    spec:
+      containers:
+      - command:
+        - cadvisor
+        - --max_procs=3
+        - --log_dir=log
+        - --logtostderr=false
+        - --port=9189
+        - --docker_only
+        - --disable_metrics=memory_numa,udp,tcp,sched,advtcp,hugetlb,referenced_memory,cpu_topology,resctrl,cpuset
+        - --raw_cgroup_prefix_whitelist=/kubepods,/docker,/system.slice
+        - --raw_cgroup_prefix_blacklist=/user.slice
+        - --disable_root_cgroup_stats=true
+        - --enable_kubernetes_aggregation=false
+        - --store_container_labels_only=true
+        - --kubernetes_cgroup_prefix=kubepods
+        image: harbor.shopeemobile.com/shopee/smm-cadvisor-live-sg:v0.39-shopee-3
+        imagePullPolicy: Always
+        name: shopee-cadvisor
+        resources: {}
+        securityContext:
+          privileged: true
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /data/log
+          name: applog
+        - mountPath: /data/tmp
+          name: apptmp
+        - mountPath: /rootfs
+          mountPropagation: HostToContainer
+          name: rootfs
+          readOnly: true
+        - mountPath: /var/run
+          mountPropagation: HostToContainer
+          name: var-run
+        - mountPath: /sys
+          name: sys
+          readOnly: true
+        - mountPath: /var/lib/docker
+          name: docker
+          readOnly: true
+        - mountPath: /dev/disk
+          name: disk
+          readOnly: true
+      dnsPolicy: ClusterFirst
+      hostNetwork: true
+      hostPID: true
+      initContainers:
+      - command:
+        - bash
+        - -c
+        - mkdir -p /data/log/smm-cadvisor-test-sg
+        image: harbor.shopeemobile.com/shopee/smm-cadvisor-live-sg:v0.39-shopee-3
+        imagePullPolicy: Always
+        name: shopee-cadvisor-mkdir
+        resources: {}
+        terminationMessagePath: /dev/termination-log
+        terminationMessagePolicy: File
+        volumeMounts:
+        - mountPath: /data/log
+          name: applog
+      priorityClassName: system-node-critical
+      restartPolicy: Always
+      schedulerName: default-scheduler
+      securityContext: {}
+      terminationGracePeriodSeconds: 30
+      tolerations:
+      - effect: NoSchedule
+        operator: Exists
+      volumes:
+      - hostPath:
+          path: /data/log
+          type: ''
+        name: applog
+      - hostPath:
+          path: /data/tmp
+          type: ''
+        name: apptmp
+      - hostPath:
+          path: /
+          type: ''
+        name: rootfs
+      - hostPath:
+          path: /var/run
+          type: ''
+        name: var-run
+      - hostPath:
+          path: /sys
+          type: ''
+        name: sys
+      - hostPath:
+          path: /var/lib/docker
+          type: ''
+        name: docker
+      - hostPath:
+          path: /dev/disk
+          type: ''
+        name: disk
+  updateStrategy:
+    rollingUpdate:
+      maxSurge: 0
+      maxUnavailable: 1
+    type: RollingUpdate
+status:
+  currentNumberScheduled: 247
+  desiredNumberScheduled: 247
+  numberAvailable: 245
+  numberMisscheduled: 0
+  numberReady: 245
+  numberUnavailable: 2
+  observedGeneration: 2
+  updatedNumberScheduled: 247

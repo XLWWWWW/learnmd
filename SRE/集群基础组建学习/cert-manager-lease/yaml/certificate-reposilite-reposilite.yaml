@@ -1,0 +1,42 @@
+# source: evidence/certificates.yaml (2026-10-19 快照)
+# object: Certificate reposilite/reposilite
+# note: status 为快照当时状态，可能已过期。
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  annotations: {}
+  creationTimestamp: '2023-02-10T10:42:27Z'
+  generation: 1
+  name: reposilite
+  namespace: reposilite
+  resourceVersion: '7356704219'
+  uid: 5745a11b-ed9f-4feb-b51f-5a6d0a4beece
+spec:
+  dnsNames:
+  - mvn.dv.shopee.io
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt
+  secretName: reposilite-tls
+status:
+  conditions:
+  - lastTransitionTime: '2025-10-31T13:43:51Z'
+    message: Certificate expired on Sun, 26 Oct 2025 19:12:56 UTC
+    observedGeneration: 1
+    reason: Expired
+    status: 'False'
+    type: Ready
+  - lastTransitionTime: '2026-09-23T17:50:08Z'
+    message: Renewing certificate as renewal was scheduled at 2025-09-26 19:12:56
+      +0000 UTC
+    observedGeneration: 1
+    reason: Renewing
+    status: 'True'
+    type: Issuing
+  failedIssuanceAttempts: 18
+  lastFailureTime: '2026-09-22T09:50:08Z'
+  nextPrivateKeySecretName: reposilite-fdsq6
+  notAfter: '2025-10-26T19:12:56Z'
+  notBefore: '2025-07-28T19:12:57Z'
+  renewalTime: '2025-09-26T19:12:56Z'
+  revision: 16

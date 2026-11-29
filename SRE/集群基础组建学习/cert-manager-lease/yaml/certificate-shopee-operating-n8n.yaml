@@ -1,0 +1,41 @@
+# source: evidence/certificates.yaml (2026-10-19 快照)
+# object: Certificate shopee-operating/n8n
+# note: status 为快照当时状态，可能已过期。
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  annotations: {}
+  creationTimestamp: '2025-10-22T02:40:37Z'
+  generation: 1
+  name: n8n
+  namespace: shopee-operating
+  resourceVersion: '7356704086'
+  uid: b0d51414-b54f-4cec-a40b-cbdbe4da97ed
+spec:
+  dnsNames:
+  - n8n.dv.shopee.io
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt
+  secretName: n8n-tls
+status:
+  conditions:
+  - lastTransitionTime: '2026-09-23T17:50:07Z'
+    message: Renewing certificate as renewal was scheduled at 2025-09-11 04:58:11
+      +0000 UTC
+    observedGeneration: 1
+    reason: Renewing
+    status: 'True'
+    type: Issuing
+  - lastTransitionTime: '2025-10-22T02:40:37Z'
+    message: Certificate expired on Sat, 11 Oct 2025 04:58:11 UTC
+    observedGeneration: 1
+    reason: Expired
+    status: 'False'
+    type: Ready
+  failedIssuanceAttempts: 13
+  lastFailureTime: '2026-09-22T09:50:07Z'
+  nextPrivateKeySecretName: n8n-pfw6t
+  notAfter: '2025-10-11T04:58:11Z'
+  notBefore: '2025-07-13T04:58:12Z'
+  renewalTime: '2025-09-11T04:58:11Z'

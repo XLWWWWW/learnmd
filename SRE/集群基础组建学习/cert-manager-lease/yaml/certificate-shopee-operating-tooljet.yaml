@@ -1,0 +1,42 @@
+# source: evidence/certificates.yaml (2026-10-19 快照)
+# object: Certificate shopee-operating/tooljet
+# note: status 为快照当时状态，可能已过期。
+apiVersion: cert-manager.io/v1
+kind: Certificate
+metadata:
+  annotations: {}
+  creationTimestamp: '2023-02-07T07:47:16Z'
+  generation: 1
+  name: tooljet
+  namespace: shopee-operating
+  resourceVersion: '7356704220'
+  uid: 1157a074-c54f-43d5-b3bb-6f7bce86f46f
+spec:
+  dnsNames:
+  - tj.dv.shopee.io
+  issuerRef:
+    kind: ClusterIssuer
+    name: letsencrypt
+  secretName: tooljet-tls
+status:
+  conditions:
+  - lastTransitionTime: '2025-10-31T13:43:50Z'
+    message: Certificate expired on Thu, 23 Oct 2025 16:15:48 UTC
+    observedGeneration: 1
+    reason: Expired
+    status: 'False'
+    type: Ready
+  - lastTransitionTime: '2026-09-23T17:50:08Z'
+    message: Renewing certificate as renewal was scheduled at 2025-09-23 16:15:48
+      +0000 UTC
+    observedGeneration: 1
+    reason: Renewing
+    status: 'True'
+    type: Issuing
+  failedIssuanceAttempts: 18
+  lastFailureTime: '2026-09-22T09:50:08Z'
+  nextPrivateKeySecretName: tooljet-jgm5z
+  notAfter: '2025-10-23T16:15:48Z'
+  notBefore: '2025-07-25T16:15:49Z'
+  renewalTime: '2025-09-23T16:15:48Z'
+  revision: 16

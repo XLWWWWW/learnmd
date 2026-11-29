@@ -1,0 +1,47 @@
+# source: evidence/services.yaml (kubectl get -o yaml 快照，采集于 2026-10-19)
+# object: Service cert-manager/acmedns-coredns
+# note: 保留 snapshot 时的 status；managedFields 已去除；未做其他裁剪。
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    meta.helm.sh/release-name: acmedns
+    meta.helm.sh/release-namespace: cert-manager
+  creationTimestamp: '2023-01-22T11:41:07Z'
+  labels:
+    app.kubernetes.io/instance: acmedns
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: coredns
+    helm.sh/chart: coredns-1.19.7
+    k8s-app: coredns
+    kubernetes.io/cluster-service: 'true'
+    kubernetes.io/name: CoreDNS
+  name: acmedns-coredns
+  namespace: cert-manager
+  resourceVersion: '82847690'
+  uid: 761db145-32c5-46f3-8403-efa51ea805b8
+spec:
+  clusterIP: 192.168.230.47
+  clusterIPs:
+  - 192.168.230.47
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: udp-53
+    port: 53
+    protocol: UDP
+    targetPort: 53
+  - name: tcp-53
+    port: 53
+    protocol: TCP
+    targetPort: 53
+  selector:
+    app.kubernetes.io/instance: acmedns
+    app.kubernetes.io/name: coredns
+    k8s-app: coredns
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

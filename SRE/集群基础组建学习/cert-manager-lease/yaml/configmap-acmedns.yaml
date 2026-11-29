@@ -1,0 +1,35 @@
+# source: evidence/cm-cert-manager.yaml (kubectl get -o yaml 快照，采集于 2026-10-19)
+# object: ConfigMap cert-manager/acmedns
+# note: 保留 snapshot 时的 status；managedFields 已去除；未做其他裁剪。
+apiVersion: v1
+data:
+  config.cfg: |-
+    [general]
+        listen = "0.0.0.0:5353"
+        protocol = "both4"
+        domain = "auth.dv.shopee.io"
+        nsname = "auth.dv.shopee.io"
+        nsadmin = "hostmaster.dv.shopee.io"
+        records = []
+        debug = false
+    [database]
+        engine = "postgres"
+        connection = "postgres://acmedns:[REDACTED]@postgresql-postgresql-ha-pgpool.postgresql.svc.cluster.local:5432/acmedns?sslmode=disable"
+    [api]
+        ip = "0.0.0.0"
+        disable_registration = true
+        port = "8080"
+        tls = "none"
+        corsorigins = ["*"]
+    [logconfig]
+        loglevel = "info"
+        logtype = "stdout"
+        logformat = "text"
+kind: ConfigMap
+metadata:
+  annotations: {}
+  creationTimestamp: '2023-01-21T09:10:50Z'
+  name: acmedns
+  namespace: cert-manager
+  resourceVersion: '88459549'
+  uid: af7b61db-7ab6-46b0-a21f-9733e0cb4de2

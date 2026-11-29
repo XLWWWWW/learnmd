@@ -1,0 +1,18 @@
+# source: kubectl get clusterrolebinding kube-state-metrics -o yaml
+# collected: 2026-11-29（集群维护者提供，已脱敏；除下方字段外无其他内容）
+# note: 没有 metadata.namespace，subjects 指向 monitoring/kube-state-metrics，授权范围为全集群
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRoleBinding
+metadata:
+  creationTimestamp: "2022-10-12T08:15:51Z"
+  name: kube-state-metrics
+  resourceVersion: "3979349071"
+  uid: bf6dac0f-5f49-4137-859e-6be52e50b230
+roleRef:
+  apiGroup: rbac.authorization.k8s.io
+  kind: ClusterRole
+  name: kube-state-metrics
+subjects:
+- kind: ServiceAccount
+  name: kube-state-metrics
+  namespace: monitoring

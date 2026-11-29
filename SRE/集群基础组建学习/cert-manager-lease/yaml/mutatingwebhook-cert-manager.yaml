@@ -1,0 +1,53 @@
+# source: evidence/webhooks.yaml (2026-10-19 快照)
+# object: MutatingWebhookConfiguration cert-manager-webhook
+# note: clientConfig.caBundle 已替换为占位符（由 cainjector 注入）。
+apiVersion: admissionregistration.k8s.io/v1
+kind: MutatingWebhookConfiguration
+metadata:
+  annotations:
+    cert-manager.io/inject-ca-from-secret: cert-manager/cert-manager-webhook-ca
+    meta.helm.sh/release-name: cert-manager
+    meta.helm.sh/release-namespace: cert-manager
+  creationTimestamp: '2023-01-21T11:24:53Z'
+  generation: 7
+  labels:
+    app: webhook
+    app.kubernetes.io/component: webhook
+    app.kubernetes.io/instance: cert-manager
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: webhook
+    app.kubernetes.io/version: v1.10.2
+    helm.sh/chart: cert-manager-v1.10.2
+  name: cert-manager-webhook
+  resourceVersion: '5592112821'
+  uid: 5519ff38-7152-4e67-adba-ee194ba933c4
+webhooks:
+- admissionReviewVersions:
+  - v1
+  clientConfig:
+    caBundle: "<omitted: cainjector 注入的 CA bundle，原始值见 evidence/webhooks.yaml>"
+    service:
+      name: cert-manager-webhook
+      namespace: cert-manager
+      path: "/mutate"
+      port: 443
+  failurePolicy: Fail
+  matchPolicy: Equivalent
+  name: webhook.cert-manager.io
+  namespaceSelector: {}
+  objectSelector: {}
+  reinvocationPolicy: Never
+  rules:
+  - apiGroups:
+    - cert-manager.io
+    - acme.cert-manager.io
+    apiVersions:
+    - v1
+    operations:
+    - CREATE
+    - UPDATE
+    resources:
+    - "*/*"
+    scope: "*"
+  sideEffects: None
+  timeoutSeconds: 10

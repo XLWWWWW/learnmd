@@ -1,0 +1,43 @@
+# source: evidence/services.yaml (kubectl get -o yaml 快照，采集于 2026-10-19)
+# object: Service cert-manager/cert-manager
+# note: 保留 snapshot 时的 status；managedFields 已去除；未做其他裁剪。
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    meta.helm.sh/release-name: cert-manager
+    meta.helm.sh/release-namespace: cert-manager
+  creationTimestamp: '2023-01-21T11:24:52Z'
+  labels:
+    app: cert-manager
+    app.kubernetes.io/component: controller
+    app.kubernetes.io/instance: cert-manager
+    app.kubernetes.io/managed-by: Helm
+    app.kubernetes.io/name: cert-manager
+    app.kubernetes.io/version: v1.10.2
+    helm.sh/chart: cert-manager-v1.10.2
+  name: cert-manager
+  namespace: cert-manager
+  resourceVersion: '81039762'
+  uid: 0152c7ab-e43b-4e64-84f1-413193eaf68e
+spec:
+  clusterIP: 192.168.112.198
+  clusterIPs:
+  - 192.168.112.198
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: tcp-prometheus-servicemonitor
+    port: 9402
+    protocol: TCP
+    targetPort: 9402
+  selector:
+    app.kubernetes.io/component: controller
+    app.kubernetes.io/instance: cert-manager
+    app.kubernetes.io/name: cert-manager
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}

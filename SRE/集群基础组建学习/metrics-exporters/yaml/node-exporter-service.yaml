@@ -1,0 +1,37 @@
+# source: ../evidence/services.yaml（10-19 快照里的 Service lens-metrics/node-exporter，只保留对象本身）
+# collected: 2026-10-19
+# note: status 字段是快照时的值，不代表当前状态
+apiVersion: v1
+kind: Service
+metadata:
+  annotations:
+    prometheus.io/scrape: 'true'
+  creationTimestamp: '2022-10-18T06:53:36Z'
+  labels:
+    app.kubernetes.io/created-by: resource-stack
+    app.kubernetes.io/managed-by: Lens
+    app.kubernetes.io/name: lens-metrics
+  name: node-exporter
+  namespace: lens-metrics
+  resourceVersion: '3376474'
+  uid: b7e1da0a-1490-4040-b70e-675d9791fa0a
+spec:
+  clusterIP: None
+  clusterIPs:
+  - None
+  internalTrafficPolicy: Cluster
+  ipFamilies:
+  - IPv4
+  ipFamilyPolicy: SingleStack
+  ports:
+  - name: metrics
+    port: 80
+    protocol: TCP
+    targetPort: 9100
+  selector:
+    name: node-exporter
+    phase: prod
+  sessionAffinity: None
+  type: ClusterIP
+status:
+  loadBalancer: {}
