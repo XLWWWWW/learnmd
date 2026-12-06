@@ -12,6 +12,8 @@
 
 相关文档：[`report.html`](../report.html) 第 04 章（外部访问、路由与证书）、[`网络与DNS.md`](../网络与DNS.md)（K8s DNS 基础）、[`dns-nodelocal/README.md`](../dns-nodelocal/README.md)（kube-system 的 DNS，和本文是两套）。
 
+> **更新提示（2026-12-05）**：本目录基于 **2026-10-19** 快照。2026-11-29 的新快照（333 个资源、含 7 个 pending Order / 10 个 Challenge、实际公网 DNS 委派证据）已经整理成一套新文档：[`../cert-manager/`](../cert-manager/)。新快照里 `failedIssuanceAttempts` 已涨到 14–19，大部分证书的 `lastFailureTime` 更新到 2026-11-14/16，实际 `auth` 委派是 `61u68o70...` 而 Corefile 里是 `a2un3e1e...`。本文的 renewalTime 反推、时间线和命令仍有参考价值，但**现状与根因判断以新文档为准**。
+
 ---
 
 ## 0. 30 秒结论

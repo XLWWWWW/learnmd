@@ -5,3 +5,6 @@
 补充：kube-proxy iptables 模式的对照、规则链与切换实验见 kube-proxy-iptables/README.md。
 补充：指标采集链路（node-exporter / cAdvisor / kube-state-metrics，含 RBAC 授权链与「权限≠指标」）见 metrics-exporters/README.md。
 补充：cert-manager 证书续期链路（Certificate / ClusterIssuer / acme-dns / 公网 DNS-01）的逐层解释、现状诊断与补证清单见 cert-manager-lease/README.md。
+补充：cert-manager 的系统学习（TLS/ACME 原理）、本集群资源地图、续期排障与迁移手册见 cert-manager/README.md；333 个资源的 YAML 索引与提取工具见 cert-manager/yaml-index.md。
+补充：第一次接触 TLS / ACME，建议先读 cert-manager/tls-acme-primer.md（零基础版，含完整走查与协议速查卡）；系统版是 cert-manager/tls-acme-from-scratch.md。
+补充：cert-manager 的实际修复步骤（只读检查 → 验证 target/auth → 单域名 canary → 逐张放量 → 回滚）见 cert-manager/cert-manager-repair-guide.md。
